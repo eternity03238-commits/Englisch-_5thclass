@@ -420,6 +420,12 @@ details.pl[open] summary{border-bottom:1.5px solid var(--line)}
   background-image:linear-gradient(90deg,transparent 14px,#F3B3B3 14px,#F3B3B3 16px,transparent 16px),repeating-linear-gradient(#FFFEF8 0 29px,#DCE7F2 29px 30px)}
 .phead{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ptab{width:100%;border-collapse:collapse;font-size:.92rem}
+.choices{display:flex;flex-direction:column;gap:10px;margin:4px 0}
+.choice{min-height:56px;padding:10px 16px;border:2px solid #CFE3EE;border-radius:16px;background:#fff;color:var(--navy);font:700 1.15rem/1.25 inherit;font-family:inherit;text-align:center;cursor:pointer;transition:transform .1s,background .2s,border-color .2s}
+.choice:active{transform:scale(.98)}
+.choice.right{background:#E3F6EC;border-color:#2E9E6A;color:#14603E}
+.choice.wrong{background:#FDECEA;border-color:#E0705C;color:#9A3524}
+.choice:disabled{cursor:default;opacity:1}
 .exscope{display:flex;flex-direction:column;gap:8px}
 .exs{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:2px solid #E6E0C8;border-radius:12px;background:#fff;text-align:left;font:inherit;color:var(--navy);cursor:pointer}
 .exs b{font-size:1rem}.exs small{color:#5E6478;font-size:.84rem}
@@ -1449,6 +1455,16 @@ body.scn-on:has(.hz-tabs) .beta-badge{top:auto;bottom:calc(76px + env(safe-area-
 @keyframes hzFresh{0%,100%{box-shadow:0 0 0 0 rgba(239,106,76,.55)}50%{box-shadow:0 0 0 10px rgba(239,106,76,0)}}
 .hz-tab.hz-fresh{border-radius:16px}
 @media (prefers-reduced-motion:reduce){.hz-fresh{animation:none;outline:3px solid #EF6A4C;outline-offset:2px}}
+
+/* Heute: zwei getrennte Wege, das Kind wählt */
+.hz-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hz-pickb{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:68px;padding:10px 14px;border:0;border-radius:20px;text-align:left;font:inherit;cursor:pointer;color:#fff;box-shadow:0 6px 14px rgba(30,25,15,.16)}
+.hz-pickb b{font:800 1.05rem/1.1 var(--fr-font)}
+.hz-pickb small{font:700 .76rem/1.25 var(--fr-font);opacity:.92}
+.hz-pickb.rev{background:var(--hz-teal)}
+.hz-pickb.new{background:var(--hz-coral)}
+.hz-pickb:active{transform:translateY(1px)}
+.hz-pickb[disabled]{background:#EDE6D6;color:var(--hz-muted);box-shadow:none;cursor:default}
 </style>
 
 </head>
@@ -1553,6 +1569,10 @@ Bitte öffne sie über den Link, den du bekommen hast.
       <button class="tile t-flame" data-act="openExam">
         <span class="ti"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v15H6z" opacity=".35"/><path d="M8 11h8v2H8zm0 4h8v2H8zm0-8h5v2H8z"/><path d="M14 2v6h6"/></svg></span>
         <b>Probe-Klassenarbeit</b><small id="examSub"></small>
+      </button>
+      <button class="tile t-ice" data-act="openCheck">
+        <span class="ti"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14v18H5z" opacity=".35"/><path d="M7.5 8.2l1.4 1.4 2.6-2.6 1 1-3.6 3.6-2.4-2.4zM13.5 8h4v1.6h-4zM7.5 14.2l1.4 1.4 2.6-2.6 1 1-3.6 3.6-2.4-2.4zM13.5 14h4v1.6h-4z"/></svg></span>
+        <b>Was kann ich schon?</b><small>Wortcheck: zeig, welche Wörter du schon kennst</small>
       </button>
       <button class="tile t-flame" data-act="startFix">
         <span class="ti"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2a8 8 0 016.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"/></svg></span>
@@ -2865,7 +2885,7 @@ const save = () => { if (S) S.upd = Date.now(); saveLocal(); schedSync(); };
    Ohne Code bleibt alles wie bisher nur auf dem Gerät. */
 const CLOUD = {project:"moevenflug-9c9b9", key:"AIzaSyDs8C1w3_iP744sDeAD4_intbLNy0JBQ_4"};
 const FAM_KEY = "moewenflug-family";
-const BUILD = "1795381736";
+const BUILD = "1795957776";
 /* Neue Version auf GitHub? Safari hält die Seite bis zu 10 Minuten im Zwischenspeicher. */
 function checkUpdate(){
   if (!/^https?:$/.test(location.protocol) || !/github\.io$/.test(location.hostname)) return;
@@ -4298,7 +4318,7 @@ function renderSetup(){
     const idx = list.findIndex(x => x.id === SU.unit);
     body = `${head("Was ist gerade in der Schule dran?", "Danach richtet sich, welche Wörter zuerst kommen. Ändern können Sie das jederzeit im Elternbereich.")}
       <div class="su-units" role="radiogroup" aria-label="Aktuelle Unit">${list.map((x, k) => `<button class="su-unit ${x.id === SU.unit ? "on" : ""}" role="radio" aria-checked="${x.id === SU.unit}" data-act="suUnit" data-u="${x.id}"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></button>`).join("")}</div>
-      <label class="su-check"><input type="checkbox" id="suCheck" ${SU.check ? "checked" : ""}><span><b>${idx > 0 ? `${esc(list.slice(0, idx).map(x => x.n).join(", "))} kennt mein Kind schon` : "Mein Kind hat mit Unit 1 schon angefangen"}</b><small>Dann startet die App mit einem kurzen Wortcheck: Ihr Kind zeigt, welche Wörter es schon kann, und übt nur den Rest.</small></span></label>
+      <div class="su-check"><span><b>Tipp: Wortcheck in den Extras</b><small>Kennt Ihr Kind schon viele Wörter${idx > 0 ? ` aus ${esc(list.slice(0, idx).map(x => x.n).join(", "))}` : ""}? Unter Extras → „Was kann ich schon?“ zeigt es, was es kann. Diese Wörter werden dann übersprungen. Sonst bringt die App einfach Tag für Tag neue Wörter.</small></span></div>
       <button class="mw-btn mw-main" data-act="suDone">Fertig: Möwe ausbrüten ${mwArrow}</button>
       <button class="mw-link" data-act="suBack">${mwBack} Zurück</button>`;
   }
@@ -4316,7 +4336,7 @@ const SU_ACT = {
     SU.step++; renderSetup(); },
   suSkip: () => { SU.pin = ""; SU.step = 3; renderSetup(); },
   suBack: () => { suKeep(); SU.step = Math.max(1, SU.step - 1); renderSetup(); },
-  suUnit: b => { suKeep(); SU.unit = b.dataset.u; SU.check = SU.unit !== "u1"; renderSetup(); },
+  suUnit: b => { suKeep(); SU.unit = b.dataset.u; renderSetup(); },
   suDone: () => { suKeep();
     const list = UNITS.filter(x => x.id === "u1" || unitWords(x.id).length).map(x => x.id), upto = list.slice(0, list.indexOf(SU.unit) + 1);
     S = blank(); S.name = SU.kid; S.gull = {name:SU.gull, color:0}; S.pin = /^\d{4}$/.test(SU.pin || "") ? SU.pin : null;
@@ -4508,13 +4528,13 @@ function hzLesson(){
   const bits = []; if (nw) bits.push(`${nw} neue Wörter`); if (rep) bits.push(`${rep} wiederholen`);
   return {done:false, act:"startDaily", title, say:`${title}: ${bits.join(" und ")}. Los geht's!`, n:nw + rep, due, meta:`${bits.join(" · ")} · ca. ${min} Min.`};
 }
+/* Heute: das Kind wählt selbst, ob es wiederholt oder neue Wörter lernt. Der Wortcheck steht in den Extras. */
 function hzPick(){
-  if (wcActive()) return {kind:"check", label:"Weitermachen", title:"Wortcheck", meta:`Noch ${S.wc.queue.length - S.wc.i} Wörter`, act:"openCheck", btn:"Weiter"};
-  const n = S.setup && !S.setup.check ? 0 : wcPool().length;
-  if (n >= WC_MIN) return {kind:"check", label:"Heute zuerst", title:"Zeig, was du schon kannst", meta:`Wortcheck · ca. ${Math.max(4, Math.round(n * .45 * 3 / 60))} Minuten`, act:"openCheck", btn:"Los geht's"};
-  const L = hzLesson();
-  return L.done ? {kind:"done", label:"Heute", title:L.title, meta:L.meta, act:L.act, btn:"Extra-Runde"}
-                : {kind:"lesson", label:"Heute dran", title:L.title, meta:L.meta, act:L.act, btn:"Los geht's"};
+  const due = dueWords().length, nw = newWords().length + relearnWords().length, rN = Math.min(due, 10), nN = Math.min(nw, NEW_N());
+  if (gullStage() === 0 && nN) return {kind:"lesson", label:"Heute dran", title:"Erste Unterrichtsstunde", meta:`${nN} neue Wörter · ca. 4 Min.`, act:"startNew", btn:"Los geht's"};
+  if (!rN && !nN) return {kind:"done", label:"Heute", title:"Alles gelernt!", meta:"Lust auf eine Extra-Runde mit den Karten?", act:"openDeck", btn:"Extra-Runde"};
+  const w0 = newWords()[0], from = w0 && PMAP[w0.pl] ? PMAP[w0.pl].name : "";
+  return {kind:"two", label:"Heute", title:`Du kannst schon ${introduced().length} Wörter`, rN, nN, from};
 }
 const hzStreak = () => S.streak && (S.lastDay === today() || S.lastDay === addDays(today(), -1)) ? S.streak : 0;
 const hzNewPost = () => { const seen = S.pcSeen || ["Leipzig"]; return CITIES.filter(c => S.km >= c.km && !seen.includes(c.n)).length; };
@@ -4569,8 +4589,12 @@ function hzBottom(){
   return `<div class="hz-bottom ${nav ? "" : "notabs"}">${where}
     <section class="hz-today ${P.kind}" aria-label="${esc(P.label)}">
       <div class="hz-today-head"><small>${esc(P.label)}</small>${test}</div>
-      <div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
-        <button class="hz-cta ${P.kind === "done" ? "soft" : ""}" data-act="${P.act}">${esc(P.btn)} ${HZ_SVG.arrow}</button></div>
+      ${P.kind === "two" ? `<div class="hz-today-txt"><b>${esc(P.title)}</b><span>Was möchtest du jetzt machen?</span></div>
+      <div class="hz-two">
+        <button class="hz-pickb rev" data-act="startReview" ${P.rN ? "" : "disabled"}><b>Wiederholen</b><small>${P.rN ? `${P.rN} Wörter, die du schon kennst` : "Gerade nichts fällig ✓"}</small></button>
+        <button class="hz-pickb new" data-act="startNew" ${P.nN ? "" : "disabled"}><b>Neue Wörter</b><small>${P.nN ? `${P.nN} neue${P.from ? ` · ${esc(P.from)}` : ""}` : "Alle gelernt ✓"}</small></button>
+      </div>` : `<div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
+        <button class="hz-cta ${P.kind === "done" ? "soft" : ""}" data-act="${P.act}"${P.act === "openDeck" ? ` data-mode="kid"` : ""}>${esc(P.btn)} ${HZ_SVG.arrow}</button></div>`}
       ${alt}
     </section>
     ${nav}</div>`;
@@ -5156,7 +5180,7 @@ function testActive(){ return !!(S.test && S.test.pl && S.test.date && dayDiff(t
 const isTestWord = w => testActive() && inPl(w,S.test.pl);
 function dueWords(){
   const t = today();
-  return W.filter(w=>{ const s=st(w.id); if(!s) return false; if (s.due<=t) return true; return isTestWord(w) && s.last!==t; })
+  return W.filter(w=>{ const s=st(w.id); if(!s || s.relearn) return false; if (s.due<=t) return true; return isTestWord(w) && s.last!==t && s.seen!==t; })
     .sort((a,b)=> (isTestWord(b)-isTestWord(a)) || (st(a.id).b-st(b.id).b) || (st(a.id).due<st(b.id).due?-1:1));
 }
 function newWords(){
@@ -5222,7 +5246,24 @@ function updateSent(s, ok, noPromote){
   else { x.w++; x.b = Math.max(0, Math.min(x.b,1)); x.due = addDays(t,1); }
   save();
 }
-function sentUnlocked(s){ return true; }
+/* Ein Satz kommt erst dran, wenn das Kind alle Vokabeln darin schon gelernt hat (sonst Frust: unbekannte Wörter im Satz) */
+let SENT_IDX = null;
+function sentWords(s){
+  if (!SENT_IDX){
+    SENT_IDX = {one:new Map(), multi:[], cache:new Map()};
+    W.forEach(w => { const c = coreOf(w); if (!c) return; const k = c.toLowerCase();
+      if (/\s/.test(k)) SENT_IDX.multi.push([k, w.id]);
+      else [k, k + "s", k + "es"].forEach(t => { if (!SENT_IDX.one.has(t)) SENT_IDX.one.set(t, []); SENT_IDX.one.get(t).push(w.id); }); });
+  }
+  if (SENT_IDX.cache.has(s.id)) return SENT_IDX.cache.get(s.id);
+  const txt = fillN(s.en).toLowerCase(), ids = new Set();
+  (txt.match(/[a-z']+/g) || []).forEach(t => (SENT_IDX.one.get(t) || []).forEach(id => ids.add(id)));
+  SENT_IDX.multi.forEach(([k, id]) => { if (txt.includes(k)) ids.add(id); });
+  /* Wörter, die es mehrfach gibt (gleiche Schreibung, andere Bedeutung): eines davon gelernt reicht */
+  const groups = {}; ids.forEach(id => { const k = coreOf(WMAP[id]).toLowerCase(); (groups[k] = groups[k] || []).push(id); });
+  const out = Object.values(groups); SENT_IDX.cache.set(s.id, out); return out;
+}
+function sentUnlocked(s){ return sentWords(s).every(g => g.some(id => st(id))); }
 /* ============ SATZWERKSTATT: 11 Sätze, alle Vokabeln eines Themas ============ */
 const SESSION_N = 11;
 const SWAP = {"is":"are","are":"is","am":"is","my":"me","his":"her","her":"his","their":"they","they":"their","in":"on","on":"in","an":"a","isn't":"don't","don't":"isn't","I'm":"I","can":"am"};
@@ -5347,7 +5388,7 @@ function pickSentences(n, only, needBad){
   const due = shuffle(c.filter(s=>ss(s.id) && ss(s.id).due<=t && ss(s.id).up!==t)).sort((a,b)=>pri(a)-pri(b));
   const fresh = shuffle(c.filter(s=>!ss(s.id))).sort((a,b)=>pri(a)-pri(b));
   let out = due.concat(fresh).slice(0,n);
-  if (needBad && out.length<n) out = out.concat(shuffle(c.filter(s=>!out.includes(s))).slice(0,n-out.length));
+  if (needBad && out.length<n) out = out.concat(shuffle(c.filter(s=>!out.includes(s))).slice(0,n-out.length));   /* c enthält nur freigeschaltete Sätze */
   if (only && out.length<n) out = out.concat(pickSentences(n-out.length, null, needBad).filter(s=>!out.includes(s)));
   if (!only && !needBad && n>=2 && out.length && !out.some(s=>s.pl==="gram")){
     const g = due.concat(fresh).find(s=>s.pl==="gram"); if (g) out[out.length-1] = g;
@@ -5588,7 +5629,31 @@ function buildWordQueue(news, reviews){
   revs.forEach(w=>q.push({kind:"word",w}));
   return q;
 }
-function startDaily(){
+/* ---------- Zwei getrennte Einheiten: NEUE WÖRTER lernen und WIEDERHOLEN ----------
+   Neue Wörter: sehen, hören, abschreiben, dann nur erkennen (antippen). Aus dem Kopf schreiben erst ab dem nächsten Tag.
+   Wiederholen: nur Wörter, die schon gelernt sind, höchstens 10. Nichts wird abgefragt, was noch nicht dran war. */
+const NEW_N = () => testActive() ? Math.min(8, planNew(0)) : 6;
+const relearnWords = () => W.filter(w => st(w.id) && st(w.id).relearn);
+function startNew(){
+  const rel = relearnWords().slice(0, 2), nws = rel.concat(newWords().slice(0, Math.max(0, NEW_N() - rel.length)));
+  if (!nws.length){ toast("Alle Wörter sind schon gelernt! Wiederhole sie oder frag Mama oder Papa nach der nächsten Unit."); return; }
+  const q = [];
+  for (let i = 0; i < nws.length; i += 3){
+    const g = nws.slice(i, i + 3);
+    g.forEach(w => q.push({kind:"intro", w}));
+    shuffle(g).forEach(w => q.push({kind:"word", w, fresh:true, type:"choosede"}));
+  }
+  shuffle(nws).forEach(w => q.push({kind:"word", w, fresh:true, type:"choose"}));
+  begin("daily", q); M.sub = "new";
+}
+function startReview(){
+  const due = dueWords().slice(0, 10);
+  if (!due.length){ toast("Gerade gibt es nichts zu wiederholen. Lern doch neue Wörter!"); return; }
+  const q = shuffle(due).map(w => ({kind:"word", w}));
+  pickSentences(1).forEach(x => q.push({kind:"sent", s:x}));
+  begin("daily", q); M.sub = "review";
+}
+function startDailyOld(){
   const dueAll = dueWords();
   const nws = newWords().slice(0, planNew(dueAll.length));
   const q = buildWordQueue(nws, dueAll.slice(0,12));
@@ -5598,6 +5663,7 @@ function startDaily(){
   if (!q.length){ toast("Alles geschafft für heute!"); return; }
   begin("daily", q);
 }
+function startDaily(){ return newWords().length || relearnWords().length ? startNew() : startReview(); }
 function startTest(){
   if (!testActive()) return startDaily();
   const pl = S.test.pl, ws = W.filter(w=>inPl(w,pl));
@@ -5819,7 +5885,7 @@ function bindForm(fn){ const f=$("#typeForm"); if (f) f.addEventListener("submit
 function renderIntroCard(w){
   const p = PMAP[w.pl];
   card().innerHTML = coach(M.hatch && M.i===0 ? `Knack! Ich bin geschlüpft! Ich heiße ${esc(G())}. Bringst du mir Englisch bei?` : "Was ist das für ein Wort? Bring es mir bei!") + `<div class="card">
-    <span class="stagebadge">Neues Wort · ${esc(p.name)}</span>
+    <span class="stagebadge">${st(w.id) && st(w.id).relearn ? "Nochmal in Ruhe lernen" : "Neues Wort"} · ${esc(p.name)}</span>
     <div class="row" style="align-items:flex-start">
       <div style="flex:1;min-width:0"><div class="big">${esc(w.en)}</div>${w.ipa?`<div class="ipa">[${esc(w.ipa)}]</div>`:""}</div>
       <div class="row" style="gap:8px">${speakerBtn(sayText(w))}${speakerBtn(sayText(w),"",true)}</div>
@@ -5841,14 +5907,17 @@ function copyCheck(){
   const ok = n && (n===target || lev(n,target)<=1 || checkWord(w,v).ok);
   if (!ok){ inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); sfx("bad"); inp.placeholder = "Schau genau hin und schreib es ab"; return; }
   if (!st(w.id)){ S.words[w.id] = {b:1,due:addDays(today(),1),up:today(),r:0,w:0,last:today(),seen:today()}; feed(1); save(); }
+  else if (st(w.id).relearn){ const x = st(w.id); delete x.relearn; x.b = 1; x.due = addDays(today(),1); x.seen = today(); save(); }
   sfx("gull"); addXP(3); M.xp += 3; floatXP(inp,"+3");
   M.i++; next();
 }
 function pickType(w, it){
   if (it.type) return it.type;
-  if (it.fresh) return "type";
+  if (it.fresh) return "choose";
+  if (M.easy > 0 && !it.boss && M.mode !== "exam"){ M.easy--; M.easyNow = true; return "choose"; }   /* Frust-Bremse */
   const s = st(w.id), b = s ? s.b : 1;
-  let opts = b<=1 ? ["type","listen"] : b===2 ? ["type","gap","listen"] : ["type","gap","say","type"];
+  if (s && s.chk && s.last === s.seen && b <= 2) return "choose";   /* im Wortcheck nur geschätzt oder per Daumen markiert: erst einmal sanft erkennen */
+  let opts = b<=1 ? ["choose","listen"] : b===2 ? ["type","gap","listen"] : ["type","gap","say","type"];
   if (it.boss) opts = ["type","listen","type"];
   opts = opts.filter(t=>feasible(t,w));
   const notSame = opts.filter(t=>t!==M.lastType);
@@ -5857,6 +5926,7 @@ function pickType(w, it){
 }
 function feasible(t,w){
   if (t==="listen") return HAS_TTS;
+  if (t==="choose" || t==="choosede") return chooseOpts(w).length >= 3;
   if (t==="say") return srOK;
   if (t==="gap") return gapMatch(w)!==null;
   return true;
@@ -5868,14 +5938,32 @@ function gapMatch(w){
   const start = m.index + m[1].length;
   return {before:w.ex.slice(0,start), word:m[2], after:w.ex.slice(start+m[2].length)};
 }
+/* Auswahl: das richtige Wort und zwei aus demselben Thema, ähnlich lang */
+function chooseOpts(w){
+  const mine = deParts(w), bad = x => x.id===w.id || norm(x.en)===norm(w.en) || x.de===w.de || deParts(x).some(d=>mine.includes(d));
+  let pool = W.filter(x => x.pl===w.pl && !bad(x));
+  if (pool.length < 4) pool = pool.concat(W.filter(x => x.pl!==w.pl && unitOf(x.pl)===unitOf(w.pl) && !bad(x)));
+  const L = w.en.length; pool = shuffle(pool).sort((a,b)=>Math.abs(a.en.length-L)-Math.abs(b.en.length-L)).slice(0, 6);
+  return shuffle([w, ...shuffle(pool).slice(0, 2)]);
+}
 const ASKS = ["Wie heißt das auf Englisch?","Hilf mir! Wie sagt man das?","Ich hab's vergessen … wie war das nochmal?","Weißt du das noch? Ich nicht mehr!"];
 function renderWord(it){
   const w = it.w, type = it.type = pickType(w, it);
   M.lastType = type; M.answered = false; M.hintUsed = false;
-  const head = it.retry ? `<span class="stagebadge" style="color:#C4551A">Nochmal üben</span>` : `<span class="stagebadge">${type==="say"?"Sagen":type==="gap"?"Im Satz":type==="listen"?"Hören & Schreiben":"Schreiben"}</span>`;
-  const bubble = it.boss ? "" : coach(type==="listen" ? "Ich hab da was gehört … was war das?" : type==="gap" ? "In meinem Satz fehlt ein Wort!" : type==="say" ? "Sag es mir laut vor!" : ASKS[rnd(ASKS.length)]);
+  const choose = type==="choose" || type==="choosede";
+  const head = it.retry ? `<span class="stagebadge" style="color:#C4551A">Nochmal, ganz in Ruhe</span>` : `<span class="stagebadge">${choose?"Antippen":type==="say"?"Sagen":type==="gap"?"Im Satz":type==="listen"?"Hören & Schreiben":"Schreiben"}</span>`;
+  const easyMsg = M.easyNow && !it.fresh ? "Wir machen es kurz leichter. Such das richtige Wort aus!" : "";
+  M.easyNow = false;
+  const bubble = it.boss ? "" : coach(easyMsg || (type==="choosede" ? "Weißt du noch, was das heißt?" : type==="choose" ? "Welches Wort ist es? Tipp drauf!" : type==="listen" ? "Ich hab da was gehört … was war das?" : type==="gap" ? "In meinem Satz fehlt ein Wort!" : type==="say" ? "Sag es mir laut vor!" : ASKS[rnd(ASKS.length)]));
   let html = "";
-  if (type==="type"){
+  if (choose){
+    const opts = M.opts = chooseOpts(w), de = type==="choosede";
+    html = `${head}${de ? `<div class="row" style="align-items:center;gap:10px"><div class="big" style="flex:1;min-width:0">${esc(w.en)}</div>${speakerBtn(sayText(w))}</div><div class="ask">Was heißt das auf Deutsch?</div>`
+                        : `<div class="de-big">${esc(w.de)}</div><div class="ask">Welches englische Wort passt?</div>`}
+      <div class="choices">${opts.map((x,k)=>`<button class="choice" data-act="chooseAns" data-k="${k}">${esc(de ? x.de : x.en)}</button>`).join("")}</div>
+      <button class="btn btn-ghost btn-block" data-act="skip">Weiß nicht</button>`;
+    if (de) setTimeout(()=>speak(sayText(w)), 300);
+  } else if (type==="type"){
     html = `${head}<div class="de-big">${esc(w.de)}</div>
       <div class="hint-line" id="hintLine"></div>
       ${inputForm("Auf Englisch schreiben …")}
@@ -5906,7 +5994,13 @@ function renderWord(it){
       <button class="btn btn-ghost btn-block" data-act="skip">Weiß nicht</button>`;
   }
   card().innerHTML = `${bubble}<div class="card">${html}</div>`;
-  if (type!=="say"){ bindForm(doTypeCheck); focusAns(); }
+  if (type!=="say" && !choose){ bindForm(doTypeCheck); focusAns(); }
+}
+function chooseAns(b){
+  if (M.answered) return;
+  const it = M.queue[M.i], w = it.w, k = +b.dataset.k, x = M.opts[k], ok = x.id===w.id;
+  document.querySelectorAll("#card .choice").forEach((c,i)=>{ c.disabled = true; if (M.opts[i].id===w.id) c.classList.add("right"); else if (i===k) c.classList.add("wrong"); });
+  resolveWord(ok, {given: ok ? "" : (it.type==="choosede" ? x.de : x.en)});
 }
 function doTypeCheck(){
   if (M.answered) return;
@@ -6000,7 +6094,9 @@ function resolveWord(ok, opts={}){
   if (M.answered) return; M.answered = true;
   const it = M.queue[M.i], w = it.w;
   if (M.mode==="exam") return examRecord(it, ok, opts, {en:w.en, de:w.de});
-  updateWord(w, ok, "mission", M.wrongSet.has(w.id) || M.hintUsed || it.fresh);
+  const easyType = (it.type==="choose" || it.type==="choosede") && st(w.id) && st(w.id).b>=2;
+  if (!ok && M.wrongSet.has(w.id) && M.sub==="review" && st(w.id)){ st(w.id).relearn = today(); }
+  updateWord(w, ok, "mission", M.wrongSet.has(w.id) || M.hintUsed || it.fresh || easyType);
   afterAnswer(ok, it);
   if (!ok){ M.wrongSet.add(w.id); if (!M.missed.includes(w.en)) M.missed.push(w.en); }
   showSheet(ok, {en:w.en, de:w.de, say:sayText(w), tip: !ok && w.tip ? w.tip : "", ...opts});
@@ -6017,7 +6113,7 @@ function resolveSent(ok, opts={}){
   showSheet(ok, {en:fillN(s.en), de:fillN(s.de), say:fillN(s.en), tip: ok ? "" : (s.tip||""), ...opts});
 }
 const YAY = ["Juhu, danke!","Jetzt hab ich's!","Mmh, ein Fisch!","Das merk ich mir!"];
-const HUH = ["Hä? Jetzt bin ich verwirrt …","Oh nein, das üben wir nochmal.","Hmm, das war wohl nix."];
+const HUH = ["Macht nichts, das lernen wir zusammen!","Fast! Schau, so geht's.","Kein Problem, gleich nochmal in Ruhe."];
 function gullReact(ok){
   if (BETA){ const say = $("#card .coach .say"); if (say) say.textContent = (ok?YAY:HUH)[rnd(ok?YAY.length:HUH.length)]; frPlay($("#card .gmini .fr"), ok ? "celebrate" : "encourage"); return; }
   const g = $("#card .gmini .gull"), box = $("#card .gmini"), say = $("#card .coach .say");
@@ -6029,6 +6125,7 @@ function gullReact(ok){
 }
 function afterAnswer(ok, it){
   if (ok){
+    M.wrongRun = 0;
     M.right++; M.combo++; M.best = Math.max(M.best,M.combo); S.stats.bestCombo = Math.max(S.stats.bestCombo, M.combo);
     const gain = (it.kind==="word" ? 10 : 15) + Math.min(M.combo,10) - (M.hintUsed?6:0);
     M.xp += gain; addXP(gain);
@@ -6039,11 +6136,11 @@ function afterAnswer(ok, it){
     if (M.mode==="boss"){ M.boss.hp--; const a=$("#crab"); a.classList.remove("hit"); void a.getBoundingClientRect(); a.classList.add("hit"); const [x,y]=centerOf(a); burst(x,y,30,["#EF4D67","#FF8A3D","#F2B632"]); renderBoss(); }
   } else {
     M.wrong++; M.combo = 0; sfx("bad"); gullReact(false);
-    if (navigator.vibrate) try{ navigator.vibrate(60); }catch(e){}
+    M.wrongRun = (M.wrongRun||0) + 1; if (M.wrongRun >= 2 && M.mode!=="exam" && M.mode!=="boss") M.easy = 3;   /* zwei Fehler hintereinander: die nächsten 3 Aufgaben leichter */
     if (M.mode==="boss"){ M.boss.shields--; renderBoss(); }
     else if (!it.retry){
       const pos = Math.min(M.i+4, M.queue.length);
-      const again = it.kind==="word" ? {kind:"word", w:it.w, retry:true, type:"type"} : {kind:it.kind==="fix"?"fix":"sent", s:it.s, retry:true, type: it.kind==="fix" ? "fixtap" : "puzzle"};
+      const again = it.kind==="word" ? {kind:"word", w:it.w, retry:true, type:"choose"} : {kind:it.kind==="fix"?"fix":"sent", s:it.s, retry:true, type: it.kind==="fix" ? "fixtap" : "puzzle"};
       M.queue.splice(pos,0,again);
     }
   }
@@ -6054,14 +6151,14 @@ function showSheet(ok, o){
   const sh = $("#sheet");
   sh.className = "sheet show " + (ok?"ok":"no");
   const title = ok ? (o.fix ? `Danke! Jetzt weiß ${esc(G())}, wie es geht.` : o.typo ? "Fast perfekt!" : M.combo>=5 ? `${M.combo}er-Combo!` : `${PRAISE[rnd(PRAISE.length)]} ${esc(G())} hat's gelernt.`)
-              : o.cap ? "Fast!" : (M.mode==="boss" ? "Autsch, Schild verloren!" : o.fix ? "Das war's noch nicht." : "Knapp daneben!");
-  const sub = ok ? (o.typo ? "Kleiner Tippfehler. Richtig geschrieben:" : "") : "Richtig ist:";
+              : o.cap ? "Fast!" : (M.mode==="boss" ? "Autsch, Schild verloren!" : o.fix ? "Das war's noch nicht." : "Macht nichts!");
+  const sub = ok ? (o.typo ? "Kleiner Tippfehler. Richtig geschrieben:" : "") : "So heißt es:";
   const yours = !ok && o.given && o.given.trim() ? `<div class="yours">Deine Antwort: <s>${esc(o.given)}</s></div>` : "";
   const note = o.cap ? `<div class="tip"><b>Achtung:</b> ${o.cap}</div>` : "";
   $("#sheetIn").innerHTML = `<h3>${title}</h3>${sub?`<div class="muted">${sub}</div>`:""}
     <div class="sol">${speakerBtn(o.say)}<div style="min-width:0"><b>${esc(o.en)}</b><small>${esc(o.de)}</small></div></div>
     ${yours}${note}${o.tip?`<div class="tip"><b>Merke:</b> ${o.tip}</div>`:""}
-    ${!ok && M.mode!=="boss"?`<div class="muted" style="font-size:.9rem">Kommt gleich nochmal dran.</div>`:""}
+    ${!ok && M.mode!=="boss"?`<div class="muted" style="font-size:.9rem">Kommt gleich nochmal, dann zum Antippen.</div>`:""}
     <button class="btn ${ok?"btn-good":"btn-bad"} btn-block" data-act="cont" id="contBtn">Weiter</button>`;
   setTimeout(()=>speak(o.say), ok?150:350);
   setTimeout(()=>{ try{ $("#contBtn").focus({preventScroll:true}); }catch(e){} }, 380);
@@ -6150,7 +6247,9 @@ function finish(){
     : M.mode==="sent" ? ["Satzwerkstatt fertig!", `${M.sentOk} von ${M.sentTotal} Sätzen richtig · ${M.sentWords?M.sentWords.size:0} Vokabeln in Sätzen geübt`]
     : M.mode==="fix" ? ["Detektiv-Arbeit erledigt!", `${M.sentOk} von ${M.sentTotal} Fehlern gefunden`]
     : M.mode==="test" ? ["Test-Training geschafft!", "Der Leuchtturm wird stabiler."]
-    : [M.hatch ? `${G()} ist geschlüpft!` : "Unterricht beendet!", M.newCount ? `Du hast ${G()} ${M.newCount} neue Wörter beigebracht.` : "Alle Wiederholungen geschafft."];
+    : M.sub==="review" ? ["Wiederholt!", `${M.right} von ${M.right + M.wrong} gewusst. Du kannst schon ${introduced().length} Wörter.`]
+    : [M.hatch ? `${G()} ist geschlüpft!` : "Neue Wörter gelernt!", M.newCount ? `Du hast ${G()} ${M.newCount} neue Wörter beigebracht. Du kannst schon ${introduced().length} Wörter.` : "Alle Wiederholungen geschafft."];
+  const learned = M.sub==="new" ? M.queue.filter(q=>q.kind==="intro").map(q=>q.w) : [];
   const slept = S.dailyDone===today() && M.mode==="daily";
   $("#s-summary").innerHTML = `<div class="trophy" data-mode="${M.mode}"${M.hatch?' data-hatch="1"':""}>
       <div style="width:150px;margin:0 auto">${myGull()}</div>
@@ -6168,7 +6267,8 @@ function finish(){
     ${growthPanel(M.fish0, M.stage0)}
     ${M.missedS && M.missedS.length?`<div class="panel"><span class="label">Diese Sätze kommen bald nochmal</span>${M.missedS.map(x=>`<div class="row" style="align-items:flex-start">${speakerBtn(x)}<span style="padding-top:12px">${esc(x)}</span></div>`).join("")}</div>`:""}
     ${M.mode==="sent"?`<button class="btn btn-soft btn-block" data-act="sentGo" data-pid="${M.place}">Noch eine Runde mit 11 Sätzen</button>`:""}
-    ${M.missed.length?`<div class="panel"><span class="label">Diese Wörter üben wir morgen nochmal</span><div class="chips">${M.missed.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:""}
+    ${learned.length?`<div class="panel"><span class="label">Heute gelernt</span>${learned.map(w=>`<div class="row" style="align-items:center">${speakerBtn(sayText(w))}<span><b>${esc(w.en)}</b> <span class="muted">${esc(w.de)}</span></span></div>`).join("")}<div class="muted" style="font-size:.88rem">Morgen kommen sie in der Wiederholung dran.</div></div>`:""}
+    ${M.missed.length?`<div class="panel"><span class="label">${M.sub==="new" ? "Die schauen wir morgen nochmal an" : "Diese Wörter üben wir morgen nochmal"}</span><div class="chips">${M.missed.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:""}
     ${slept?`<div class="panel" style="flex-direction:row;align-items:center"><div style="width:56px;flex:none">${myGull({sleep:true})}</div><div><b>Tagesziel erreicht!</b><div class="muted" style="font-size:.88rem">${esc(G())} ist müde und schläft jetzt. Morgen geht's weiter.</div></div></div>`:""}
     ${stickerPanel(newB)}
     ${accPanel(newAccessories())}
@@ -6915,7 +7015,7 @@ function openCheck(){
     </div>
     ${n ? `<button class="btn btn-main btn-block" data-act="wcGo" data-mode="kid" style="min-height:60px">Allein starten</button>
     <button class="btn btn-soft btn-block" data-act="wcGo" data-mode="mama">Mit Mama oder Papa (Eltern werten)</button>
-    ${BETA && !(S.wc && S.wc.i) ? `<button class="hz-alt" style="align-self:center" data-act="startDaily">Lieber gleich Unterricht</button>` : ""}` : `<button class="btn btn-main btn-block" data-act="home">Zum Hafen</button>`}
+    ${BETA && !(S.wc && S.wc.i) ? `<button class="hz-alt" style="align-self:center" data-act="startNew">Lieber neue Wörter lernen</button>` : ""}` : `<button class="btn btn-main btn-block" data-act="home">Zum Hafen</button>`}
     ${S.wc && S.wc.done ? `<p class="muted" style="margin:0;text-align:center">Letzter Wortcheck am ${esc(fmtDay(S.wc.day))}: ${wcCount("k") + wcCount("f") + wcCount("a")} Wörter gekonnt, ${wcCount("u")} zum Üben.</p>` : ""}`;
   show("check");
 }
@@ -6992,7 +7092,7 @@ function wcFinish(){
         <span class="todo"><b>${u}</b><small>zum Üben</small></span></div>
       <p style="margin:0">${plan}</p>
       <p class="muted" style="margin:0;font-size:.85rem">Gewusste Wörter kommen in ein paar Tagen zur Kontrolle wieder. Was dann nicht sitzt, wird ganz normal geübt.</p></div>
-    ${u ? `<button class="btn btn-main btn-block" data-act="startDaily" style="min-height:60px">Jetzt üben</button>` : ""}
+    ${u ? `<button class="btn btn-main btn-block" data-act="startNew" style="min-height:60px">Jetzt üben</button>` : ""}
     <button class="btn btn-soft btn-block" data-act="home">Zum Hafen</button>`;
   show("check"); if (k + a > 20){ confetti(); sfx("win"); }
 }
@@ -7088,7 +7188,7 @@ const ACT = {
     $("#hBubble").innerHTML = `<div style="min-width:0"><span class="who-says">${esc(G())} sagt</span><div class="en">${esc(line.en)}</div>${line.de?`<small class="muted">${esc(line.de)}</small>`:""}</div>${line.en.length>3?`<button class="speak" data-act="say" data-t="${esc(line.en)}" aria-label="Anhören">${I.speaker}</button>`:""}`;
     if (line.en.length>3) speak(line.en);
   },
-  startDaily, startTest, startSentences, startFix, openPost,
+  startDaily, startNew, startReview, startTest, startSentences, startFix, openPost, chooseAns,
   startBoss: () => startBoss(),
   openExtras: renderExtras, openWardrobe: renderWardrobe,
   openOverview: b => renderOverview(b && b.dataset.back),
