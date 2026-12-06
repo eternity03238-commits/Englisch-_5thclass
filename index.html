@@ -7306,6 +7306,56 @@ document.addEventListener("pointermove", e => {
   el.classList.add("tilting");
 }, {passive:true});
 ["pointerup","pointercancel","pointerout"].forEach(t=>document.addEventListener(t, e => { const el = e.target.closest && e.target.closest(TILT); if (el && (t!=="pointerout" || !el.contains(e.relatedTarget))) tiltOff(el); }, {passive:true}));
+/* ============ familyOS-Einstieg (Vertrag familyos-v1) ============
+   familyOS öffnet Möwenflug mit #familyos-v1?mode=flashcards|lighthouse[&lesson=<PLANETS-id>]&return=<Route>.
+   Lernstand, Speicherschlüssel und PWA-Scope bleiben unverändert. Ungültige Fragmente → normaler Start.
+   Der Rücksprung geht nur an die feste familyOS-Adresse + eine streng geprüfte relative Route. */
+const FOS_BASE = "https://familienplaner-git-sprint1-familie-onboarding-katschi.vercel.app"; /* pro Umgebung anpassen */
+const FOS_RET = /^\/explore(\/(missionen|schule))?(\?aufgabe=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$/;
+function fosParse(h){
+  if (typeof h !== "string" || !h.startsWith("#familyos-v1?")) return null;
+  const p = new URLSearchParams(h.slice(13));
+  for (const k of p.keys()) if (!["mode","lesson","return"].includes(k)) return null;
+  const mode = p.get("mode"); if (mode !== "flashcards" && mode !== "lighthouse") return null;
+  const l = p.get("lesson"), lesson = l && Object.prototype.hasOwnProperty.call(PMAP, l) ? l : null;
+  const r = p.get("return") || "", ret = FOS_RET.test(r) ? r : "/explore";
+  return { mode, lesson, ret };
+}
+let FOS_PENDING = fosParse(location.hash);
+if (FOS_PENDING){
+  try { sessionStorage.setItem("fos-entry", JSON.stringify(FOS_PENDING)); sessionStorage.setItem("fos-return", FOS_PENDING.ret); history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+} else {
+  try { const x = JSON.parse(sessionStorage.getItem("fos-entry") || "null"); FOS_PENDING = x && fosParse("#familyos-v1?" + new URLSearchParams({mode:x.mode, ...(x.lesson?{lesson:x.lesson}:{}), return:x.ret})) ; } catch(e) { FOS_PENDING = null; }
+}
+/* „Zurück zu meiner Aufgabe“: feste Leiste, solange diese Sitzung aus familyOS kam. */
+function fosReturnBar(){
+  let r = null; try { r = sessionStorage.getItem("fos-return"); } catch(e) {}
+  if (!r || !FOS_RET.test(r) || document.getElementById("fos-back")) return;
+  const a = document.createElement("a");
+  a.id = "fos-back"; a.href = FOS_BASE + r; a.textContent = "← Zurück zu meiner Aufgabe";
+  a.setAttribute("style", "position:fixed;z-index:9999;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);padding:10px 16px;min-height:44px;box-sizing:border-box;border-radius:999px;background:#243B50;color:#fff;font:600 15px/24px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)");
+  document.body.appendChild(a);
+}
+/* Erst wenn ein Kind mit Möwe da ist (sonst nach dem Onboarding). Gibt true zurück, wenn der Einstieg übernommen hat. */
+function fosGo(){
+  if (!FOS_PENDING || !(S && S.name && S.gull)) return false;
+  const f = FOS_PENDING; FOS_PENDING = null;
+  try { sessionStorage.removeItem("fos-entry"); } catch(e) {}
+  fosReturnBar();
+  if (f.mode === "flashcards"){ if (f.lesson) startDeckKey("kid", f.lesson); else openDeck("kid"); }
+  else if (testActive()) startTest(); else show("home");   /* Leuchtturm-Testkarte steht auf dem Hafen */
+  return true;
+}
+const _fosShow = show;
+show = function(name){ if (FOS_PENDING && ["home","scene","start"].includes(name) && fosGo()) return; return _fosShow(name); };
+fosReturnBar();
+/* Ist Möwenflug schon offen, ändert der Link nur das Fragment (kein Neuladen): dann hier übernehmen. */
+window.addEventListener("hashchange", () => {
+  const f = fosParse(location.hash); if (!f) return;
+  try { sessionStorage.setItem("fos-entry", JSON.stringify(f)); sessionStorage.setItem("fos-return", f.ret); history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+  const old = document.getElementById("fos-back"); if (old) old.remove();
+  FOS_PENDING = f; if (!fosGo()) { /* Onboarding läuft noch: Einstieg wartet */ }
+});
 if (BETA){ sceneBoot(); screensBoot(); }
 if (!famBoot()){
   if (BETA) show("start");   /* Beta: Startseite nach Entwurf v4, "Los geht's" führt weiter */
