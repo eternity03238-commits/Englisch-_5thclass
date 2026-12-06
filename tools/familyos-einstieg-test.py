@@ -69,6 +69,14 @@ async def main():
         await page.evaluate("() => { location.hash = '#familyos-v1?mode=flashcards&lesson=hal&return=%2Fexplore%2Fmissionen'; }"); await page.wait_for_timeout(900)
         scr = await visible_screen(page); ok("Schon offen, nur Fragment geändert → Karteikarten", "s-cards" in scr, scr)
         ok("…mit Rückweg zur Missionen-Übersicht", (await page.evaluate("() => document.getElementById('fos-back')?.href") or "").endswith("/explore/missionen"))
+        # Rückweg zur familyOS-Adresse, von der das Kind kam – aber nie zu einer fremden
+        for ref, want in [("https://familienplaner-git-feature-learning-coach-katschi.vercel.app/explore/lernen", "https://familienplaner-git-feature-learning-coach-katschi.vercel.app/explore"),
+                          ("https://evil.example/x", "https://familienplaner-git-sprint1-familie-onboarding-katschi.vercel.app/explore"),
+                          ("https://familienplaner.vercel.app.evil.example/", "https://familienplaner-git-sprint1-familie-onboarding-katschi.vercel.app/explore")]:
+            await page.goto("about:blank"); await page.goto(BASE); await page.wait_for_timeout(300); await page.evaluate("() => sessionStorage.clear()")
+            await page.goto("about:blank"); await page.goto(BASE + "#familyos-v1?mode=flashcards&lesson=hal&return=%2Fexplore", referer=ref); await page.wait_for_timeout(900)
+            got = await page.evaluate("() => document.getElementById('fos-back')?.href")
+            ok(f"Rückweg-Adresse bei Absender {ref[:40]}", got == want, got)
         ok("Keine Skriptfehler (Lernstand vorhanden)", not errors, "; ".join(errors[:3]))
         await ctx.close()
         # 5) first start: entry waits for onboarding

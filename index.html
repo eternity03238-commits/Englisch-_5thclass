@@ -7310,7 +7310,11 @@ document.addEventListener("pointermove", e => {
    familyOS öffnet Möwenflug mit #familyos-v1?mode=flashcards|lighthouse[&lesson=<PLANETS-id>]&return=<Route>.
    Lernstand, Speicherschlüssel und PWA-Scope bleiben unverändert. Ungültige Fragmente → normaler Start.
    Der Rücksprung geht nur an die feste familyOS-Adresse + eine streng geprüfte relative Route. */
-const FOS_BASE = "https://familienplaner-git-sprint1-familie-onboarding-katschi.vercel.app"; /* pro Umgebung anpassen */
+const FOS_BASE = "https://familienplaner-git-sprint1-familie-onboarding-katschi.vercel.app"; /* Rückfall, wenn der Absender unbekannt ist */
+/* Nur familyOS-Adressen dürfen Rückweg-Ziel sein (Vercel-Projekt „familienplaner“, Vorschau oder Produktion). */
+const FOS_ORIGIN = /^https:\/\/familienplaner(?:-git-[a-z0-9-]+)?(?:-katschi)?\.vercel\.app$/;
+function fosRememberOrigin(){ try { const o = document.referrer ? new URL(document.referrer).origin : ""; if (FOS_ORIGIN.test(o)) sessionStorage.setItem("fos-base", o); } catch(e) {} }
+function fosBase(){ try { const b = sessionStorage.getItem("fos-base"); if (b && FOS_ORIGIN.test(b)) return b; } catch(e) {} return FOS_BASE; }
 const FOS_RET = /^\/explore(\/(missionen|schule))?(\?aufgabe=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$/;
 function fosParse(h){
   if (typeof h !== "string" || !h.startsWith("#familyos-v1?")) return null;
@@ -7323,7 +7327,7 @@ function fosParse(h){
 }
 let FOS_PENDING = fosParse(location.hash);
 if (FOS_PENDING){
-  try { sessionStorage.setItem("fos-entry", JSON.stringify(FOS_PENDING)); sessionStorage.setItem("fos-return", FOS_PENDING.ret); history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+  try { sessionStorage.setItem("fos-entry", JSON.stringify(FOS_PENDING)); sessionStorage.setItem("fos-return", FOS_PENDING.ret); fosRememberOrigin(); history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
 } else {
   try { const x = JSON.parse(sessionStorage.getItem("fos-entry") || "null"); FOS_PENDING = x && fosParse("#familyos-v1?" + new URLSearchParams({mode:x.mode, ...(x.lesson?{lesson:x.lesson}:{}), return:x.ret})) ; } catch(e) { FOS_PENDING = null; }
 }
@@ -7332,7 +7336,7 @@ function fosReturnBar(){
   let r = null; try { r = sessionStorage.getItem("fos-return"); } catch(e) {}
   if (!r || !FOS_RET.test(r) || document.getElementById("fos-back")) return;
   const a = document.createElement("a");
-  a.id = "fos-back"; a.href = FOS_BASE + r; a.textContent = "← Zurück zu meiner Aufgabe";
+  a.id = "fos-back"; a.href = fosBase() + r; a.textContent = "← Zurück zu meiner Aufgabe";
   a.setAttribute("style", "position:fixed;z-index:9999;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);padding:10px 16px;min-height:44px;box-sizing:border-box;border-radius:999px;background:#243B50;color:#fff;font:600 15px/24px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)");
   document.body.appendChild(a);
 }
@@ -7352,7 +7356,7 @@ fosReturnBar();
 /* Ist Möwenflug schon offen, ändert der Link nur das Fragment (kein Neuladen): dann hier übernehmen. */
 window.addEventListener("hashchange", () => {
   const f = fosParse(location.hash); if (!f) return;
-  try { sessionStorage.setItem("fos-entry", JSON.stringify(f)); sessionStorage.setItem("fos-return", f.ret); history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+  try { sessionStorage.setItem("fos-entry", JSON.stringify(f)); sessionStorage.setItem("fos-return", f.ret); fosRememberOrigin(); history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
   const old = document.getElementById("fos-back"); if (old) old.remove();
   FOS_PENDING = f; if (!fosGo()) { /* Onboarding läuft noch: Einstieg wartet */ }
 });
