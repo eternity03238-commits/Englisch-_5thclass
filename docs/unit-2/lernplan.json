@@ -1,0 +1,2147 @@
+{
+  "formatVersion": 1,
+  "unit": "u2",
+  "title": "A new week at Varndean",
+  "status": "planning-only",
+  "sources": {
+    "repository": "eternity03238-commits/Englisch-_5thclass",
+    "appCommit": "0a0900df4f249606493d336a4bacf09af6a130a1",
+    "app": "index.html",
+    "assetCommit": "d1a75db97d5650be47c6a2a02485ad40610ead5e",
+    "world": "beta/assets/world/manifest.json",
+    "vocabulary": "data/textbook-vocabulary.json",
+    "sourcePages": [
+      52,
+      71
+    ],
+    "vocabularyPages": [
+      240,
+      247
+    ],
+    "originalPhotosIncluded": false
+  },
+  "map": "varndean/varndean-uebersicht-640.webp",
+  "locations": [
+    {
+      "label": "Schultor",
+      "pl": "u2_weg",
+      "id": "varndean-schultor",
+      "exterior": "varndean/varndean-schultor-640.webp",
+      "reward": "varndean/varndean-schultor-licht-640.webp",
+      "interior": "varndean/varndean-schultor-innen-640.webp",
+      "interiorId": "varndean-schultor-innen"
+    },
+    {
+      "label": "Uhrturm",
+      "pl": "u2_uhr",
+      "id": "varndean-uhrturm",
+      "exterior": "varndean/varndean-uhrturm-640.webp",
+      "reward": "varndean/varndean-uhrturm-licht-640.webp",
+      "interior": "varndean/varndean-uhrturm-innen-640.webp",
+      "interiorId": "varndean-uhrturm-innen"
+    },
+    {
+      "label": "Klassenflügel",
+      "pl": "u2_klasse",
+      "id": "varndean-klassenfluegel",
+      "exterior": "varndean/varndean-klassenfluegel-640.webp",
+      "reward": "varndean/varndean-klassenfluegel-licht-640.webp",
+      "interior": "hafenstadt/klassenzimmer-640.webp",
+      "interiorId": "schule-am-meer-klassenzimmer"
+    },
+    {
+      "label": "Kantine",
+      "pl": "u2_kantine",
+      "id": "varndean-kantine",
+      "exterior": "varndean/varndean-kantine-640.webp",
+      "reward": "varndean/varndean-kantine-licht-640.webp",
+      "interior": "varndean/varndean-kantine-innen-640.webp",
+      "interiorId": "varndean-kantine-innen"
+    },
+    {
+      "label": "Aula",
+      "pl": "u2_aula",
+      "id": "varndean-aula",
+      "exterior": "varndean/varndean-aula-640.webp",
+      "reward": "varndean/varndean-aula-licht-640.webp",
+      "interior": "varndean/varndean-aula-innen-640.webp",
+      "interiorId": "varndean-aula-innen"
+    },
+    {
+      "label": "Kalender-Garten",
+      "pl": "u2_kalender",
+      "id": "varndean-kalender",
+      "exterior": "varndean/varndean-kalender-640.webp",
+      "reward": "varndean/varndean-kalender-licht-640.webp",
+      "interior": "varndean/varndean-kalender-innen-640.webp",
+      "interiorId": "varndean-kalender-innen"
+    }
+  ],
+  "packs": [
+    {
+      "id": "P01",
+      "contextPage": 52,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Treffen vor dem Schultor",
+      "wordIds": [
+        "u2-05",
+        "u2-01",
+        "u2-02",
+        "u2-03",
+        "u2-17"
+      ],
+      "task": "Vereinbare einen Treffpunkt und begründe deine Wahl.",
+      "model": "Let’s meet in the playground at nine o’clock because our friends are there."
+    },
+    {
+      "id": "P02",
+      "contextPage": 54,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Nah oder weit?",
+      "wordIds": [
+        "u2-06",
+        "u2-07",
+        "u2-08",
+        "u2-13",
+        "u2-14",
+        "u2-11"
+      ],
+      "task": "Zeige zwei Schulwege und wähle das passende Gegenwort.",
+      "model": "I walk to school because I live near it."
+    },
+    {
+      "id": "P03",
+      "contextPage": 54,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Morgens unterwegs",
+      "wordIds": [
+        "u2-09",
+        "u2-10",
+        "u2-12",
+        "u2-18",
+        "u2-26",
+        "u2-28"
+      ],
+      "task": "Wer bringt wen wohin? Wechsle von I zu she.",
+      "model": "Mum brings me to school before she goes to work."
+    },
+    {
+      "id": "P04",
+      "contextPage": 54,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Eine Karte hilft",
+      "wordIds": [
+        "u2-20",
+        "u2-22",
+        "u2-21",
+        "u2-23",
+        "u2-24",
+        "u2-25"
+      ],
+      "task": "Friedrich verwechselt den Raumplan mit dem Stundenplan. Hilf ihm.",
+      "model": "The map shows the school grounds. The timetable shows the lessons."
+    },
+    {
+      "id": "P05",
+      "contextPage": 54,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Wie ist er so?",
+      "wordIds": [
+        "u2-15",
+        "u2-16",
+        "u2-27",
+        "u2-29",
+        "u2-31",
+        "u2-32"
+      ],
+      "task": "Frage nach einer Person und kündige ein Geheimnis an.",
+      "model": "What’s he like? He loves music. Can you keep a secret?"
+    },
+    {
+      "id": "P06",
+      "contextPage": 55,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Fächer am Vormittag",
+      "wordIds": [
+        "u2-33",
+        "u2-37",
+        "u2-38",
+        "u2-39",
+        "u2-62",
+        "u2-65"
+      ],
+      "task": "Lies den ersten Unterricht von Montag, Mittwoch und Donnerstag ab.",
+      "model": "We have French on Monday and history on Wednesday."
+    },
+    {
+      "id": "P07",
+      "contextPage": 55,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Fächer mit Dingen verbinden",
+      "wordIds": [
+        "u2-34",
+        "u2-35",
+        "u2-36",
+        "u2-61",
+        "u2-63",
+        "u2-64"
+      ],
+      "task": "Ordne Pinsel, Werkbank, Bühne, Computer, Note und Turnschuh zu.",
+      "model": "We have PE on Wednesday and art on Friday."
+    },
+    {
+      "id": "P08",
+      "contextPage": 55,
+      "kind": "page-inspired",
+      "scene": "varndean-aula",
+      "title": "Wo müssen wir hin?",
+      "wordIds": [
+        "u2-42",
+        "u2-45",
+        "u2-46",
+        "u2-47",
+        "u2-67",
+        "u2-68"
+      ],
+      "task": "Wähle für Essen, Bücher und Sport jeweils ein Ziel.",
+      "model": "We read in the library and eat in the canteen."
+    },
+    {
+      "id": "P09",
+      "contextPage": 56,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Unsere Gewohnheiten",
+      "wordIds": [
+        "u2-43",
+        "u2-44",
+        "u2-59",
+        "u2-60",
+        "u2-80",
+        "u2-30"
+      ],
+      "task": "Wechsle die Person und behalte die Zeit bei.",
+      "model": "I often do sport in the evening. She often does sport too."
+    },
+    {
+      "id": "P10",
+      "contextPage": 57,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Wie klingt das?",
+      "wordIds": [
+        "u2-19",
+        "u2-48",
+        "u2-49",
+        "u2-50",
+        "u2-51"
+      ],
+      "task": "Höre ein Wortpaar und entscheide, was sich reimt.",
+      "model": "Do “light” and “night” rhyme? Yes, they do."
+    },
+    {
+      "id": "P11",
+      "contextPage": 57,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Die Tür geht auf",
+      "wordIds": [
+        "u2-52",
+        "u2-53",
+        "u2-54",
+        "u2-55",
+        "u2-56",
+        "u2-57"
+      ],
+      "task": "Zeige hinein, hinaus oder hinsetzen. Ergänze dann das Verb.",
+      "model": "The man comes into the room and sits down."
+    },
+    {
+      "id": "P12",
+      "contextPage": 58,
+      "kind": "page-inspired",
+      "scene": "varndean-uhrturm",
+      "title": "Vom Zifferblatt zur Pause",
+      "wordIds": [
+        "u2-04",
+        "u2-69",
+        "u2-72",
+        "u2-73",
+        "u2-40"
+      ],
+      "task": "Stelle zwei Uhrzeiten ein und sage, wann die Pause beginnt.",
+      "model": "Our break starts at quarter to eleven."
+    },
+    {
+      "id": "P13",
+      "contextPage": 58,
+      "kind": "page-inspired",
+      "scene": "varndean-uhrturm",
+      "title": "Mittag oder Mitternacht?",
+      "wordIds": [
+        "u2-70",
+        "u2-71",
+        "u2-86",
+        "u2-84",
+        "u2-85"
+      ],
+      "task": "Sortiere Ereignisse auf einem Tageskreis. Sage, wann die Schule aus ist.",
+      "model": "School ends at five to three in the afternoon."
+    },
+    {
+      "id": "P14",
+      "contextPage": 59,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Vom Aufruf zum Raumwechsel",
+      "wordIds": [
+        "u2-74",
+        "u2-75",
+        "u2-76",
+        "u2-78",
+        "u2-79",
+        "u2-88"
+      ],
+      "task": "Bringe die Bilder in eine mögliche Reihenfolge und erzähle von zwei Fächern.",
+      "model": "We change rooms between lessons."
+    },
+    {
+      "id": "P15",
+      "contextPage": 59,
+      "kind": "page-inspired",
+      "scene": "varndean-kantine",
+      "title": "Was geht in der Pause?",
+      "wordIds": [
+        "u2-41",
+        "u2-66",
+        "u2-81",
+        "u2-82",
+        "u2-83",
+        "u2-87"
+      ],
+      "task": "Wähle einen Ort für das Essen und erzähle, was danach passiert.",
+      "model": "We eat lunch in the playground. We do our homework at home."
+    },
+    {
+      "id": "P16",
+      "contextPage": 60,
+      "kind": "page-inspired",
+      "scene": "varndean-schultor",
+      "title": "Ein Wort erraten",
+      "wordIds": [
+        "u2-89",
+        "u2-90",
+        "u2-91",
+        "u2-92",
+        "u2-93",
+        "u2-110"
+      ],
+      "task": "Nutze Satz, Wortfamilie oder Ähnlichkeit zum Deutschen als Hinweis.",
+      "model": "I get up early. It’s a long walk to the bus stop."
+    },
+    {
+      "id": "P17",
+      "contextPage": 61,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Unsere Uniform",
+      "wordIds": [
+        "u2-77",
+        "u2-102",
+        "u2-117",
+        "u2-58"
+      ],
+      "task": "Vergleiche zwei Uniformen und beschreibe, was jemand trägt.",
+      "model": "We wear blue blazers. Where can we buy them?"
+    },
+    {
+      "id": "P18",
+      "contextPage": 62,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Zwei Fakten und ein Trick",
+      "wordIds": [
+        "u2-97",
+        "u2-98",
+        "u2-99",
+        "u2-100",
+        "u2-101",
+        "u2-108"
+      ],
+      "task": "Suche im Kurzprofil nach einem Beleg für deine Wahl.",
+      "model": "Which sentence is false? Read the facts and guess."
+    },
+    {
+      "id": "P19",
+      "contextPage": 62,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Wer ist dran?",
+      "wordIds": [
+        "u2-95",
+        "u2-103",
+        "u2-104",
+        "u2-105",
+        "u2-106",
+        "u2-107"
+      ],
+      "task": "Melde dich und prüfe den zweiten Satz über das Frühstück.",
+      "model": "Put your hand up, please. Don’t shout."
+    },
+    {
+      "id": "P20",
+      "contextPage": 63,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Eine Behauptung richtigstellen",
+      "wordIds": [
+        "u2-109",
+        "u2-111",
+        "u2-112",
+        "u2-113",
+        "u2-131"
+      ],
+      "task": "Korrigiere eine Aussage über eine erfundene Person. Versöhne zwei Kinder.",
+      "model": "Sam works in a café. He doesn’t have a café."
+    },
+    {
+      "id": "P21",
+      "contextPage": 66,
+      "kind": "page-inspired",
+      "scene": "varndean-aula",
+      "title": "Eine Tour für Gäste",
+      "wordIds": [
+        "u2-114",
+        "u2-115",
+        "u2-116",
+        "u2-118",
+        "u2-119",
+        "u2-120"
+      ],
+      "task": "Ordne eine Ansage der Aula und ein Spiel dem Sportplatz zu.",
+      "model": "Our team plays against another school."
+    },
+    {
+      "id": "P22",
+      "contextPage": 67,
+      "kind": "page-inspired",
+      "scene": "varndean-klassenfluegel",
+      "title": "Höflich nachfragen",
+      "wordIds": [
+        "u2-94",
+        "u2-121",
+        "u2-122",
+        "u2-123",
+        "u2-124",
+        "u2-125"
+      ],
+      "task": "Bitte um Hilfe und reagiere höflich, wenn du fertig bist.",
+      "model": "Excuse me, when is the exam?"
+    },
+    {
+      "id": "P23",
+      "contextPage": 68,
+      "kind": "page-inspired",
+      "scene": "varndean-kantine",
+      "title": "Hier oder dort?",
+      "wordIds": [
+        "u2-96",
+        "u2-126",
+        "u2-127",
+        "u2-128",
+        "u2-129",
+        "u2-130"
+      ],
+      "task": "Vergleiche zwei Tabletts und bestelle etwas.",
+      "model": "These salads are for us. Those are for the cook."
+    },
+    {
+      "id": "P24",
+      "contextPage": 68,
+      "kind": "page-inspired",
+      "scene": "varndean-kantine",
+      "title": "Was kann Hugo?",
+      "wordIds": [
+        "u2-132",
+        "u2-133",
+        "u2-134",
+        "u2-135",
+        "u2-137",
+        "u2-140"
+      ],
+      "task": "Erkläre Hugos Fähigkeit und sag, wie du sie findest.",
+      "model": "Hugo can beam a city into my room. Is it exciting or creepy?"
+    },
+    {
+      "id": "P25",
+      "contextPage": 68,
+      "kind": "page-inspired",
+      "scene": "varndean-kalender",
+      "title": "Ein Treffen im Café",
+      "wordIds": [
+        "u2-136",
+        "u2-138",
+        "u2-139",
+        "u2-141",
+        "u2-145",
+        "u2-146"
+      ],
+      "task": "Schlage ein Treffen vor. Frage nach dem Datum.",
+      "model": "When can we meet for ice cream? How about the weekend?"
+    },
+    {
+      "id": "P26",
+      "contextPage": 70,
+      "kind": "page-inspired",
+      "scene": "varndean-kalender",
+      "title": "Herbst im Schulkalender",
+      "wordIds": [
+        "u2-143",
+        "u2-144",
+        "u2-162",
+        "u2-163",
+        "u2-164",
+        "u2-165"
+      ],
+      "task": "Lies den Beginn des Herbsttrimesters und den Infoabend ab.",
+      "model": "The autumn term starts in September."
+    },
+    {
+      "id": "P27",
+      "contextPage": 70,
+      "kind": "page-inspired",
+      "scene": "varndean-kalender",
+      "title": "Vom Winter zum Frühling",
+      "wordIds": [
+        "u2-151",
+        "u2-153",
+        "u2-154",
+        "u2-155",
+        "u2-156",
+        "u2-157"
+      ],
+      "task": "Ordne Wetterbild und Kalendereintrag getrennt zu.",
+      "model": "Parents’ evening is in March."
+    },
+    {
+      "id": "P28",
+      "contextPage": 70,
+      "kind": "page-inspired",
+      "scene": "varndean-kalender",
+      "title": "Der Sommer und die Ferien",
+      "wordIds": [
+        "u2-152",
+        "u2-147",
+        "u2-158",
+        "u2-159",
+        "u2-160",
+        "u2-161"
+      ],
+      "task": "Nenne Sporttag und Ferienende mit dem richtigen Monat.",
+      "model": "Sports day is on the thirtieth of June."
+    },
+    {
+      "id": "P29",
+      "contextPage": 70,
+      "kind": "page-inspired",
+      "scene": "varndean-kalender",
+      "title": "Welcher Tag genau?",
+      "wordIds": [
+        "u2-142",
+        "u2-148",
+        "u2-149",
+        "u2-150"
+      ],
+      "task": "Wechsle zwischen Monat, Datum und gesprochenem Datum.",
+      "model": "The fourth of May comes before the fifth of May."
+    },
+    {
+      "id": "P30",
+      "contextPage": null,
+      "kind": "extension",
+      "scene": "varndean-klassenfluegel",
+      "title": "Eine Präsentation vorbereiten",
+      "wordIds": [
+        "u2-166",
+        "u2-168",
+        "u2-169",
+        "u2-175",
+        "u2-177"
+      ],
+      "task": "Lege Buch und Notizen bereit. Erkläre deine Übungstechnik.",
+      "model": "I write a note and repeat the new word."
+    },
+    {
+      "id": "P31",
+      "contextPage": null,
+      "kind": "extension",
+      "scene": "varndean-schultor",
+      "title": "Ruhig vor der Klasse",
+      "wordIds": [
+        "u2-167",
+        "u2-170",
+        "u2-171",
+        "u2-174",
+        "u2-182",
+        "u2-186"
+      ],
+      "task": "Führe eine kurze Sprechpause vor und ermutige Friedrich.",
+      "model": "Take your time. Breathe in and relax."
+    },
+    {
+      "id": "P32",
+      "contextPage": null,
+      "kind": "extension",
+      "scene": "varndean-uhrturm",
+      "title": "Tempo und Geräusche",
+      "wordIds": [
+        "u2-172",
+        "u2-173",
+        "u2-176",
+        "u2-178",
+        "u2-181"
+      ],
+      "task": "Erkläre den Gegensatz zwischen langsam und schnell mit einer Uhr.",
+      "model": "Stop when the clock beeps."
+    },
+    {
+      "id": "P33",
+      "contextPage": null,
+      "kind": "extension",
+      "scene": "varndean-aula",
+      "title": "Ein überraschender Auftritt",
+      "wordIds": [
+        "u2-179",
+        "u2-180",
+        "u2-183",
+        "u2-184",
+        "u2-185"
+      ],
+      "task": "Erfinde ein mögliches Ende für eine Bühnenszene.",
+      "model": "Just then, a dancer comes on stage. What happens next?"
+    }
+  ],
+  "pages": [
+    {
+      "page": 52,
+      "section": "Start",
+      "title": "Vor dem Schultor",
+      "scene": "varndean-schultor",
+      "method": "Bild beschreiben",
+      "wordIds": [
+        "u2-05",
+        "u2-01",
+        "u2-17",
+        "u2-03",
+        "u2-02"
+      ],
+      "reuseIds": [
+        "sch-18",
+        "sch-26",
+        "sch-23",
+        "ich-29"
+      ],
+      "activities": [
+        {
+          "id": "S52-1",
+          "motif": "A · Säulen, Fahnen, Eingang und Kinder auf der Treppe",
+          "task": "Friedrich sucht seine Freunde. Zeige den Eingang und sag, wo die Gruppe wartet.",
+          "model": "They’re in front of the school."
+        },
+        {
+          "id": "S52-2",
+          "motif": "A · Kinder mit Taschen und Uniform im Vordergrund",
+          "task": "Wohin möchtest du in der Pause? Verbinde Ort und Grund.",
+          "model": "I want to go to the playground because my friends are there."
+        }
+      ],
+      "guidance": "Beschreibe beim zweiten Durchgang einen anderen Treffpunkt. Akzeptiere jede zum gezeigten Ort passende Beschreibung.",
+      "card": {
+        "wordId": "u2-05",
+        "cue": "Schulhof",
+        "answer": "playground",
+        "ex": "We meet in the playground.",
+        "exDe": "Wir treffen uns auf dem Schulhof.",
+        "tip": "Im Schulkontext ist der Pausenhof gemeint. Lass den Ort zeigen, bevor das Wort erscheint."
+      }
+    },
+    {
+      "page": 53,
+      "section": "Start",
+      "title": "Ein Treffen verabreden",
+      "scene": "varndean-schultor",
+      "method": "Termin vereinbaren",
+      "wordIds": [
+        "u2-02",
+        "u2-03",
+        "u2-21",
+        "u2-40",
+        "u2-107"
+      ],
+      "reuseIds": [
+        "sch-13",
+        "sch-20",
+        "sch-31",
+        "u1-57"
+      ],
+      "activities": [
+        {
+          "id": "S53-1",
+          "motif": "B · Zwei Kinder mit Rucksäcken vor dem Eingang",
+          "task": "Du triffst einen Freund am Tor. Verabrede dich für neun Uhr.",
+          "model": "Can we meet at nine o’clock?"
+        },
+        {
+          "id": "S53-2",
+          "motif": "C · Zwei Kinder über einem aufgeschlagenen Heft",
+          "task": "Einer zeigt auf eine Aufgabe. Welches Wort beschreibt seine Hilfe?",
+          "model": "helpful"
+        },
+        {
+          "id": "S53-3",
+          "motif": "D · Eine Gruppe sitzt draußen auf einer Bank",
+          "task": "Wann können die Kinder dort reden? Nenne eine Schulpause.",
+          "model": "We can talk during the break."
+        },
+        {
+          "id": "S53-4",
+          "motif": "E · Unterricht mit erhobenen Händen",
+          "task": "Du kennst die Antwort. Was tust du zuerst?",
+          "model": "I put my hand up."
+        }
+      ],
+      "guidance": "Lass das Kind erst zwei Bilder unterscheiden, dann eine eigene Verabredung mit Ort und Uhrzeit sprechen. Für offene Gründe mehrere Lösungen zulassen.",
+      "card": {
+        "wordId": "u2-02",
+        "cue": "um neun Uhr",
+        "answer": "at nine o’clock",
+        "ex": "I meet my friend at nine o’clock.",
+        "exDe": "Ich treffe meinen Freund um neun Uhr.",
+        "tip": "Bei einer Uhrzeit brauchst du at. Für diese Wendung auch die Ziffer 9 zulassen."
+      }
+    },
+    {
+      "page": 54,
+      "section": "2A",
+      "title": "Der verschwundene Stundenplan",
+      "scene": "varndean-schultor",
+      "method": "Gegenstände unterscheiden",
+      "wordIds": [
+        "u2-04",
+        "u2-05",
+        "u2-06",
+        "u2-13",
+        "u2-14",
+        "u2-20",
+        "u2-21",
+        "u2-22",
+        "u2-25",
+        "u2-26",
+        "u2-29"
+      ],
+      "reuseIds": [
+        "u1-12",
+        "ver-10",
+        "u1-48"
+      ],
+      "activities": [
+        {
+          "id": "S54-1",
+          "motif": "Schulweg im Dialog · zu Fuß, per Fahrrad oder mit der Mutter",
+          "task": "Alice wohnt in der Nähe. Wie kommt sie zur Schule?",
+          "model": "She walks to school."
+        },
+        {
+          "id": "S54-2",
+          "motif": "Drei Kinder betrachten einen Plan",
+          "task": "Friedrich sucht den Weg zum Französischraum. Welches Blatt hilft?",
+          "model": "A map."
+        },
+        {
+          "id": "S54-3",
+          "motif": "Noahs fehlender Plan und Alices Geheimnis",
+          "task": "Jetzt will er wissen, wann Französisch beginnt. Tausche das Blatt aus und erkläre den Unterschied.",
+          "model": "I need my timetable. A map shows me where to go."
+        }
+      ],
+      "guidance": "Zwei unbeschriftete Symbole verwenden. Frage später umgekehrt nach dem Zweck. Alices Geheimnis erst bei der Kantine auflösen.",
+      "card": {
+        "wordId": "u2-25",
+        "cue": "Stundenplan",
+        "answer": "timetable",
+        "ex": "My timetable is in my bag.",
+        "exDe": "Mein Stundenplan ist in meiner Tasche.",
+        "tip": "Auf dem Stundenplan stehen Zeiten und Fächer. Auf der Karte findest du den Weg."
+      }
+    },
+    {
+      "page": 55,
+      "section": "2A",
+      "title": "Ein Fach, ein Raum, eine Zeit",
+      "scene": "varndean-klassenfluegel",
+      "method": "Plan lesen",
+      "wordIds": [
+        "u2-25",
+        "u2-33",
+        "u2-34",
+        "u2-35",
+        "u2-36",
+        "u2-37",
+        "u2-38",
+        "u2-39",
+        "u2-40",
+        "u2-42",
+        "u2-45",
+        "u2-46",
+        "u2-47",
+        "u2-61",
+        "u2-62",
+        "u2-63",
+        "u2-64",
+        "u2-65",
+        "u2-66",
+        "u2-67",
+        "u2-68"
+      ],
+      "reuseIds": [
+        "far-14",
+        "far-15",
+        "far-16",
+        "far-17",
+        "far-18",
+        "u1-72"
+      ],
+      "activities": [
+        {
+          "id": "S55-1",
+          "motif": "Oben · Stundenplan mit fünf Wochentagen, je sechs Stunden und zwei Pausen",
+          "task": "Lies Montag um 09:05 ab. Was kommt direkt danach?",
+          "model": "French, then music."
+        },
+        {
+          "id": "S55-2",
+          "motif": "Oben · Doppelstunden und wiederkehrende Fächer",
+          "task": "An welchen Tagen steht Erdkunde im Plan?",
+          "model": "On Tuesdays and Fridays."
+        },
+        {
+          "id": "S55-3",
+          "motif": "Unten · Lageplan mit Möwe über dem Gelände",
+          "task": "Zeige Turnhalle, Computerräume und Theater. Verbinde die Orte mit möglichen Fächern.",
+          "model": "gym → PE · computer rooms → ICT · theatre → drama"
+        },
+        {
+          "id": "S55-4",
+          "motif": "Unten · Fachtrakt und Mensa",
+          "task": "Wo finden Experimente statt, wo gibt es Essen?",
+          "model": "science block → science · canteen → lunch"
+        },
+        {
+          "id": "S55-5",
+          "motif": "Unten · Vier weitere Stationen",
+          "task": "Ordne Bücher, Spiele im Freien, Versammlung und Malen den Orten zu.",
+          "model": "library · sports fields · assembly hall · art rooms"
+        }
+      ],
+      "guidance": "Biete alternativ einen eigenen Stundenplan oder eine beschriftete Karte an. Sprachen großschreiben, andere Fächer im Satz gewöhnlich klein. Die Zuordnungen sind plausible Beispiele.",
+      "card": {
+        "wordId": "u2-67",
+        "cue": "die Turnhalle",
+        "answer": "gym",
+        "ex": "We have PE in the gym.",
+        "exDe": "Wir haben Sport in der Turnhalle.",
+        "tip": "PE ist das Fach. Gym ist hier der Raum."
+      }
+    },
+    {
+      "page": 56,
+      "section": "2A",
+      "title": "Morgens um acht und um neun",
+      "scene": "varndean-schultor",
+      "method": "Perspektive wechseln",
+      "wordIds": [
+        "u2-02",
+        "u2-10",
+        "u2-13",
+        "u2-18",
+        "u2-59",
+        "u2-80"
+      ],
+      "reuseIds": [
+        "ich-43",
+        "sea-09",
+        "ver-04",
+        "ver-05",
+        "ich-14"
+      ],
+      "activities": [
+        {
+          "id": "S56-1",
+          "motif": "Obere Zeichnung · Junge winkt an der Tür, Tasche und Uhr um acht",
+          "task": "Zeige den Schulweg und wechsle von mir zu ihm.",
+          "model": "I walk to school. → He walks to school."
+        },
+        {
+          "id": "S56-2",
+          "motif": "Untere Zeichnung · Mädchen und Wanduhr um neun",
+          "task": "Nimm ein Buch, öffne es und erzähle aus ihrer Sicht.",
+          "model": "I open my book. → She opens her book."
+        },
+        {
+          "id": "S56-3",
+          "motif": "Zwei Routinen im Wechsel",
+          "task": "Friedrich sagt die Ich-Form, du antwortest mit der anderen Person. Nutze einen eigenen Rhythmus.",
+          "model": "I go. → She goes. · I have lunch. → He has lunch."
+        }
+      ],
+      "guidance": "Verben im Kontext wiederholen. Den Wechsel zwischen walk und walks hörbar machen. Kein Gedicht auswendig abfragen.",
+      "card": {
+        "wordId": "u2-59",
+        "cue": "Gewohnheit im Alltag",
+        "answer": "routine",
+        "ex": "This is my morning routine.",
+        "exDe": "Das ist mein üblicher Ablauf am Morgen.",
+        "tip": "Erzähle, was du jeden Morgen tust. Was tut dein Freund jeden Morgen?"
+      }
+    },
+    {
+      "page": 57,
+      "section": "2A",
+      "title": "Friedrich hört genau hin",
+      "scene": "varndean-klassenfluegel",
+      "method": "Endlaute hören",
+      "wordIds": [
+        "u2-19",
+        "u2-30",
+        "u2-48",
+        "u2-49",
+        "u2-50",
+        "u2-52",
+        "u2-53",
+        "u2-54",
+        "u2-63"
+      ],
+      "reuseIds": [
+        "sch-28",
+        "ver-12",
+        "u1-47"
+      ],
+      "activities": [
+        {
+          "id": "S57-1",
+          "motif": "Porträt des Lehrers und Klassenzimmer im Text",
+          "task": "Hör drei eigene Beispielsätze. Tippe auf den Endlaut des Verbs.",
+          "model": "looks → /s/ · reads → /z/ · teaches → /ɪz/"
+        },
+        {
+          "id": "S57-2",
+          "motif": "Lauttabelle mit drei Spalten",
+          "task": "Ordne dieselben Laute neuen Verben zu. Lass sie bei Bedarf langsam vorsprechen.",
+          "model": "gets → /s/ · knows → /z/ · finishes → /ɪz/"
+        },
+        {
+          "id": "S57-3",
+          "motif": "Raumwechsel zur Musikstunde um 09:55",
+          "task": "Welche Stunde endet um 09:55? Wohin geht es dann?",
+          "model": "French finishes at five to ten. We go to Room 25 for music."
+        }
+      ],
+      "guidance": "Bei fehlendem Ton Lautmuster erklären und eine schriftliche Verbform wählen lassen. Hier zählt das Erkennen des Lauts. Die eigene Aussprache bleibt unbewertet.",
+      "card": {
+        "wordId": "u2-48",
+        "cue": "Klang oder Laut",
+        "answer": "sound",
+        "ex": "Listen to the last sound.",
+        "exDe": "Hör auf den letzten Laut.",
+        "tip": "Hörst du ein Zischen, ein Summen oder eine zusätzliche Silbe?"
+      }
+    },
+    {
+      "page": 58,
+      "section": "2A",
+      "title": "Wie spät ist es wirklich?",
+      "scene": "varndean-uhrturm",
+      "method": "Uhr stellen",
+      "wordIds": [
+        "u2-02",
+        "u2-04",
+        "u2-27",
+        "u2-40",
+        "u2-69",
+        "u2-70",
+        "u2-71",
+        "u2-72",
+        "u2-73",
+        "u2-86"
+      ],
+      "reuseIds": [
+        "u1-26",
+        "far-28",
+        "far-29"
+      ],
+      "activities": [
+        {
+          "id": "S58-1",
+          "motif": "Sechs Digitalanzeigen · 01:30, 02:55, 06:00, 07:35, 10:45, 12:45",
+          "task": "Lies die Uhrzeit. Ordne am oder pm nur mit einem Hinweis zur Tageszeit zu.",
+          "model": "07:35 → twenty-five to eight · 12:45 → quarter to one"
+        },
+        {
+          "id": "S58-2",
+          "motif": "Drei digitale Übungszeiten · 08:20, 08:45, 08:50",
+          "task": "Wechsle von past zu to. Welche Stunde kommt als Nächstes?",
+          "model": "twenty past eight · quarter to nine · ten to nine"
+        },
+        {
+          "id": "S58-3",
+          "motif": "Drei analoge Uhren · 09:15, 11:55, 11:30",
+          "task": "Ordne die gesprochenen Zeiten den Zeigern zu.",
+          "model": "quarter past nine · five to twelve · half past eleven"
+        },
+        {
+          "id": "S58-4",
+          "motif": "Papieruhr in vier Schritten · ausschneiden, Klammer, Zeiger befestigen, einstellen",
+          "task": "Stelle halb neun ein. Lass Friedrich eine falsche Uhr verbessern.",
+          "model": "08:30 → half past eight · 08:45 → quarter to nine"
+        },
+        {
+          "id": "S58-5",
+          "motif": "Mittag und Mitternacht",
+          "task": "Was passt zu zwölf Uhr mittags? Was passt zu Mitternacht?",
+          "model": "12 noon / midday → 12 pm · midnight → 12 am"
+        }
+      ],
+      "guidance": "Zeiger stellen oder über große Tasten wählen. Bei 08:30 auf die bereits vergangene Stunde zeigen. Zeiten ohne Tageskontext niemals eindeutig als am oder pm bewerten.",
+      "card": {
+        "wordId": "u2-04",
+        "cue": "halb neun",
+        "answer": "half past eight",
+        "ex": "I get to school at half past eight.",
+        "exDe": "Ich komme um halb neun in der Schule an.",
+        "tip": "Bei halb neun sind seit acht Uhr 30 Minuten vergangen. Der kurze Zeiger steht zwischen acht und neun."
+      }
+    },
+    {
+      "page": 59,
+      "section": "2A",
+      "title": "Vier Momente eines Schultags",
+      "scene": "varndean-klassenfluegel",
+      "method": "Bilder ordnen",
+      "wordIds": [
+        "u2-40",
+        "u2-66",
+        "u2-74",
+        "u2-75",
+        "u2-77",
+        "u2-79",
+        "u2-81",
+        "u2-83",
+        "u2-85",
+        "u2-87",
+        "u2-88"
+      ],
+      "reuseIds": [
+        "sch-23",
+        "sch-20",
+        "sch-29"
+      ],
+      "activities": [
+        {
+          "id": "S59-1",
+          "motif": "A · Lehrkraft und Klasse beim Anwesenheitsaufruf",
+          "task": "Was geschieht vor der ersten Stunde?",
+          "model": "The teacher reads out our names."
+        },
+        {
+          "id": "S59-2",
+          "motif": "B · Zwei Kinder im Flur beim Mathematikraum",
+          "task": "Wann wechseln sie den Raum?",
+          "model": "Between lessons."
+        },
+        {
+          "id": "S59-3",
+          "motif": "C · Kinder mit Pinseln und Farben",
+          "task": "Welches Fach ist das und in welchem Raum findet es statt?",
+          "model": "We have art in the art room."
+        },
+        {
+          "id": "S59-4",
+          "motif": "D · Gruppen auf dem Schulhof",
+          "task": "Nenne eine Tätigkeit in der Pause. Wo dürfen sie bleiben?",
+          "model": "We can eat in the playground. We stay on the school grounds."
+        }
+      ],
+      "guidance": "Nutze die Zeiten aus dem Buch als Varndean-Beispiel. Ab 08:45 Anmeldung, 10:45 Pause, 12:45 Mittag, 14:55 Schluss. Vergleiche mit dem eigenen Tag ohne die Zeiten zu verallgemeinern.",
+      "card": {
+        "wordId": "u2-88",
+        "cue": "zwischen",
+        "answer": "between",
+        "ex": "I see my friends between lessons.",
+        "exDe": "Zwischen den Stunden sehe ich meine Freunde.",
+        "tip": "Stell dir zwei Unterrichtsstunden vor. Dazwischen liegt der Weg zum nächsten Raum."
+      }
+    },
+    {
+      "page": 60,
+      "section": "2A",
+      "title": "Wörter aus Hinweisen verstehen",
+      "scene": "varndean-schultor",
+      "method": "Bedeutung erschließen",
+      "wordIds": [
+        "u2-59",
+        "u2-89",
+        "u2-90",
+        "u2-91",
+        "u2-92",
+        "u2-93",
+        "u2-110",
+        "u2-13"
+      ],
+      "reuseIds": [
+        "haus-13",
+        "u1-12",
+        "ver-04",
+        "ver-05"
+      ],
+      "activities": [
+        {
+          "id": "S60-1",
+          "motif": "Morgenfolge · Wecker, Dusche, Frühstück",
+          "task": "Zeige bei ‚I’m awake, but I’m still in bed.‘ den Unterschied zwischen aufwachen und aufstehen.",
+          "model": "wake up → aufwachen · get up → aufstehen"
+        },
+        {
+          "id": "S60-2",
+          "motif": "Doppeldeckerbus und Haltestelle",
+          "task": "Ein Bus hält, Kinder warten und steigen ein. Erschließe bus stop und journey.",
+          "model": "bus stop → Bushaltestelle · journey → Fahrt"
+        },
+        {
+          "id": "S60-3",
+          "motif": "Lesehilfe 1 · Ähnlichkeit zum Deutschen",
+          "task": "Welches deutsche Wort hilft bei milk?",
+          "model": "Milch"
+        },
+        {
+          "id": "S60-4",
+          "motif": "Lesehilfe 2 · Wortfamilie",
+          "task": "Wie wird aus write eine Person?",
+          "model": "write → writer → jemand, der schreibt"
+        },
+        {
+          "id": "S60-5",
+          "motif": "Lesehilfe 3 · Zusammenhang",
+          "task": "Was bedeutet shower in einem Satz mit bathroom und Wasser?",
+          "model": "Dusche · have a shower → duschen"
+        }
+      ],
+      "guidance": "Erst eine Vermutung zulassen, dann den hilfreichen Hinweis wählen lassen. Beim nächsten Mal einen anderen Kontext nehmen. Keine Punkte für eine falsche Vermutung abziehen.",
+      "card": {
+        "wordId": "u2-110",
+        "cue": "aufstehen",
+        "answer": "get up",
+        "ex": "I get up at seven.",
+        "exDe": "Ich stehe um sieben auf.",
+        "tip": "Du kannst schon wach sein und noch im Bett liegen. Bei get up stehst du auf."
+      }
+    },
+    {
+      "page": 61,
+      "section": "2A",
+      "title": "Entwirf eine Schuluniform",
+      "scene": "varndean-klassenfluegel",
+      "method": "Varianten vergleichen",
+      "wordIds": [
+        "u2-77",
+        "u2-102",
+        "u2-117",
+        "u2-58"
+      ],
+      "reuseIds": [
+        "sch-21",
+        "sch-22",
+        "sch-23",
+        "far-02",
+        "far-05",
+        "far-06",
+        "far-11"
+      ],
+      "activities": [
+        {
+          "id": "S61-1",
+          "motif": "Oben links · Helle Hemden, gestreifte Krawatten, dunkle Hosen und Röcke",
+          "task": "Wähle zwei Kleidungsstücke und nenne eine Farbe.",
+          "model": "a white shirt · a striped tie"
+        },
+        {
+          "id": "S61-2",
+          "motif": "Oben rechts · Blaue Blazer und graue Pullover mit Wappen",
+          "task": "Finde das Wappen und beschreibe, wo es sitzt.",
+          "model": "The crest is on the blazer."
+        },
+        {
+          "id": "S61-3",
+          "motif": "Unten links · Rote Pullover über weißen Kragen",
+          "task": "Was trägt die Gruppe anstelle eines Blazers?",
+          "model": "They wear red pullovers."
+        },
+        {
+          "id": "S61-4",
+          "motif": "Unten rechts · Dunkle Blazer und gestreifte Krawatten",
+          "task": "Gestalte ein eigenes Outfit. Beschreibe einen Unterschied zu den Bildern.",
+          "model": "We wear green ties and blue blazers."
+        }
+      ],
+      "guidance": "Übertrage die Lesestrategien von S. 60 auf stripes, crest und instead of. Biete jedes Kleidungsstück allen Kindern an. Ein Wappen oder eine Farbe genügt als freie Idee.",
+      "card": {
+        "wordId": "u2-77",
+        "cue": "tragen, etwa Kleidung",
+        "answer": "wear",
+        "ex": "We wear blue blazers at school.",
+        "exDe": "Wir tragen in der Schule blaue Blazer.",
+        "tip": "Wear beschreibt, was du anhast. Bring bedeutet mitbringen."
+      }
+    },
+    {
+      "page": 62,
+      "section": "2B",
+      "title": "Zwei Wahrheiten und eine erfundene Aussage",
+      "scene": "varndean-klassenfluegel",
+      "method": "Aussage prüfen",
+      "wordIds": [
+        "u2-94",
+        "u2-97",
+        "u2-99",
+        "u2-101",
+        "u2-104",
+        "u2-105",
+        "u2-106",
+        "u2-107",
+        "u2-108",
+        "u2-109"
+      ],
+      "reuseIds": [
+        "u1-30",
+        "sch-40",
+        "sch-43"
+      ],
+      "activities": [
+        {
+          "id": "S62-1",
+          "motif": "Oben · Eine Schülerin kommt zu spät",
+          "task": "Finde eine passende Entschuldigung und eine freundliche Antwort.",
+          "model": "Sorry I’m late. → That’s OK. Come in, please."
+        },
+        {
+          "id": "S62-2",
+          "motif": "Unten · Ein Schüler stellt seinen Partner vor, mehrere Hände gehen hoch",
+          "task": "In Zanes Profil stehen Rugby, ein Apfel am Morgen und Papas Café. Prüfe die Aussagen ‚He plays tennis. He eats an apple every morning. His dad has a café.‘",
+          "model": "The first sentence is false. He plays rugby."
+        },
+        {
+          "id": "S62-3",
+          "motif": "Spielrunde · zwei wahre Aussagen und eine falsche",
+          "task": "Du kennst die Lösung. Wie meldest du dich?",
+          "model": "I put my hand up."
+        }
+      ],
+      "guidance": "Ein Profil muss sichtbar sein. Genau eine falsche Aussage je Runde. Zanes Vater hat ein Café. Den vorhandenen Negativsatz u2-109 ausschließlich als falsche Behauptung oder mit einer erfundenen anderen Figur üben.",
+      "card": {
+        "wordId": "u2-107",
+        "cue": "sich melden",
+        "answer": "put your hand up",
+        "ex": "Please put your hand up first.",
+        "exDe": "Bitte melde dich zuerst.",
+        "tip": "In der Aufforderung heißt es your hand. Über dich sagst du my hand."
+      }
+    },
+    {
+      "page": 63,
+      "section": "2B",
+      "title": "Sich entschuldigen und widersprechen",
+      "scene": "varndean-klassenfluegel",
+      "method": "Dialog ergänzen",
+      "wordIds": [
+        "u2-97",
+        "u2-101",
+        "u2-110",
+        "u2-111",
+        "u2-112",
+        "u2-131"
+      ],
+      "reuseIds": [
+        "u1-30",
+        "ich-55",
+        "sea-09",
+        "sea-27",
+        "tie-18"
+      ],
+      "activities": [
+        {
+          "id": "S63-1",
+          "motif": "Foto · Zwei Schüler geben sich die Hand",
+          "task": "Ben hat Noah ausgelacht. Gib Ben und Noah je eine freundliche Sprechblase.",
+          "model": "I’m sorry, Noah. → That’s OK, Ben."
+        },
+        {
+          "id": "S63-2",
+          "motif": "Im Gespräch · Gitarre, Hunde und eine Behauptung zum Aufstehen",
+          "task": "Noah spielt Gitarre und mag Hunde. Was stimmt an der Behauptung mit sechs Uhr nicht?",
+          "model": "He doesn’t get up at six every morning."
+        },
+        {
+          "id": "S63-3",
+          "motif": "Comic · Eine Möwe schnappt sich ein Sandwich",
+          "task": "Erzähle erst aus Sicht der Möwe und dann aus Sicht des Mädchens.",
+          "model": "I like sandwiches. → I don’t like seagulls."
+        }
+      ],
+      "guidance": "Trenne miteinander lachen und jemanden auslachen. Akzeptiere als Reaktion auch eine Grenze oder das Angebot, Hilfe zu holen. Keine privaten Erlebnisse erfragen.",
+      "card": {
+        "wordId": "u2-111",
+        "cue": "verletzen",
+        "answer": "hurt",
+        "ex": "Mean words can hurt.",
+        "exDe": "Gemeine Worte können verletzen.",
+        "tip": "Auch Worte können wehtun. Hier geht es um Gefühle."
+      }
+    },
+    {
+      "page": 64,
+      "section": "2B",
+      "title": "Wer macht was?",
+      "scene": "varndean-klassenfluegel",
+      "method": "Verneinung bilden",
+      "wordIds": [
+        "u2-13",
+        "u2-16",
+        "u2-97",
+        "u2-109",
+        "u2-113"
+      ],
+      "reuseIds": [
+        "ich-57",
+        "ver-18",
+        "ver-09",
+        "tie-15",
+        "far-02"
+      ],
+      "activities": [
+        {
+          "id": "S64-1",
+          "motif": "Foto und Häkchentabelle · Alice und Zane",
+          "task": "Alice geht zu Fuß und spielt Hockey. Zane spielt Rugby. Korrigiere ‚Zane walks to school.‘",
+          "model": "Zane doesn’t walk to school."
+        },
+        {
+          "id": "S64-2",
+          "motif": "Vergleichstabelle · gemeinsame und unterschiedliche Aktivitäten",
+          "task": "Beide mögen Schwimmen, beide lernen kein Polnisch. Bilde einen Satz über beide.",
+          "model": "They like swimming. They don’t learn Polish."
+        },
+        {
+          "id": "S64-3",
+          "motif": "Scout mit roter Mütze und Fischgräten",
+          "task": "Welche Behauptung über Fisch passt schlecht zum Bild? Formuliere eine plausible Korrektur.",
+          "model": "Scout doesn’t like fish. → I think she likes fish."
+        }
+      ],
+      "guidance": "Bei der Möwe ist das Bild ein Indiz. Geschmack und Lieblingsfarbe lassen sich aus einem Bild allein nicht beweisen. Für bewertete Lösungen eine eindeutige Profilkarte voranstellen.",
+      "card": {
+        "wordId": "u2-13",
+        "cue": "zu Fuß gehen",
+        "answer": "walk",
+        "ex": "Zane doesn’t walk to school.",
+        "exDe": "Zane geht nicht zu Fuß zur Schule.",
+        "tip": "Das s steckt schon in doesn’t. Danach folgt walk."
+      }
+    },
+    {
+      "page": 65,
+      "section": "2B",
+      "title": "Sechs verrückte Schulregeln",
+      "scene": "varndean-klassenfluegel",
+      "method": "Regel formulieren",
+      "wordIds": [
+        "u2-09",
+        "u2-54",
+        "u2-77",
+        "u2-81",
+        "u2-87",
+        "u2-106",
+        "u2-68",
+        "u2-13"
+      ],
+      "reuseIds": [
+        "ver-06",
+        "ver-17",
+        "sch-43",
+        "tie-04",
+        "u1-48",
+        "ich-53"
+      ],
+      "activities": [
+        {
+          "id": "S65-1",
+          "motif": "1 · Finger vor dem Mund in der Bibliothek",
+          "task": "Formuliere eine leise Bitte mit talk.",
+          "model": "Please don’t talk in the library."
+        },
+        {
+          "id": "S65-2",
+          "motif": "2 · Schlange unter dem Blazer",
+          "task": "Was soll zu Hause bleiben? Verwende bring.",
+          "model": "Don’t bring a snake to school."
+        },
+        {
+          "id": "S65-3",
+          "motif": "3 · Rennen im Flur",
+          "task": "Gib eine Regel mit run. Finde auch eine freundliche Alternative.",
+          "model": "Don’t run in the corridor. / Please walk."
+        },
+        {
+          "id": "S65-4",
+          "motif": "4 · Ball im Klassenzimmer",
+          "task": "Wo ist Fußball fehl am Platz? Verwende play.",
+          "model": "Don’t play football in the classroom."
+        },
+        {
+          "id": "S65-5",
+          "motif": "5 · Krawatte auf dem Rugbyfeld",
+          "task": "Beschreibe die unpassende Kleidung mit wear.",
+          "model": "Don’t wear a tie for rugby."
+        },
+        {
+          "id": "S65-6",
+          "motif": "6 · Kind an der Tür, Lehrer zeigt zur Uhr",
+          "task": "Was wünscht sich der Lehrer? Verwende be.",
+          "model": "Don’t be late. / Be on time, please."
+        },
+        {
+          "id": "S65-7",
+          "motif": "Wortstreifen · positive Regeln und Verbote",
+          "task": "Lege aus drei Bausteinen eine sinnvolle Regel. Ändere anschließend die Situation.",
+          "model": "Do your homework. / Don’t use your phone in class."
+        }
+      ],
+      "guidance": "Eine Regel vorspielen, dann die Bilder mischen. Für die Pflichtaufgabe das Zielverb vorgeben, bei freier Formulierung gleichwertige Regeln zulassen. Don’t + Grundform.",
+      "card": {
+        "wordId": "u2-09",
+        "cue": "mitbringen",
+        "answer": "bring",
+        "ex": "Please bring your book.",
+        "exDe": "Bring bitte dein Buch mit.",
+        "tip": "Bring your book ist eine Bitte. Don’t bring your book kehrt sie um."
+      }
+    },
+    {
+      "page": 66,
+      "section": "2B",
+      "title": "Führe Friedrich durch die Schule",
+      "scene": "varndean-aula",
+      "method": "Weg erklären",
+      "wordIds": [
+        "u2-43",
+        "u2-44",
+        "u2-45",
+        "u2-46",
+        "u2-68",
+        "u2-114",
+        "u2-116",
+        "u2-117",
+        "u2-119",
+        "u2-120",
+        "u2-121"
+      ],
+      "reuseIds": [
+        "ver-04",
+        "ver-11",
+        "ver-12",
+        "ich-14"
+      ],
+      "activities": [
+        {
+          "id": "S66-1",
+          "motif": "1 · Bücherregale in der Bibliothek",
+          "task": "Ein Kind möchte ein Buch ausleihen. Wohin führst du es?",
+          "model": "Let’s go to the library."
+        },
+        {
+          "id": "S66-2",
+          "motif": "2 · Mannschaften auf dem Sportplatz",
+          "task": "Wo spielt das Team gegen eine andere Schule?",
+          "model": "We play against another school on the sports fields."
+        },
+        {
+          "id": "S66-3",
+          "motif": "3 · Tische und Essensausgabe in der Kantine",
+          "task": "Du möchtest ein Mittagessen kaufen. Nenne Ort und Handlung.",
+          "model": "I buy lunch in the canteen."
+        },
+        {
+          "id": "S66-4",
+          "motif": "4 · Bühne und Publikum in der Aula",
+          "task": "Wo erfahren alle vom nächsten Konzert?",
+          "model": "We hear about the concert in the assembly hall."
+        },
+        {
+          "id": "S66-5",
+          "motif": "Porträt · Zane zeigt den Daumen nach oben",
+          "task": "Übernimm die Führung. Stelle zwei Stationen deiner Schule vor.",
+          "model": "This is our library. We read here. Next, let’s visit the gym."
+        }
+      ],
+      "guidance": "Verwende die Orte der Karte von S. 55 erneut. Die Begriffe Assembly und assembly hall bezeichnen die Versammlung und den Raum. Kein Wissen über den nicht vorliegenden Film voraussetzen.",
+      "card": {
+        "wordId": "u2-45",
+        "cue": "die Aula",
+        "answer": "assembly hall",
+        "ex": "Our concert is in the assembly hall.",
+        "exDe": "Unser Konzert findet in der Aula statt.",
+        "tip": "Bei hall denkst du an den Raum. Das Ereignis darin kann ein Konzert sein."
+      }
+    },
+    {
+      "page": 67,
+      "section": "2B",
+      "title": "Höflich um Hilfe bitten",
+      "scene": "varndean-klassenfluegel",
+      "method": "Um Hilfe bitten",
+      "wordIds": [
+        "u2-92",
+        "u2-94",
+        "u2-107",
+        "u2-122",
+        "u2-123",
+        "u2-124",
+        "u2-125"
+      ],
+      "reuseIds": [
+        "sch-43",
+        "ich-49",
+        "u1-30",
+        "u1-56",
+        "ver-07"
+      ],
+      "activities": [
+        {
+          "id": "S67-1",
+          "motif": "Foto · Schüler meldet sich neben einer Mitschülerin",
+          "task": "Du hast etwas nicht gehört. Bitte um Wiederholung.",
+          "model": "Could you say that again, please?"
+        },
+        {
+          "id": "S67-2",
+          "motif": "Szene 1 · zu spät, Seite unbekannt, Fenster",
+          "task": "Entschuldige dich, frage nach der Seite oder bitte darum, das Fenster zu öffnen.",
+          "model": "Sorry I’m late. / What page are we on, please? / May I open the window?"
+        },
+        {
+          "id": "S67-3",
+          "motif": "Szene 2 · Antwort unbekannt, Schreibweise, zu leise",
+          "task": "Frage höflich nach der Schreibweise von Munich. Bitte bei Bedarf um mehr Lautstärke.",
+          "model": "How do you spell Munich, please? / Could you speak up, please?"
+        },
+        {
+          "id": "S67-4",
+          "motif": "Szene 3 · Toilettengang, zusätzliche Zeit, Hausaufgaben",
+          "task": "Bitte um etwas mehr Zeit und bedanke dich nach der Antwort.",
+          "model": "I’m not finished yet. Can I have another minute, please? → Thank you."
+        }
+      ],
+      "guidance": "Wechsel zwischen Schüler- und Lehrkraftrolle. Für eine Bitte sind can, could oder may je nach Satz möglich. Keine Namenszuordnung ohne Video verlangen.",
+      "card": {
+        "wordId": "u2-124",
+        "cue": "höflich",
+        "answer": "polite",
+        "ex": "That’s a polite question.",
+        "exDe": "Das ist eine höfliche Frage.",
+        "tip": "Please passt zur Bitte, thank you zum Dank, sorry zur Entschuldigung."
+      }
+    },
+    {
+      "page": 68,
+      "section": "2C",
+      "title": "In der Kantine mit Hugo",
+      "scene": "varndean-kantine",
+      "method": "Bestellung spielen",
+      "wordIds": [
+        "u2-29",
+        "u2-46",
+        "u2-66",
+        "u2-96",
+        "u2-126",
+        "u2-127",
+        "u2-129",
+        "u2-130",
+        "u2-134",
+        "u2-135",
+        "u2-137",
+        "u2-138",
+        "u2-139"
+      ],
+      "reuseIds": [
+        "sch-43",
+        "ich-49",
+        "u1-51",
+        "far-19"
+      ],
+      "activities": [
+        {
+          "id": "S68-1",
+          "motif": "Oben · Zwei Kinder mit Tabletts an der Ausgabe",
+          "task": "Zeige auf mehrere Salate hier und mehrere Pizzen dort. Bestelle dann einen Wrap.",
+          "model": "These salads here. Those pizzas over there. Can I have that wrap, please?"
+        },
+        {
+          "id": "S68-2",
+          "motif": "Unten · Freunde mit Essen an einem Tisch",
+          "task": "Alice verrät ihr Geheimnis. Beschreibe Hugo und was er kann.",
+          "model": "Hugo is a robot. He can play music and answer questions."
+        },
+        {
+          "id": "S68-3",
+          "motif": "Reaktionen am Tisch · Begeisterung und Skepsis",
+          "task": "Was hältst du von einer Stadtprojektion im Zimmer? Begründe deine Wahl.",
+          "model": "I think it’s exciting. / I think it’s creepy."
+        },
+        {
+          "id": "S68-4",
+          "motif": "Wochenendplan im Gespräch",
+          "task": "Vereinbare ein Eis im Café. Welche Zeit wird vorgeschlagen?",
+          "model": "Let’s meet at the café after lunch on Saturday."
+        }
+      ],
+      "guidance": "Für this, that, these und those müssen Nähe und Anzahl klar erkennbar sein. Die Meinung zu Hugo bleibt frei. Nach der Bestellung eine passende Antwort des Kochs anbieten.",
+      "card": {
+        "wordId": "u2-126",
+        "cue": "der Salat als Gericht",
+        "answer": "salad",
+        "ex": "Can I have a salad, please?",
+        "exDe": "Kann ich bitte einen Salat haben?",
+        "tip": "Zeige erst auf einen Salat, dann auf mehrere. Sage this salad oder these salads."
+      }
+    },
+    {
+      "page": 69,
+      "section": "2C",
+      "title": "Was würdest du sagen?",
+      "scene": "varndean-kantine",
+      "method": "Sprechblase ergänzen",
+      "wordIds": [
+        "u2-21",
+        "u2-56",
+        "u2-97",
+        "u2-104",
+        "u2-111",
+        "u2-118",
+        "u2-132"
+      ],
+      "reuseIds": [
+        "sch-13",
+        "sch-47",
+        "ich-49",
+        "ich-29"
+      ],
+      "activities": [
+        {
+          "id": "S69-1",
+          "motif": "A · Ein Kind bietet einem hungrigen Kind einen Apfel an",
+          "task": "Biete das Obst an. Deine Partnerin darf zusagen oder ablehnen.",
+          "model": "Would you like an apple? → Yes, please. / No, thank you."
+        },
+        {
+          "id": "S69-2",
+          "motif": "B · Zwei Kinder betrachten einen gelben Rucksack",
+          "task": "Formuliere ein freundliches Kompliment oder eine Frage zur Tasche.",
+          "model": "I like your bag. Is it new?"
+        },
+        {
+          "id": "S69-3",
+          "motif": "C · Ein Kind sitzt abseits in der Mensa",
+          "task": "Lade es ein, sich dazuzusetzen.",
+          "model": "Would you like to sit with us?"
+        },
+        {
+          "id": "S69-4",
+          "motif": "D · Hefte sind auf den Boden gefallen",
+          "task": "Biete Hilfe an und gib ein Buch zurück.",
+          "model": "Can I help you? Here’s your book."
+        }
+      ],
+      "guidance": "Sprich über die Handlung und ihre Wirkung. Nutze helpful, friendly, clever, funny, mean und silly passend zum Kontext. Beschreibe keine Persönlichkeit allein anhand des Aussehens.",
+      "card": {
+        "wordId": "u2-21",
+        "cue": "hilfreich oder hilfsbereit",
+        "answer": "helpful",
+        "ex": "You’re very helpful.",
+        "exDe": "Du bist sehr hilfsbereit.",
+        "tip": "Wenn jemand deine Hefte aufhebt, hilft dir das. Welche Worte passen dazu?"
+      }
+    },
+    {
+      "page": 70,
+      "section": "2C",
+      "title": "Ein Schuljahr im Kalender",
+      "scene": "varndean-kalender",
+      "method": "Datum sagen",
+      "wordIds": [
+        "u2-103",
+        "u2-136",
+        "u2-141",
+        "u2-142",
+        "u2-143",
+        "u2-144",
+        "u2-145",
+        "u2-146",
+        "u2-147",
+        "u2-148",
+        "u2-149",
+        "u2-150",
+        "u2-151",
+        "u2-152",
+        "u2-153",
+        "u2-154",
+        "u2-155",
+        "u2-156",
+        "u2-157",
+        "u2-158",
+        "u2-159",
+        "u2-160",
+        "u2-161",
+        "u2-162",
+        "u2-163",
+        "u2-164",
+        "u2-165"
+      ],
+      "reuseIds": [
+        "far-21",
+        "far-22",
+        "far-23",
+        "far-24",
+        "far-25"
+      ],
+      "activities": [
+        {
+          "id": "S70-1",
+          "motif": "Eichhörnchen im Herbstlaub · Herbsttrimester",
+          "task": "Suche den Infoabend. Antworte erst mit dem Monat, danach mit dem Datum.",
+          "model": "In November. → On 12th November. → On the twelfth of November."
+        },
+        {
+          "id": "S70-2",
+          "motif": "Eichhörnchen bei Frühlingsblumen · Frühjahrstrimester",
+          "task": "Frage nach dem Elternabend. Sprich die Ordnungszahl aus.",
+          "model": "On 23rd March. → On the twenty-third of March."
+        },
+        {
+          "id": "S70-3",
+          "motif": "Eichhörnchen im grünen Baum · Sommertrimester",
+          "task": "Nenne den Sporttag und das Ferienende.",
+          "model": "Sports day is on 30th June. The holidays end on 31st August."
+        },
+        {
+          "id": "S70-4",
+          "motif": "Kalenderzeilen über zwei Monate und Zahlentafel",
+          "task": "Lies die Ferien im Mai und Juni laut. Ergänze ein eigenes Datum.",
+          "model": "From the twenty-ninth of May to the third of June."
+        }
+      ],
+      "guidance": "Unterscheide drei Schultrimester von vier Jahreszeiten. Winter ist ein vorhandenes Wort ohne eigenes Foto. Zwischen schriftlichem Datum, gesprochener Form und Monatsangabe umschalten.",
+      "card": {
+        "wordId": "u2-145",
+        "cue": "das Datum",
+        "answer": "date",
+        "ex": "What’s the date of the concert?",
+        "exDe": "An welchem Datum ist das Konzert?",
+        "tip": "In steht vor einem Monat, on vor einem konkreten Tag. Monatsnamen beginnen groß."
+      }
+    },
+    {
+      "page": 71,
+      "section": "2C",
+      "title": "Eine Woche in vier Bildern",
+      "scene": "varndean-schultor",
+      "method": "Satzblöcke bewegen",
+      "wordIds": [
+        "u2-44",
+        "u2-60",
+        "u2-66",
+        "u2-86",
+        "u2-87",
+        "u2-88",
+        "u2-138"
+      ],
+      "reuseIds": [
+        "haus-07",
+        "haus-05",
+        "sea-16",
+        "sea-02",
+        "far-17",
+        "u1-33"
+      ],
+      "activities": [
+        {
+          "id": "S71-1",
+          "motif": "Satzschema oben · Wer, Verb, Objekt und Zeit",
+          "task": "Verschiebe die Zeit als ganzen Block. Welche zwei Reihenfolgen sind möglich?",
+          "model": "We have maths after lunch. / After lunch, we have maths."
+        },
+        {
+          "id": "S71-2",
+          "motif": "1 · Abwasch mit Papa nach der Schule",
+          "task": "Verbinde Hilfe, Küche und Zeitpunkt.",
+          "model": "Zane helps his dad in the kitchen after school."
+        },
+        {
+          "id": "S71-3",
+          "motif": "2 · Schreibtisch und Hefte am Abend",
+          "task": "Bilde einen Satz aus Person, Tätigkeit, Zimmer und Zeit.",
+          "model": "Zane does his homework in his bedroom in the evening."
+        },
+        {
+          "id": "S71-4",
+          "motif": "3 · Rugby im Park am Donnerstag",
+          "task": "Setze den Wochentag ans Ende oder ganz nach vorn.",
+          "model": "Zane plays rugby in the park on Thursdays. / On Thursdays, Zane plays rugby in the park."
+        },
+        {
+          "id": "S71-5",
+          "motif": "4 · Spaziergang am Meer mit der Schwester",
+          "task": "Nenne Ziel und Zeitpunkt des Ausflugs.",
+          "model": "Zane takes his sister to the beach at the weekend."
+        }
+      ],
+      "guidance": "Wenn beide Angaben hinten stehen, zuerst Ort, dann Zeit. Vorangestellte Zeit akzeptieren. Als Abschluss vier eigene Sätze oder eine kurze mündliche Schultour mit bekannten Bausteinen anbieten.",
+      "card": {
+        "wordId": "u2-87",
+        "cue": "Hausaufgaben",
+        "answer": "homework",
+        "ex": "I do my homework after school.",
+        "exDe": "Ich mache nach der Schule meine Hausaufgaben.",
+        "tip": "Homework hat hier kein Plural-s. Verwende do my homework."
+      }
+    }
+  ],
+  "fixtures": {
+    "p55": {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "slots": [
+        [
+          "08:45",
+          "09:05",
+          "registration"
+        ],
+        [
+          "09:05",
+          "09:55",
+          [
+            "French",
+            "English",
+            "history",
+            "science",
+            "geography"
+          ]
+        ],
+        [
+          "09:55",
+          "10:45",
+          [
+            "music",
+            "English",
+            "French",
+            "maths",
+            "design and technology"
+          ]
+        ],
+        [
+          "10:45",
+          "11:05",
+          "break"
+        ],
+        [
+          "11:05",
+          "11:55",
+          [
+            "learning for life",
+            "maths",
+            "ICT",
+            "English",
+            "science"
+          ]
+        ],
+        [
+          "11:55",
+          "12:45",
+          [
+            "learning for life",
+            "geography",
+            "science",
+            "history",
+            "science"
+          ]
+        ],
+        [
+          "12:45",
+          "13:25",
+          "lunch"
+        ],
+        [
+          "13:25",
+          "14:15",
+          [
+            "maths",
+            "ICT",
+            "PE",
+            "religion",
+            "art"
+          ]
+        ],
+        [
+          "14:15",
+          "14:55",
+          [
+            "drama",
+            "German",
+            "PE",
+            "German",
+            "art"
+          ]
+        ]
+      ]
+    },
+    "p58": [
+      [
+        "1:30",
+        "half past one"
+      ],
+      [
+        "2:55",
+        "five to three"
+      ],
+      [
+        "6:00",
+        "six o’clock"
+      ],
+      [
+        "7:35",
+        "twenty-five to eight"
+      ],
+      [
+        "10:45",
+        "quarter to eleven"
+      ],
+      [
+        "12:45",
+        "quarter to one"
+      ],
+      [
+        "8:20",
+        "twenty past eight"
+      ],
+      [
+        "8:45",
+        "quarter to nine"
+      ],
+      [
+        "8:50",
+        "ten to nine"
+      ],
+      [
+        "9:15",
+        "quarter past nine"
+      ],
+      [
+        "11:55",
+        "five to twelve"
+      ],
+      [
+        "11:30",
+        "half past eleven"
+      ],
+      [
+        "8:30",
+        "half past eight"
+      ],
+      [
+        "10:15",
+        "quarter past ten"
+      ]
+    ],
+    "p64": {
+      "columns": [
+        "activity",
+        "Alice",
+        "Zane"
+      ],
+      "rows": [
+        [
+          "walk to school",
+          true,
+          false
+        ],
+        [
+          "play hockey",
+          true,
+          false
+        ],
+        [
+          "play rugby",
+          false,
+          true
+        ],
+        [
+          "learn Polish",
+          false,
+          false
+        ],
+        [
+          "like swimming",
+          true,
+          true
+        ]
+      ]
+    },
+    "p70": {
+      "dates": [
+        {
+          "term": "Autumn",
+          "event": "start of term",
+          "start": "7th September",
+          "end": null,
+          "say": "on the seventh of September"
+        },
+        {
+          "term": "Autumn",
+          "event": "half-term holidays",
+          "start": "24th October",
+          "end": "28th October",
+          "say": "from the twenty-fourth of October to the twenty-eighth of October"
+        },
+        {
+          "term": "Autumn",
+          "event": "open evening",
+          "start": "12th November",
+          "end": null,
+          "say": "on the twelfth of November"
+        },
+        {
+          "term": "Autumn",
+          "event": "end of term",
+          "start": "17th December",
+          "end": null,
+          "say": "on the seventeenth of December"
+        },
+        {
+          "term": "Spring",
+          "event": "start of term",
+          "start": "16th January",
+          "end": null,
+          "say": "on the sixteenth of January"
+        },
+        {
+          "term": "Spring",
+          "event": "half-term holidays",
+          "start": "18th February",
+          "end": "22nd February",
+          "say": "from the eighteenth of February to the twenty-second of February"
+        },
+        {
+          "term": "Spring",
+          "event": "parents’ evening",
+          "start": "23rd March",
+          "end": null,
+          "say": "on the twenty-third of March"
+        },
+        {
+          "term": "Spring",
+          "event": "end of term",
+          "start": "8th April",
+          "end": null,
+          "say": "on the eighth of April"
+        },
+        {
+          "term": "Summer",
+          "event": "start of term",
+          "start": "26th April",
+          "end": null,
+          "say": "on the twenty-sixth of April"
+        },
+        {
+          "term": "Summer",
+          "event": "half-term holidays",
+          "start": "29th May",
+          "end": "3rd June",
+          "say": "from the twenty-ninth of May to the third of June"
+        },
+        {
+          "term": "Summer",
+          "event": "sports day",
+          "start": "30th June",
+          "end": null,
+          "say": "on the thirtieth of June"
+        },
+        {
+          "term": "Summer",
+          "event": "end of term",
+          "start": "20th July",
+          "end": null,
+          "say": "on the twentieth of July"
+        },
+        {
+          "term": "Summer",
+          "event": "end of summer holidays",
+          "start": "31st August",
+          "end": null,
+          "say": "on the thirty-first of August"
+        }
+      ],
+      "ordinals": {
+        "1": "first",
+        "2": "second",
+        "3": "third",
+        "4": "fourth",
+        "5": "fifth",
+        "6": "sixth",
+        "7": "seventh",
+        "8": "eighth",
+        "9": "ninth",
+        "10": "tenth",
+        "11": "eleventh",
+        "12": "twelfth",
+        "13": "thirteenth",
+        "14": "fourteenth",
+        "15": "fifteenth",
+        "16": "sixteenth",
+        "17": "seventeenth",
+        "18": "eighteenth",
+        "19": "nineteenth",
+        "20": "twentieth",
+        "21": "twenty-first",
+        "22": "twenty-second",
+        "23": "twenty-third",
+        "24": "twenty-fourth",
+        "25": "twenty-fifth",
+        "26": "twenty-sixth",
+        "27": "twenty-seventh",
+        "28": "twenty-eighth",
+        "29": "twenty-ninth",
+        "30": "thirtieth",
+        "31": "thirty-first"
+      }
+    }
+  }
+}
