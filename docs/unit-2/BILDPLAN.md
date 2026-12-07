@@ -2,7 +2,7 @@
 
 [Auftrag für Opus 5.5](OPUS-5-5.md) · [Lernfolge](LERNWEG.md) · [Bilder der App](BILDER.md) · [Plandaten](lernplan.json)
 
-Die 20 Fotos zeigen die Buchseiten 52–71. Hier sind die sichtbaren Motive, Tabellen und die für das Lernen wichtigen Textsituationen in 80 einzelne Aufgaben übersetzt. Jede Seite enthält außerdem eine Beispielkarte mit einem bereits vorhandenen Wort. Die Seitenfotos selbst sind nicht in diesem öffentlichen Repository gespeichert.
+Die 30 Fotos zeigen die Buchseiten 52–81. Hier sind die sichtbaren Motive, Tabellen und die für das Lernen wichtigen Textsituationen in 143 einzelne Aufgaben übersetzt. Jede Seite enthält außerdem eine Beispielkarte mit einem bereits vorhandenen Wort. Die Seitenfotos selbst sind nicht in diesem öffentlichen Repository gespeichert.
 
 **So liest du den Plan**
 
@@ -17,7 +17,13 @@ Die 20 Fotos zeigen die Buchseiten 52–71. Hier sind die sichtbaren Motive, Tab
 
 **2B**  [62](#s62) · [63](#s63) · [64](#s64) · [65](#s65) · [66](#s66) · [67](#s67)
 
-**2C**  [68](#s68) · [69](#s69) · [70](#s70) · [71](#s71)
+**2C**  [68](#s68) · [69](#s69) · [70](#s70) · [71](#s71) · [72](#s72) · [73](#s73) · [74](#s74) · [75](#s75)
+
+**Checkpoint**  [76](#s76) · [77](#s77)
+
+**Story**  [78](#s78) · [79](#s79)
+
+**Viewing**  [80](#s80) · [81](#s81)
 
 <a id="s52"></a>
 ## 52 · Vor dem Schultor
@@ -554,8 +560,271 @@ Wenn beide Angaben hinten stehen, zuerst Ort, dann Zeit. Vorangestellte Zeit akz
 *I do my homework after school.* – Ich mache nach der Schule meine Hausaufgaben.  
 **Hilfe**  Homework hat hier kein Plural-s. Verwende do my homework.
 
-### Abschluss der fotografierten Seiten
+### Zwischenübung zum Satzbau
 
 Lass das Kind Friedrich in vier kleinen Schritten durch den Schultag führen. Nenne ein Fach, erkläre den Weg zu einem Ort, bestelle etwas höflich und vereinbare einen Termin. Ein möglicher Beitrag ist *We have art on Friday. The art room is near the library. Can I have a salad, please? Let’s meet at the school gate at three.* Die Ortsangabe ist ein frei gewähltes Beispiel. Nutze für räumlich bewertete Fragen nur einen tatsächlich gezeigten Plan.
+
+<a id="s72"></a>
+## 72 · Mehrzahl an der Essensausgabe
+
+2C · [Kantine](BILDER.md#u2-kantine)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Vier Spalten | Sortiere Mehrzahlformen nach Endung. | schools · classes · libraries · children |
+| Wörter auf y | Achte auf den Buchstaben vor dem y. | babies · boys · families · hobbies · stories · Mondays |
+| Personen im Café | Bilde die unregelmäßige Mehrzahl. | man → men · woman → women |
+| Vier Apfelbilder | Entscheide nach Entfernung und Anzahl. Tausche beim nächsten Versuch die Farben. | this apple · these apples · that apple · those apples |
+| Theke 1 und 2 | Zeige auf die Pizzen hinten und den Salat vorn. | those pizzas · this salad |
+| Theke 3 und 4 | Zeige auf den Wrap hinten und die Sandwiches vorn. Schiebe danach die Sandwiches nach hinten. | that wrap · these sandwiches → those sandwiches |
+| Blick aus dem Klassenzimmer | Beschreibe ein Buch vor dir und Bäume draußen. | This book is new. Those trees are tall. |
+
+Anzahl und Entfernung auch sprachlich angeben. Bei *these apple* die richtige Wahl von *these* anerkennen und nur die Mehrzahl korrigieren.
+
+**Beispielkarte**  `u2-127` · jene dort, mehrere Dinge → **those**  
+*Those apples are for the class.* – Die Äpfel dort sind für die Klasse.  
+**Hilfe**  Those steht für mehrere Dinge in der Ferne.
+
+| Endung | Beispiele |
+| --- | --- |
+| s | schools · bags · apples · canteens · chairs · desks · teachers · boys · days · Mondays |
+| es | classes · addresses · beaches · boxes · sandwiches |
+| ies | libraries · babies · families · hobbies · stories |
+| irregular | children · men · women |
+
+<a id="s73"></a>
+## 73 · Wer spricht mit wem?
+
+2C · [Schultor](BILDER.md#u2-weg)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Subjekt und Objekt | Ersetze denselben Namen in zwei unterschiedlichen Rollen. | She is here. I can see her. |
+| Alice, Noah und die Krawatte | Ersetze die Namen und das Kleidungsstück nach Verb oder Präposition. | I like her. I sit next to him. I wear it. |
+| Direkte Anrede | Alice spricht zu Lily. Danach spricht Noah über sich selbst. | I can tell you later. My parents bring me to school. |
+| Bücher und Schultasche | Hilf beim Suchen. Achte auf die Anzahl. | I can’t find them. I can’t find it. |
+| Klettergerüst im Park | Lade die anderen ein. Frage auch nach Alice. | Come with us! Can we ask her too? |
+| Pizza nach der Schule | Frage für dich und Sunita, ob ihr mitdürft. Bitte Zane, seinen Vater zu fragen. | Can we come too? Please ask him. |
+
+Sprecher, Gegenüber und Bezug sichtbar machen. *Playground* bezeichnet hier einen Spielplatz. *Monkey bars* als Klettergerüst erklären.
+
+**Beispielkarte**  `u2-112` · sie oder ihnen bei mehreren Dingen oder Personen → **them**  
+*I can’t find them.* – Ich kann sie nicht finden.  
+**Hilfe**  Bei nur einem Buch passt it.
+
+| Subjekt | Objekt |
+| --- | --- |
+| I | me |
+| you | you |
+| he | him |
+| she | her |
+| it | it |
+| we | us |
+| they | them |
+
+<a id="s74"></a>
+## 74 · Ein Merkzettel für den Vortrag
+
+2C · [Klassenflügel](BILDER.md#u2-klasse)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Möwe mit Notizzettel vor einer Gruppe | Kürze einen Satz auf zwei Stichwörter. Decke ihn ab und sprich frei. | big library → Our school has a big library. |
+| Treppe, Personenzahl und Teller | Entschlüssle mögliche Bedeutungen der Symbole. | upstairs · 200 students · lunch |
+| Pfeil und durchgestrichenes Handy | Zeichne eigene Hinweise für unten, Familie und Handyverbot. | An arrow points down. A crossed-out phone means no phones. |
+| Kats fünf Gedanken | Finde für Begrüßung, Thema, Schulort, Schülerzahl und Uniform je eine Wort- und Symbolkarte. | blue blazers + red ties → We wear blue blazers and red ties. |
+| Herz, Plus, Kreuz und Schrägstrich | Notiere Vorlieben und eine Essenswahl. Sage sie mit zusammenhängenden Sätzen. | I like maths and PE. We can have a snack or a hot lunch. |
+| Zwei Flaggen mit Wochentagen | Lies den Unterschied aus den Notizen ab. Erstelle dann drei eigene Stichwörter. | We have French on Mondays, but we don’t have French on Tuesdays. |
+
+Crib sheet ist hier ein erlaubter Merkzettel. Eigene Symbole sind gültig, wenn sie den Gedanken abrufbar machen.
+
+**Beispielkarte**  `u2-168` · der Merkzettel für einen Vortrag → **crib sheet**  
+*I draw a clock on my crib sheet.* – Ich zeichne eine Uhr auf meinen Merkzettel.  
+**Hilfe**  Ein Stichwort erinnert dich an einen ganzen Satz.
+
+| Gedanke | Wortkarte | Symbolkarte |
+| --- | --- | --- |
+| Begrüßung | B | I |
+| Thema | A | J |
+| Schule und Stadt | E | H |
+| Schülerzahl | C | G |
+| Uniform und Farben | D | F |
+
+<a id="s75"></a>
+## 75 · Aufblicken und frei sprechen
+
+2C · [Aula](BILDER.md#u2-aula)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Kat vor der Tafel | Lege die Notizen bereit, atme ruhig und begrüße das Publikum. | Hello, everyone. I’d like to tell you about my school. |
+| Zwei Vortragsversuche | Sprich denselben Satz schnell und dann langsam und deutlich. | A slow, clear voice helps me understand. |
+| Eine Notiz sichtbar | Lies sie still, blicke auf, sage den Satz frei. Wiederhole das mit der nächsten Notiz. | Our library is upstairs. |
+| Versprecher | Gib der Möwe einen Tipp für den Neustart. | Don’t worry. Start that sentence again. |
+| Sprecherin mit blauer Karte | Stelle eine echte oder erfundene Schule in drei Sätzen vor. Bedanke dich. | We have a gym. We play volleyball there. I like PE. Thank you for listening. |
+| Publikum | Gib eine beobachtbare Rückmeldung und einen konkreten Tipp. | I could hear every word. Try looking up after each note. |
+
+Ein kurzer Text wird zum Merkzettel. Üben geht mit der Möwe oder in einer kleinen Gruppe. Für den Selbstcheck genügen zwei eigene Versuche. Die Buchvideos liegen nicht vor.
+
+**Beispielkarte**  `u2-186` · einatmen → **breathe in**  
+*I breathe in before I start.* – Ich atme ein, bevor ich anfange.  
+**Hilfe**  Breathe in und breathe out gehören zusammen.
+
+<a id="s76"></a>
+## 76 · Buddy am Abend und sechs Uhren
+
+Checkpoint · [Uhrturm](BILDER.md#u2-uhr)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Noah und Buddy beim Abendessen | Wechsle von I zu he. | I give Buddy his dinner. He finishes it quickly. |
+| Park und Tennisball | Erzähle erst von Buddy und dann von den Hunden. | Buddy walks in the park. The dogs run together. |
+| Digitaluhren A bis C | Lies 08:45, 09:55 und 10:45. Finde die Pause im bekannten Stundenplan. | quarter to nine · five to ten · quarter to eleven. Break starts at 10:45. |
+| Zeigeruhren D bis F | Sprich 7:00, 7:30 und 1:10 aus. | seven o’clock · half past seven · ten past one |
+| Tierdetektiv mit Einzahl | Korrigiere Beispiele zu Hund und Katze. | The dog doesn’t live in a tree. The cat eats cat food. |
+| Tierdetektiv mit Mehrzahl | Verbessere Behauptungen über Fische, Kaninchen und Meerschweinchen. | Fish don’t run. Rabbits spend time with other rabbits. The guinea pigs don’t look scary. |
+
+Drei Bereiche zur Wahl. Rücksprung zu S. 56–57, 58 oder 64. Die Originalaufnahme fehlt. Für eine eigene Hörprobe einen neuen Satz mit eindeutiger Uhrzeit verwenden und als Textalternative anbieten.
+
+**Beispielkarte**  `u2-118` · geben → **give**  
+*I give Buddy a ball.* – Ich gebe Buddy einen Ball.  
+**Hilfe**  Bei Noah heißt es gives.
+
+| Kompetenz | Zurück zur Übung |
+| --- | --- |
+| Routinen | [S. 56](#s56) · [S. 57](#s57) |
+| Uhrzeiten | [S. 58](#s58) |
+| Verneinungen | [S. 64](#s64) |
+| Regeln | [S. 65](#s65) |
+| Monate und Daten | [S. 70](#s70) |
+| Ort und Zeit | [S. 71](#s71) |
+
+| Uhr | Anzeige | Gesprochen |
+| --- | --- | --- |
+| A | 08:45 | quarter to nine |
+| B | 09:55 | five to ten |
+| C | 10:45 | quarter to eleven |
+| D | 7:00 | seven o’clock |
+| E | 7:30 | half past seven |
+| F | 1:10 | ten past one |
+
+<a id="s77"></a>
+## 77 · Regeln, Termine und Scouts Tag
+
+Checkpoint · [Kalender-Garten](BILDER.md#u2-kalender)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| 1 · Kind auf dem Tisch | Bitte das Kind, den Stuhl zu nehmen. | Sit on your chair, please. Don’t sit on the desk. |
+| 2 · Schreiben an der Wand | Gib eine positive Regel und ein Verbot. | Write in your book. Don’t write on the wall. |
+| 3 · Gitarre auf dem Sportplatz | Verwende play für Musik und Sport. | Don’t play your guitar here. Play rugby. |
+| 4 · Sandwich in der Aula | Sage, wann und wo Essen erlaubt ist. | Eat at lunchtime. Don’t eat in the assembly hall. |
+| 5 · Kopfhörer im Unterricht | Wem soll das Kind zuhören? | Don’t listen to music now. Listen to your teacher. |
+| 6 · Möwe im Schulbuch | Wen kann Tom um Hilfe bitten? | Ask your classmates. Don’t ask a seagull. |
+| Sechs gemischte Monatspaare | Finde die Monate und lege alle zwölf in Jahresreihenfolge. | January + May · April + December · March + November · July + October · June + September · February + August |
+| Sechs Schultermine | Lies je einen Termin schriftlich und gesprochen. | 02.10 → on the second of October |
+| Scout und ihre Familie am Pier | Ordne die Bausteine für Handlung, Begleitung, Ort und Zeit. | Scout plays with her family on the pier after lunch. / After lunch, Scout plays with her family on the pier. |
+
+Für Regeln, Datum und Satzbau bei Bedarf zu S. 65, 70 und 71 springen. Die Termine gelten für diese Aufgabe.
+
+**Beispielkarte**  `u2-146` · die Veranstaltung → **event**  
+*Our next event is Library Day.* – Unsere nächste Veranstaltung ist der Bibliothekstag.  
+**Hilfe**  Event sagt was stattfindet. Date sagt wann.
+
+| Ereignis | Datum | Gesprochen |
+| --- | --- | --- |
+| Summer Party | 01.08 | on the first of August |
+| Drama Day | 02.10 | on the second of October |
+| Swimming Challenge | 18.06 | on the eighteenth of June |
+| Parents’ Evening | 23.03 | on the twenty-third of March |
+| Library Day | 07.07 | on the seventh of July |
+| Hockey match | 12.11 | on the twelfth of November |
+
+- Scout has breakfast with her family every morning.
+- Then she flies high in the sky before lunch.
+- Scout’s parents find fish in the sea before lunch.
+- Scout and her parents meet under Brighton Pier at lunchtime.
+- Scout plays with her sisters and brothers on the pier after lunch.
+
+<a id="s78"></a>
+## 78 · Hugo geht mit in die Stadt
+
+Story · [Kantine](BILDER.md#u2-kantine)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Schlafzimmer · Tanz und Projektion | Erkläre dance und dancer. Beschreibe, was Hugo zeigt. | Hugo shows Alice a film of her dance. |
+| Alice erkennt sich im Film | Spiele eine Frage vor der Aufnahme und den Umgang mit einem Nein. | Can I film you? → No, please. → OK, I won’t. |
+| Film und Handyton | Erzähle den Übergang mit Just then. | The film ends. Just then, Alice’s phone beeps. |
+| Treffen am Samstag | Sage Ort und Uhrzeit. Was bedeutet date hier? | They meet at Zane’s dad’s café at half past one. Here date means a meeting. |
+| Roboter auf dem Cafétisch | Beschreibe seine Reaktion und äußere eine Vermutung. | Hugo doesn’t answer. Maybe he’s shy. |
+
+An S. 54 und 68 anknüpfen. Die Uhrzeit ist 13:30 Uhr. Die zusätzliche Bedeutung von date als Verabredung im Satz erklären.
+
+**Beispielkarte**  `u2-181` · piepen → **beep**  
+*My phone beeps.* – Mein Handy piept.  
+**Hilfe**  Bei the phone kommt ein s an beep.
+
+<a id="s79"></a>
+## 79 · Warum spricht Hugo mit Noah?
+
+Story · [Kantine](BILDER.md#u2-kantine)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Hugo bleibt vor den Freunden still | Trenne Beobachtung und Vermutung. | Hugo is quiet. Zane thinks he may be broken. Alice says he’s shy. |
+| Sunitas schmutzige Hände | Erkläre das Problem. Wer hilft ihr, wer bleibt bei Buddy? | Her bike is broken. Zane, Lily and Alice help. Noah stays with Buddy. |
+| Noah und Hugo am Tisch | Erkläre die sichtbare Veränderung und Hugos Reaktion. | Hugo’s eyes turn blue. He talks to Noah. |
+| Frau am Nachbartisch | Was passiert nach ihrer Frage? | Hugo is quiet again. His eyes turn black again. |
+| Sieben Szenenkarten | Ordne die Handlung vom Tanz bis zur Frage der Frau. | Tanz → Film → Café → Hugo schweigt → Hilfe für Sunita → Gespräch mit Noah → Frage der Frau. |
+| Hugo bittet um Erlaubnis | Vergleiche die Aufnahme von Alice mit Hugos Frage an Noah. Spiele eine Zustimmung oder Ablehnung. | He asks Noah before taking a photo. |
+
+Die Augenfarbe dient als Hinweis innerhalb der Geschichte. Für Sprechübungen genügen erfundene Situationen.
+
+**Beispielkarte**  `u2-182` · schüchtern → **shy**  
+*Hugo is shy around new people.* – Hugo ist bei neuen Leuten schüchtern.  
+**Hilfe**  Quiet beschreibt die Stille. Shy kann ein Grund dafür sein.
+
+**Lösung für die Reihenfolge im Buch**  2 → 4 → 3 → 7 → 6 → 5 → 1
+
+<a id="s80"></a>
+## 80 · Was darf man in der Schule?
+
+Viewing · [Klassenflügel](BILDER.md#u2-klasse)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Zwei Listen | Vergleiche Pause und Unterricht mit can und can’t. | We can eat at break. We can’t play football in class. |
+| Rollenbilder der Erwachsenen | Beschreibe sichtbare Hinweise bei Mr Campbell, Mrs Collins und Mr Novak. | a microphone · a red scarf · a desk |
+| Rollenbilder von Daisy und Emir | Erfinde je eine Frage zum Gang und zum Buch. | Where is Room 12? / What are you reading? |
+| Gesprächsanlässe | Finde ein Wort für die Mathearbeit. Ordne dann den verdrehten Satz zum Alter. | ruler · I am eleven years old. |
+| Standbild mit Bart | Sag, was sichtbar ist und was erst der Film klären kann. | I can see a beard. I don’t know how Mr Campbell reacts. |
+| Eigene Szene mit Mia | Mia ist in Raum 12 und braucht nur ein Lineal. Prüfe, ob sie einen Stift braucht. | False. She only needs a ruler. |
+
+Die Bildunterschriften geben die Rollennamen. Ohne Film bleiben Sprecherzuordnungen und Aussagen zur Filmhandlung offen. Eigene Szenen ausdrücklich kennzeichnen.
+
+**Beispielkarte**  `u2-125` · die Szene → **scene**  
+*The scene is set at school.* – Die Szene spielt in der Schule.  
+**Hilfe**  Eine Szene ist ein Teil eines Films oder einer Geschichte.
+
+<a id="s81"></a>
+## 81 · Um Hilfe bitten und rückwärts sprechen
+
+Viewing · [Schultor](BILDER.md#u2-weg)
+
+| Motiv oder Situation | Aufgabe für das Kind | Mögliche Lösung |
+| --- | --- | --- |
+| Schnappschuss der schmutzigen Schuhe | Beschreibe die Schuhe. Begründe eine mögliche Kleidungsregel. | The shoes are muddy. Please clean them before you come in. |
+| Mrs Collins mit Mäppchen | Spiele eine eigene Bitte, Dank und Antwort. | Could you give her this pencil case? → Thank you. → You’re welcome. |
+| Schultasche weg oder Buch vergessen | Bitte um Hilfe und biete im Rollenwechsel eine Lösung an. | Can you help me find my bag? / Can I share your book? |
+| Handy fehlt oder Raum unbekannt | Frage nach Uhrzeit oder Weg. | What time is it, please? / Where is the art room? |
+| Aushang | Bitte höflich darum, die Information zu erklären. | Could you explain this poster, please? |
+| Zwei Kinder im Flur | Drehe die Wortfolge um und antworte dann aus deiner Sicht. | maths like I → I like maths. → You like maths. |
+
+Eine eigene Bitte mit hilfreicher Antwort und Dank bildet den Abschluss. Die Lücken des Buchdialogs hängen vom Film ab. Beim Rückwärtsspiel Wörter umstellen und die Buchstaben beibehalten.
+
+**Beispielkarte**  `u2-166` · das Schulbuch → **schoolbook**  
+*Can I borrow your schoolbook?* – Kann ich mir dein Schulbuch ausleihen?  
+**Hilfe**  Schoolbook ist das Schulbuch. Exercise book ist das Heft.
 
 [Zurück zum Auftrag](OPUS-5-5.md)

@@ -9,7 +9,7 @@
 | Ankommen und 2A | P01–P17 | 96 | Sich verabreden, Unterricht und Tagesablauf beschreiben |
 | 2B | P18–P22 | 29 | Regeln erklären, Aussagen überprüfen und höflich nachfragen |
 | 2C | P23–P29 | 40 | In der Mensa bestellen, Personen beschreiben und Termine vereinbaren |
-| Ergänzung aus dem Wörterverzeichnis | P30–P33 | 21 | Verbleibende Einträge aus dem Projekt separat einplanen |
+| Kurzvortrag und Story | P30–P33 | 21 | Stichwörter nutzen, frei sprechen und Hugos Geschichte nacherzählen |
 
 Die Seitenzahlen geben den **Lernanlass** an. Die Vokabelverweise `sec` in der App zeigen weiterhin auf S. 240–247. Ein Paket darf mehrere Lernorte verbinden, etwa *canteen*, *gym* und *library* für den Schulrundgang. Die Zuordnung `pl` einer Karte bleibt unverändert. Wo Begriffe mehrfach vorkommen, lernt das Kind pro Runde nur eine gleichbedeutende Form. Kein automatisches Kopieren von Lernständen.
 
@@ -480,70 +480,70 @@ Nenne Sporttag und Ferienende mit dem richtigen Monat.
 Wechsle zwischen Monat, Datum und gesprochenem Datum.  
 *The fourth of May comes before the fifth of May.*
 
-## Ergänzung aus dem Wörterverzeichnis
+## Kurzvortrag und Story
 
-P30–P33 gehören zum vorhandenen Unit-2-Bestand, Schwerpunkt S. 247 des Vokabelteils. Der dazugehörige Unterrichtsabschnitt liegt als zusammenhängende Fotofolge hier nicht vor. Einzelne Wörter können früher auftreten. Die folgenden Situationen sind eigene Übungsvorschläge. Keine zusätzlichen Buchseiten oder Storydetails daraus ableiten. Der bestehende Zugang über Karteikarten und Tests bleibt erhalten.
+### P30 · Ein Merkzettel für den Vortrag
 
-### P30 · Eine Präsentation vorbereiten
+[Klassenflügel](BILDER.md#u2-klasse) · [S. 73](BILDPLAN.md#s73) · [S. 74](BILDPLAN.md#s74) · [S. 75](BILDPLAN.md#s75) · [S. 81](BILDPLAN.md#s81) · 6 Einträge
 
-[Klassenflügel](BILDER.md#u2-klasse) · Ergänzung ohne weitere Seitenzuweisung · 5 Einträge
-
-| ID | Englisch | Bedeutung im Projekt |
+| ID | Englisch | Bedeutung |
 | --- | --- | --- |
 | `u2-166` | schoolbook | das Schulbuch |
-| `u2-168` | crib sheet | der Spickzettel, der Merkzettel |
-| `u2-169` | note | die Notiz, die Mitteilung |
-| `u2-175` | technique | die Technik, die Methode |
+| `u2-167` | Come on! | Na los! / Komm! |
+| `u2-168` | crib sheet | der Merkzettel |
+| `u2-169` | note | die Notiz |
+| `u2-175` | technique | die Methode |
 | `u2-177` | (to) repeat | wiederholen |
 
-Lege Buch und Notizen bereit. Erkläre deine Übungstechnik.  
-*I write a note and repeat the new word.*
+Kürze einen Satz auf zwei Stichwörter und sage ihn frei.  
+*I use a crib sheet for my talk.*
 
-### P31 · Ruhig vor der Klasse
+### P31 · Ruhig vor der Gruppe sprechen
 
-[Schultor](BILDER.md#u2-weg) · Ergänzung ohne weitere Seitenzuweisung · 6 Einträge
+[Aula](BILDER.md#u2-aula) · [S. 75](BILDPLAN.md#s75) · 6 Einträge
 
-| ID | Englisch | Bedeutung im Projekt |
+| ID | Englisch | Bedeutung |
 | --- | --- | --- |
-| `u2-167` | Come on! | Na los! / Komm! |
-| `u2-170` | (to) relax | sich entspannen, sich ausruhen |
+| `u2-170` | (to) relax | sich entspannen |
 | `u2-171` | (to) smile | lächeln |
-| `u2-174` | (to) worry (about) | sich Sorgen machen (wegen, um) |
-| `u2-182` | shy | schüchtern, scheu |
-| `u2-186` | (to) breathe in | einatmen |
-
-Führe eine kurze Sprechpause vor und ermutige Friedrich.  
-*Take your time. Breathe in and relax.*
-
-### P32 · Tempo und Geräusche
-
-[Uhrturm](BILDER.md#u2-uhr) · Ergänzung ohne weitere Seitenzuweisung · 5 Einträge
-
-| ID | Englisch | Bedeutung im Projekt |
-| --- | --- | --- |
 | `u2-172` | slow | langsam |
 | `u2-173` | fast | schnell |
+| `u2-174` | (to) worry (about) | sich Sorgen machen |
+| `u2-186` | (to) breathe in | einatmen |
+
+Sprich denselben Satz in zwei Tempi und gib der Möwe einen Tipp.  
+*Breathe in, relax and smile. Don’t speak too fast.*
+
+### P32 · Hugo tanzt und das Handy piept
+
+[Aula](BILDER.md#u2-aula) · [S. 75](BILDPLAN.md#s75) · [S. 78](BILDPLAN.md#s78) · 5 Einträge
+
+| ID | Englisch | Bedeutung |
+| --- | --- | --- |
 | `u2-176` | while | während |
-| `u2-178` | (to) stop | aufhören / anhalten |
+| `u2-178` | (to) stop | aufhören |
+| `u2-179` | dancer | Tänzer/in |
+| `u2-180` | Just then | genau in dem Moment |
 | `u2-181` | (to) beep | piepen |
 
-Erkläre den Gegensatz zwischen langsam und schnell mit einer Uhr.  
-*Stop when the clock beeps.*
+Erzähle vom Tanz und anschließend vom Signalton.  
+*Hugo films Alice while she dances. Just then, her phone beeps.*
 
-### P33 · Ein überraschender Auftritt
+### P33 · Hugo spricht mit Noah
 
-[Aula](BILDER.md#u2-aula) · Ergänzung ohne weitere Seitenzuweisung · 5 Einträge
+[Kantine](BILDER.md#u2-kantine) · [S. 78](BILDPLAN.md#s78) · [S. 79](BILDPLAN.md#s79) · 4 Einträge
 
-| ID | Englisch | Bedeutung im Projekt |
+| ID | Englisch | Bedeutung |
 | --- | --- | --- |
-| `u2-179` | dancer | Tänzer/in |
-| `u2-180` | Just then | genau in dem Moment / gerade dann |
-| `u2-183` | real | echt, wirklich |
-| `u2-184` | (to) happen | geschehen, passieren |
+| `u2-182` | shy | schüchtern |
+| `u2-183` | real | echt |
+| `u2-184` | (to) happen | passieren |
 | `u2-185` | interesting | interessant |
 
-Erfinde ein mögliches Ende für eine Bühnenszene.  
-*Just then, a dancer comes on stage. What happens next?*
+Beschreibe, was geschieht, als Noah freundlich mit Hugo spricht.  
+*Hugo is shy. He talks to Noah, but he doesn’t answer the woman.*
+
+Die Mehrzahl und die Pronomen auf [S. 72](BILDPLAN.md#s72) und [S. 73](BILDPLAN.md#s73) vertiefen bestehende Wörter. Der Checkpoint auf [S. 76](BILDPLAN.md#s76) und [S. 77](BILDPLAN.md#s77) bietet einen Rücksprung zur passenden Übung. Auf [S. 80](BILDPLAN.md#s80) und [S. 81](BILDPLAN.md#s81) setzt das Kind bekannte Ausdrücke in Schulregeln und höflichen Bitten ein.
 
 ## Stellen, an denen Friedrich nachfragen sollte
 

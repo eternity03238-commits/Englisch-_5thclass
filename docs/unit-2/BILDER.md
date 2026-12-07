@@ -19,7 +19,7 @@ Friedrich verwechselt am Eingang die Karte mit dem Stundenplan. Zeige erst zwei 
 
 **Lernbereich** `u2_weg` · **Außen** `varndean-schultor` · **Innen** `varndean-schultor-innen`
 
-**Passende Buchseiten** [S. 52](BILDPLAN.md#s52) · [S. 53](BILDPLAN.md#s53) · [S. 54](BILDPLAN.md#s54) · [S. 56](BILDPLAN.md#s56) · [S. 60](BILDPLAN.md#s60) · [S. 61](BILDPLAN.md#s61) · [S. 71](BILDPLAN.md#s71)
+**Passende Buchseiten** [S. 52](BILDPLAN.md#s52) · [S. 53](BILDPLAN.md#s53) · [S. 54](BILDPLAN.md#s54) · [S. 56](BILDPLAN.md#s56) · [S. 60](BILDPLAN.md#s60) · [S. 61](BILDPLAN.md#s61) · [S. 71](BILDPLAN.md#s71) · [S. 73](BILDPLAN.md#s73) · [S. 78](BILDPLAN.md#s78) · [S. 81](BILDPLAN.md#s81)
 
 <a id="u2-uhr"></a>
 ## Uhrturm
@@ -32,7 +32,7 @@ Lege ein gut lesbares Zifferblatt über die Szene. Die Zeiger werden aus der gew
 
 **Lernbereich** `u2_uhr` · **Außen** `varndean-uhrturm` · **Innen** `varndean-uhrturm-innen`
 
-**Passende Buchseiten** [S. 53](BILDPLAN.md#s53) · [S. 54](BILDPLAN.md#s54) · [S. 55](BILDPLAN.md#s55) · [S. 58](BILDPLAN.md#s58) · [S. 59](BILDPLAN.md#s59) · [S. 70](BILDPLAN.md#s70)
+**Passende Buchseiten** [S. 53](BILDPLAN.md#s53) · [S. 54](BILDPLAN.md#s54) · [S. 55](BILDPLAN.md#s55) · [S. 58](BILDPLAN.md#s58) · [S. 59](BILDPLAN.md#s59) · [S. 70](BILDPLAN.md#s70) · [S. 76](BILDPLAN.md#s76)
 
 <a id="u2-klasse"></a>
 ## Klassenflügel
@@ -45,7 +45,7 @@ Verwende das Klassenzimmer aus der Hafenstadt als Hintergrund. Dessen Manifest-E
 
 **Lernbereich** `u2_klasse` · **Außen** `varndean-klassenfluegel` · **Innen** `schule-am-meer-klassenzimmer`
 
-**Passende Buchseiten** [S. 53](BILDPLAN.md#s53) · [S. 54](BILDPLAN.md#s54) · [S. 55](BILDPLAN.md#s55) · [S. 56](BILDPLAN.md#s56) · [S. 57](BILDPLAN.md#s57) · [S. 59](BILDPLAN.md#s59) · [S. 61](BILDPLAN.md#s61) · [S. 62](BILDPLAN.md#s62) · [S. 63](BILDPLAN.md#s63) · [S. 64](BILDPLAN.md#s64) · [S. 65](BILDPLAN.md#s65) · [S. 67](BILDPLAN.md#s67) · [S. 71](BILDPLAN.md#s71)
+**Passende Buchseiten** [S. 53](BILDPLAN.md#s53) · [S. 54](BILDPLAN.md#s54) · [S. 55](BILDPLAN.md#s55) · [S. 56](BILDPLAN.md#s56) · [S. 57](BILDPLAN.md#s57) · [S. 59](BILDPLAN.md#s59) · [S. 61](BILDPLAN.md#s61) · [S. 62](BILDPLAN.md#s62) · [S. 63](BILDPLAN.md#s63) · [S. 64](BILDPLAN.md#s64) · [S. 65](BILDPLAN.md#s65) · [S. 67](BILDPLAN.md#s67) · [S. 71](BILDPLAN.md#s71) · [S. 72](BILDPLAN.md#s72) · [S. 73](BILDPLAN.md#s73) · [S. 74](BILDPLAN.md#s74) · [S. 77](BILDPLAN.md#s77) · [S. 80](BILDPLAN.md#s80) · [S. 81](BILDPLAN.md#s81)
 
 <a id="u2-kantine"></a>
 ## Kantine
@@ -58,7 +58,7 @@ Zeige eine nahe und eine entfernte Auswahl. Nutze für die Bestellung erst ein O
 
 **Lernbereich** `u2_kantine` · **Außen** `varndean-kantine` · **Innen** `varndean-kantine-innen`
 
-**Passende Buchseiten** [S. 55](BILDPLAN.md#s55) · [S. 59](BILDPLAN.md#s59) · [S. 62](BILDPLAN.md#s62) · [S. 66](BILDPLAN.md#s66) · [S. 68](BILDPLAN.md#s68) · [S. 69](BILDPLAN.md#s69)
+**Passende Buchseiten** [S. 55](BILDPLAN.md#s55) · [S. 59](BILDPLAN.md#s59) · [S. 62](BILDPLAN.md#s62) · [S. 66](BILDPLAN.md#s66) · [S. 68](BILDPLAN.md#s68) · [S. 69](BILDPLAN.md#s69) · [S. 72](BILDPLAN.md#s72) · [S. 78](BILDPLAN.md#s78) · [S. 79](BILDPLAN.md#s79)
 
 <a id="u2-aula"></a>
 ## Aula
@@ -71,7 +71,7 @@ Nutze die Aula als Start für die Schulführung. Wechsle zwischen einem Ort, ein
 
 **Lernbereich** `u2_aula` · **Außen** `varndean-aula` · **Innen** `varndean-aula-innen`
 
-**Passende Buchseiten** [S. 55](BILDPLAN.md#s55) · [S. 57](BILDPLAN.md#s57) · [S. 66](BILDPLAN.md#s66) · [S. 70](BILDPLAN.md#s70) · [S. 71](BILDPLAN.md#s71)
+**Passende Buchseiten** [S. 55](BILDPLAN.md#s55) · [S. 57](BILDPLAN.md#s57) · [S. 66](BILDPLAN.md#s66) · [S. 70](BILDPLAN.md#s70) · [S. 71](BILDPLAN.md#s71) · [S. 75](BILDPLAN.md#s75) · [S. 77](BILDPLAN.md#s77) · [S. 80](BILDPLAN.md#s80)
 
 <a id="u2-kalender"></a>
 ## Kalender-Garten
@@ -84,7 +84,17 @@ Verknüpfe die Jahreszeit mit einem Schultermin. Nimm die realen Daten der Übun
 
 **Lernbereich** `u2_kalender` · **Außen** `varndean-kalender` · **Innen** `varndean-kalender-innen`
 
-**Passende Buchseiten** [S. 53](BILDPLAN.md#s53) · [S. 68](BILDPLAN.md#s68) · [S. 70](BILDPLAN.md#s70) · [S. 71](BILDPLAN.md#s71)
+**Passende Buchseiten** [S. 53](BILDPLAN.md#s53) · [S. 68](BILDPLAN.md#s68) · [S. 70](BILDPLAN.md#s70) · [S. 71](BILDPLAN.md#s71) · [S. 77](BILDPLAN.md#s77) · [S. 78](BILDPLAN.md#s78)
+
+## Weitere Motive für die Lernplanung
+
+| Seiten | Motive | Umsetzung im vorhandenen Lernort |
+| --- | --- | --- |
+| 72–73 | Tabletts, einzelne und mehrere Äpfel, Klettergerüst, Schultasche | Kantine für Nähe und Anzahl. Schultor mit beschrifteten Rollen und Symbolen für den Park. |
+| 74–75 | Merkzettel, Treppensymbol, Vortragskarten und Publikum | Klassenflügel für Notizen, Aula für den Vortrag. |
+| 76–77 | Buddy und Ball, sechs Uhren, sechs Schulregeln, Monatskarten und Scout am Pier | Uhrturm und Kalender-Garten als Einstieg. Regeln im Klassenzimmer wiederholen. |
+| 78–79 | Projektion, Handyton, Treffen mit Hugo, Fahrrad und wechselnde Augenfarbe | Kantine als Rahmen für das Café. Eigene gezeichnete Symbole oder Textkarten für die Geschichte. |
+| 80–81 | Filmrollen, schmutzige Schuhe, Mäppchen und Schulflur | Beschriftete Rollenkarten, sichtbare Hinweise und eigene Dialoge im Klassenflügel oder am Schultor. |
 
 ## Quellen im Projekt
 

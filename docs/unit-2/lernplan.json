@@ -1,5 +1,5 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "unit": "u2",
   "title": "A new week at Varndean",
   "status": "planning-only",
@@ -12,13 +12,17 @@
     "vocabulary": "data/textbook-vocabulary.json",
     "sourcePages": [
       52,
-      71
+      81
     ],
     "vocabularyPages": [
       240,
       247
     ],
-    "originalPhotosIncluded": false
+    "originalPhotosIncluded": false,
+    "mediaAvailability": {
+      "bookAudio": false,
+      "bookVideo": false
+    }
   },
   "map": "varndean/varndean-uebersicht-640.webp",
   "locations": [
@@ -564,68 +568,85 @@
     },
     {
       "id": "P30",
-      "contextPage": null,
-      "kind": "extension",
+      "contextPage": 74,
+      "relatedPages": [
+        73,
+        74,
+        75,
+        81
+      ],
+      "kind": "page-inspired",
       "scene": "varndean-klassenfluegel",
-      "title": "Eine Präsentation vorbereiten",
+      "title": "Ein Merkzettel für den Vortrag",
       "wordIds": [
         "u2-166",
+        "u2-167",
         "u2-168",
         "u2-169",
         "u2-175",
         "u2-177"
       ],
-      "task": "Lege Buch und Notizen bereit. Erkläre deine Übungstechnik.",
-      "model": "I write a note and repeat the new word."
+      "task": "Kürze einen Satz auf zwei Stichwörter und sage ihn frei.",
+      "model": "I use a crib sheet for my talk."
     },
     {
       "id": "P31",
-      "contextPage": null,
-      "kind": "extension",
-      "scene": "varndean-schultor",
-      "title": "Ruhig vor der Klasse",
+      "contextPage": 75,
+      "relatedPages": [
+        75
+      ],
+      "kind": "page-inspired",
+      "scene": "varndean-aula",
+      "title": "Ruhig vor der Gruppe sprechen",
       "wordIds": [
-        "u2-167",
         "u2-170",
         "u2-171",
+        "u2-172",
+        "u2-173",
         "u2-174",
-        "u2-182",
         "u2-186"
       ],
-      "task": "Führe eine kurze Sprechpause vor und ermutige Friedrich.",
-      "model": "Take your time. Breathe in and relax."
+      "task": "Sprich denselben Satz in zwei Tempi und gib der Möwe einen Tipp.",
+      "model": "Breathe in, relax and smile. Don’t speak too fast."
     },
     {
       "id": "P32",
-      "contextPage": null,
-      "kind": "extension",
-      "scene": "varndean-uhrturm",
-      "title": "Tempo und Geräusche",
+      "contextPage": 78,
+      "relatedPages": [
+        75,
+        78
+      ],
+      "kind": "page-inspired",
+      "scene": "varndean-aula",
+      "title": "Hugo tanzt und das Handy piept",
       "wordIds": [
-        "u2-172",
-        "u2-173",
         "u2-176",
         "u2-178",
+        "u2-179",
+        "u2-180",
         "u2-181"
       ],
-      "task": "Erkläre den Gegensatz zwischen langsam und schnell mit einer Uhr.",
-      "model": "Stop when the clock beeps."
+      "task": "Erzähle vom Tanz und anschließend vom Signalton.",
+      "model": "Hugo films Alice while she dances. Just then, her phone beeps."
     },
     {
       "id": "P33",
-      "contextPage": null,
-      "kind": "extension",
-      "scene": "varndean-aula",
-      "title": "Ein überraschender Auftritt",
+      "contextPage": 79,
+      "relatedPages": [
+        78,
+        79
+      ],
+      "kind": "page-inspired",
+      "scene": "varndean-kantine",
+      "title": "Hugo spricht mit Noah",
       "wordIds": [
-        "u2-179",
-        "u2-180",
+        "u2-182",
         "u2-183",
         "u2-184",
         "u2-185"
       ],
-      "task": "Erfinde ein mögliches Ende für eine Bühnenszene.",
-      "model": "Just then, a dancer comes on stage. What happens next?"
+      "task": "Beschreibe, was geschieht, als Noah freundlich mit Hugo spricht.",
+      "model": "Hugo is shy. He talks to Noah, but he doesn’t answer the woman."
     }
   ],
   "pages": [
@@ -1828,6 +1849,721 @@
         "exDe": "Ich mache nach der Schule meine Hausaufgaben.",
         "tip": "Homework hat hier kein Plural-s. Verwende do my homework."
       }
+    },
+    {
+      "page": 72,
+      "section": "2C",
+      "title": "Mehrzahl an der Essensausgabe",
+      "scene": "varndean-kantine",
+      "method": "Mehrzahl an der Essensausgabe",
+      "wordIds": [
+        "u2-46",
+        "u2-57",
+        "u2-58",
+        "u2-68",
+        "u2-96",
+        "u2-104",
+        "u2-126",
+        "u2-127",
+        "u2-129",
+        "u2-140"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S72-1",
+          "motif": "Vier Spalten",
+          "task": "Sortiere Mehrzahlformen nach Endung.",
+          "model": "schools · classes · libraries · children"
+        },
+        {
+          "id": "S72-2",
+          "motif": "Wörter auf y",
+          "task": "Achte auf den Buchstaben vor dem y.",
+          "model": "babies · boys · families · hobbies · stories · Mondays"
+        },
+        {
+          "id": "S72-3",
+          "motif": "Personen im Café",
+          "task": "Bilde die unregelmäßige Mehrzahl.",
+          "model": "man → men · woman → women"
+        },
+        {
+          "id": "S72-4",
+          "motif": "Vier Apfelbilder",
+          "task": "Entscheide nach Entfernung und Anzahl. Tausche beim nächsten Versuch die Farben.",
+          "model": "this apple · these apples · that apple · those apples"
+        },
+        {
+          "id": "S72-5",
+          "motif": "Theke 1 und 2",
+          "task": "Zeige auf die Pizzen hinten und den Salat vorn.",
+          "model": "those pizzas · this salad"
+        },
+        {
+          "id": "S72-6",
+          "motif": "Theke 3 und 4",
+          "task": "Zeige auf den Wrap hinten und die Sandwiches vorn. Schiebe danach die Sandwiches nach hinten.",
+          "model": "that wrap · these sandwiches → those sandwiches"
+        },
+        {
+          "id": "S72-7",
+          "motif": "Blick aus dem Klassenzimmer",
+          "task": "Beschreibe ein Buch vor dir und Bäume draußen.",
+          "model": "This book is new. Those trees are tall."
+        }
+      ],
+      "guidance": "Anzahl und Entfernung auch sprachlich angeben. Bei *these apple* die richtige Wahl von *these* anerkennen und nur die Mehrzahl korrigieren.",
+      "card": {
+        "wordId": "u2-127",
+        "cue": "jene dort, mehrere Dinge",
+        "answer": "those",
+        "ex": "Those apples are for the class.",
+        "exDe": "Die Äpfel dort sind für die Klasse.",
+        "tip": "Those steht für mehrere Dinge in der Ferne."
+      }
+    },
+    {
+      "page": 73,
+      "section": "2C",
+      "title": "Wer spricht mit wem?",
+      "scene": "varndean-schultor",
+      "method": "Wer spricht mit wem?",
+      "wordIds": [
+        "u2-05",
+        "u2-29",
+        "u2-77",
+        "u2-97",
+        "u2-105",
+        "u2-112",
+        "u2-131",
+        "u2-132",
+        "u2-133",
+        "u2-166",
+        "u2-167"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S73-1",
+          "motif": "Subjekt und Objekt",
+          "task": "Ersetze denselben Namen in zwei unterschiedlichen Rollen.",
+          "model": "She is here. I can see her."
+        },
+        {
+          "id": "S73-2",
+          "motif": "Alice, Noah und die Krawatte",
+          "task": "Ersetze die Namen und das Kleidungsstück nach Verb oder Präposition.",
+          "model": "I like her. I sit next to him. I wear it."
+        },
+        {
+          "id": "S73-3",
+          "motif": "Direkte Anrede",
+          "task": "Alice spricht zu Lily. Danach spricht Noah über sich selbst.",
+          "model": "I can tell you later. My parents bring me to school."
+        },
+        {
+          "id": "S73-4",
+          "motif": "Bücher und Schultasche",
+          "task": "Hilf beim Suchen. Achte auf die Anzahl.",
+          "model": "I can’t find them. I can’t find it."
+        },
+        {
+          "id": "S73-5",
+          "motif": "Klettergerüst im Park",
+          "task": "Lade die anderen ein. Frage auch nach Alice.",
+          "model": "Come with us! Can we ask her too?"
+        },
+        {
+          "id": "S73-6",
+          "motif": "Pizza nach der Schule",
+          "task": "Frage für dich und Sunita, ob ihr mitdürft. Bitte Zane, seinen Vater zu fragen.",
+          "model": "Can we come too? Please ask him."
+        }
+      ],
+      "guidance": "Sprecher, Gegenüber und Bezug sichtbar machen. *Playground* bezeichnet hier einen Spielplatz. *Monkey bars* als Klettergerüst erklären.",
+      "card": {
+        "wordId": "u2-112",
+        "cue": "sie oder ihnen bei mehreren Dingen oder Personen",
+        "answer": "them",
+        "ex": "I can’t find them.",
+        "exDe": "Ich kann sie nicht finden.",
+        "tip": "Bei nur einem Buch passt it."
+      }
+    },
+    {
+      "page": 74,
+      "section": "2C",
+      "title": "Ein Merkzettel für den Vortrag",
+      "scene": "varndean-klassenfluegel",
+      "method": "Ein Merkzettel für den Vortrag",
+      "wordIds": [
+        "u2-33",
+        "u2-37",
+        "u2-40",
+        "u2-46",
+        "u2-62",
+        "u2-64",
+        "u2-66",
+        "u2-77",
+        "u2-166",
+        "u2-168",
+        "u2-169",
+        "u2-175",
+        "u2-177"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S74-1",
+          "motif": "Möwe mit Notizzettel vor einer Gruppe",
+          "task": "Kürze einen Satz auf zwei Stichwörter. Decke ihn ab und sprich frei.",
+          "model": "big library → Our school has a big library."
+        },
+        {
+          "id": "S74-2",
+          "motif": "Treppe, Personenzahl und Teller",
+          "task": "Entschlüssle mögliche Bedeutungen der Symbole.",
+          "model": "upstairs · 200 students · lunch"
+        },
+        {
+          "id": "S74-3",
+          "motif": "Pfeil und durchgestrichenes Handy",
+          "task": "Zeichne eigene Hinweise für unten, Familie und Handyverbot.",
+          "model": "An arrow points down. A crossed-out phone means no phones."
+        },
+        {
+          "id": "S74-4",
+          "motif": "Kats fünf Gedanken",
+          "task": "Finde für Begrüßung, Thema, Schulort, Schülerzahl und Uniform je eine Wort- und Symbolkarte.",
+          "model": "blue blazers + red ties → We wear blue blazers and red ties."
+        },
+        {
+          "id": "S74-5",
+          "motif": "Herz, Plus, Kreuz und Schrägstrich",
+          "task": "Notiere Vorlieben und eine Essenswahl. Sage sie mit zusammenhängenden Sätzen.",
+          "model": "I like maths and PE. We can have a snack or a hot lunch."
+        },
+        {
+          "id": "S74-6",
+          "motif": "Zwei Flaggen mit Wochentagen",
+          "task": "Lies den Unterschied aus den Notizen ab. Erstelle dann drei eigene Stichwörter.",
+          "model": "We have French on Mondays, but we don’t have French on Tuesdays."
+        }
+      ],
+      "guidance": "Crib sheet ist hier ein erlaubter Merkzettel. Eigene Symbole sind gültig, wenn sie den Gedanken abrufbar machen.",
+      "card": {
+        "wordId": "u2-168",
+        "cue": "der Merkzettel für einen Vortrag",
+        "answer": "crib sheet",
+        "ex": "I draw a clock on my crib sheet.",
+        "exDe": "Ich zeichne eine Uhr auf meinen Merkzettel.",
+        "tip": "Ein Stichwort erinnert dich an einen ganzen Satz."
+      }
+    },
+    {
+      "page": 75,
+      "section": "2C",
+      "title": "Aufblicken und frei sprechen",
+      "scene": "varndean-aula",
+      "method": "Aufblicken und frei sprechen",
+      "wordIds": [
+        "u2-85",
+        "u2-100",
+        "u2-168",
+        "u2-169",
+        "u2-170",
+        "u2-171",
+        "u2-172",
+        "u2-173",
+        "u2-174",
+        "u2-175",
+        "u2-176",
+        "u2-177",
+        "u2-186"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S75-1",
+          "motif": "Kat vor der Tafel",
+          "task": "Lege die Notizen bereit, atme ruhig und begrüße das Publikum.",
+          "model": "Hello, everyone. I’d like to tell you about my school."
+        },
+        {
+          "id": "S75-2",
+          "motif": "Zwei Vortragsversuche",
+          "task": "Sprich denselben Satz schnell und dann langsam und deutlich.",
+          "model": "A slow, clear voice helps me understand."
+        },
+        {
+          "id": "S75-3",
+          "motif": "Eine Notiz sichtbar",
+          "task": "Lies sie still, blicke auf, sage den Satz frei. Wiederhole das mit der nächsten Notiz.",
+          "model": "Our library is upstairs."
+        },
+        {
+          "id": "S75-4",
+          "motif": "Versprecher",
+          "task": "Gib der Möwe einen Tipp für den Neustart.",
+          "model": "Don’t worry. Start that sentence again."
+        },
+        {
+          "id": "S75-5",
+          "motif": "Sprecherin mit blauer Karte",
+          "task": "Stelle eine echte oder erfundene Schule in drei Sätzen vor. Bedanke dich.",
+          "model": "We have a gym. We play volleyball there. I like PE. Thank you for listening."
+        },
+        {
+          "id": "S75-6",
+          "motif": "Publikum",
+          "task": "Gib eine beobachtbare Rückmeldung und einen konkreten Tipp.",
+          "model": "I could hear every word. Try looking up after each note."
+        }
+      ],
+      "guidance": "Ein kurzer Text wird zum Merkzettel. Üben geht mit der Möwe oder in einer kleinen Gruppe. Für den Selbstcheck genügen zwei eigene Versuche. Die Buchvideos liegen nicht vor.",
+      "card": {
+        "wordId": "u2-186",
+        "cue": "einatmen",
+        "answer": "breathe in",
+        "ex": "I breathe in before I start.",
+        "exDe": "Ich atme ein, bevor ich anfange.",
+        "tip": "Breathe in und breathe out gehören zusammen."
+      }
+    },
+    {
+      "page": 76,
+      "section": "Checkpoint",
+      "title": "Buddy am Abend und sechs Uhren",
+      "scene": "varndean-uhrturm",
+      "method": "Buddy am Abend und sechs Uhren",
+      "wordIds": [
+        "u2-07",
+        "u2-09",
+        "u2-13",
+        "u2-30",
+        "u2-37",
+        "u2-40",
+        "u2-59",
+        "u2-60",
+        "u2-66",
+        "u2-73",
+        "u2-81",
+        "u2-82",
+        "u2-117",
+        "u2-118",
+        "u2-126"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S76-1",
+          "motif": "Noah und Buddy beim Abendessen",
+          "task": "Wechsle von I zu he.",
+          "model": "I give Buddy his dinner. He finishes it quickly."
+        },
+        {
+          "id": "S76-2",
+          "motif": "Park und Tennisball",
+          "task": "Erzähle erst von Buddy und dann von den Hunden.",
+          "model": "Buddy walks in the park. The dogs run together."
+        },
+        {
+          "id": "S76-3",
+          "motif": "Digitaluhren A bis C",
+          "task": "Lies 08:45, 09:55 und 10:45. Finde die Pause im bekannten Stundenplan.",
+          "model": "quarter to nine · five to ten · quarter to eleven. Break starts at 10:45."
+        },
+        {
+          "id": "S76-4",
+          "motif": "Zeigeruhren D bis F",
+          "task": "Sprich 7:00, 7:30 und 1:10 aus.",
+          "model": "seven o’clock · half past seven · ten past one"
+        },
+        {
+          "id": "S76-5",
+          "motif": "Tierdetektiv mit Einzahl",
+          "task": "Korrigiere Beispiele zu Hund und Katze.",
+          "model": "The dog doesn’t live in a tree. The cat eats cat food."
+        },
+        {
+          "id": "S76-6",
+          "motif": "Tierdetektiv mit Mehrzahl",
+          "task": "Verbessere Behauptungen über Fische, Kaninchen und Meerschweinchen.",
+          "model": "Fish don’t run. Rabbits spend time with other rabbits. The guinea pigs don’t look scary."
+        }
+      ],
+      "guidance": "Drei Bereiche zur Wahl. Rücksprung zu S. 56–57, 58 oder 64. Die Originalaufnahme fehlt. Für eine eigene Hörprobe einen neuen Satz mit eindeutiger Uhrzeit verwenden und als Textalternative anbieten.",
+      "card": {
+        "wordId": "u2-118",
+        "cue": "geben",
+        "answer": "give",
+        "ex": "I give Buddy a ball.",
+        "exDe": "Ich gebe Buddy einen Ball.",
+        "tip": "Bei Noah heißt es gives."
+      }
+    },
+    {
+      "page": 77,
+      "section": "Checkpoint",
+      "title": "Regeln, Termine und Scouts Tag",
+      "scene": "varndean-kalender",
+      "method": "Regeln, Termine und Scouts Tag",
+      "wordIds": [
+        "u2-40",
+        "u2-45",
+        "u2-63",
+        "u2-66",
+        "u2-81",
+        "u2-97",
+        "u2-141",
+        "u2-142",
+        "u2-145",
+        "u2-146",
+        "u2-154",
+        "u2-155",
+        "u2-156",
+        "u2-157",
+        "u2-158",
+        "u2-159",
+        "u2-160",
+        "u2-161",
+        "u2-162",
+        "u2-163",
+        "u2-164",
+        "u2-165"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S77-1",
+          "motif": "1 · Kind auf dem Tisch",
+          "task": "Bitte das Kind, den Stuhl zu nehmen.",
+          "model": "Sit on your chair, please. Don’t sit on the desk."
+        },
+        {
+          "id": "S77-2",
+          "motif": "2 · Schreiben an der Wand",
+          "task": "Gib eine positive Regel und ein Verbot.",
+          "model": "Write in your book. Don’t write on the wall."
+        },
+        {
+          "id": "S77-3",
+          "motif": "3 · Gitarre auf dem Sportplatz",
+          "task": "Verwende play für Musik und Sport.",
+          "model": "Don’t play your guitar here. Play rugby."
+        },
+        {
+          "id": "S77-4",
+          "motif": "4 · Sandwich in der Aula",
+          "task": "Sage, wann und wo Essen erlaubt ist.",
+          "model": "Eat at lunchtime. Don’t eat in the assembly hall."
+        },
+        {
+          "id": "S77-5",
+          "motif": "5 · Kopfhörer im Unterricht",
+          "task": "Wem soll das Kind zuhören?",
+          "model": "Don’t listen to music now. Listen to your teacher."
+        },
+        {
+          "id": "S77-6",
+          "motif": "6 · Möwe im Schulbuch",
+          "task": "Wen kann Tom um Hilfe bitten?",
+          "model": "Ask your classmates. Don’t ask a seagull."
+        },
+        {
+          "id": "S77-7",
+          "motif": "Sechs gemischte Monatspaare",
+          "task": "Finde die Monate und lege alle zwölf in Jahresreihenfolge.",
+          "model": "January + May · April + December · March + November · July + October · June + September · February + August"
+        },
+        {
+          "id": "S77-8",
+          "motif": "Sechs Schultermine",
+          "task": "Lies je einen Termin schriftlich und gesprochen.",
+          "model": "02.10 → on the second of October"
+        },
+        {
+          "id": "S77-9",
+          "motif": "Scout und ihre Familie am Pier",
+          "task": "Ordne die Bausteine für Handlung, Begleitung, Ort und Zeit.",
+          "model": "Scout plays with her family on the pier after lunch. / After lunch, Scout plays with her family on the pier."
+        }
+      ],
+      "guidance": "Für Regeln, Datum und Satzbau bei Bedarf zu S. 65, 70 und 71 springen. Die Termine gelten für diese Aufgabe.",
+      "card": {
+        "wordId": "u2-146",
+        "cue": "die Veranstaltung",
+        "answer": "event",
+        "ex": "Our next event is Library Day.",
+        "exDe": "Unsere nächste Veranstaltung ist der Bibliothekstag.",
+        "tip": "Event sagt was stattfindet. Date sagt wann."
+      }
+    },
+    {
+      "page": 78,
+      "section": "Story",
+      "title": "Hugo geht mit in die Stadt",
+      "scene": "varndean-kantine",
+      "method": "Hugo geht mit in die Stadt",
+      "wordIds": [
+        "u2-24",
+        "u2-29",
+        "u2-105",
+        "u2-135",
+        "u2-137",
+        "u2-138",
+        "u2-145",
+        "u2-176",
+        "u2-178",
+        "u2-179",
+        "u2-180",
+        "u2-181",
+        "u2-182"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S78-1",
+          "motif": "Schlafzimmer · Tanz und Projektion",
+          "task": "Erkläre dance und dancer. Beschreibe, was Hugo zeigt.",
+          "model": "Hugo shows Alice a film of her dance."
+        },
+        {
+          "id": "S78-2",
+          "motif": "Alice erkennt sich im Film",
+          "task": "Spiele eine Frage vor der Aufnahme und den Umgang mit einem Nein.",
+          "model": "Can I film you? → No, please. → OK, I won’t."
+        },
+        {
+          "id": "S78-3",
+          "motif": "Film und Handyton",
+          "task": "Erzähle den Übergang mit Just then.",
+          "model": "The film ends. Just then, Alice’s phone beeps."
+        },
+        {
+          "id": "S78-4",
+          "motif": "Treffen am Samstag",
+          "task": "Sage Ort und Uhrzeit. Was bedeutet date hier?",
+          "model": "They meet at Zane’s dad’s café at half past one. Here date means a meeting."
+        },
+        {
+          "id": "S78-5",
+          "motif": "Roboter auf dem Cafétisch",
+          "task": "Beschreibe seine Reaktion und äußere eine Vermutung.",
+          "model": "Hugo doesn’t answer. Maybe he’s shy."
+        }
+      ],
+      "guidance": "An S. 54 und 68 anknüpfen. Die Uhrzeit ist 13:30 Uhr. Die zusätzliche Bedeutung von date als Verabredung im Satz erklären.",
+      "card": {
+        "wordId": "u2-181",
+        "cue": "piepen",
+        "answer": "beep",
+        "ex": "My phone beeps.",
+        "exDe": "Mein Handy piept.",
+        "tip": "Bei the phone kommt ein s an beep."
+      }
+    },
+    {
+      "page": 79,
+      "section": "Story",
+      "title": "Warum spricht Hugo mit Noah?",
+      "scene": "varndean-kantine",
+      "method": "Warum spricht Hugo mit Noah?",
+      "wordIds": [
+        "u2-03",
+        "u2-21",
+        "u2-24",
+        "u2-58",
+        "u2-94",
+        "u2-124",
+        "u2-182",
+        "u2-183",
+        "u2-184",
+        "u2-185"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S79-1",
+          "motif": "Hugo bleibt vor den Freunden still",
+          "task": "Trenne Beobachtung und Vermutung.",
+          "model": "Hugo is quiet. Zane thinks he may be broken. Alice says he’s shy."
+        },
+        {
+          "id": "S79-2",
+          "motif": "Sunitas schmutzige Hände",
+          "task": "Erkläre das Problem. Wer hilft ihr, wer bleibt bei Buddy?",
+          "model": "Her bike is broken. Zane, Lily and Alice help. Noah stays with Buddy."
+        },
+        {
+          "id": "S79-3",
+          "motif": "Noah und Hugo am Tisch",
+          "task": "Erkläre die sichtbare Veränderung und Hugos Reaktion.",
+          "model": "Hugo’s eyes turn blue. He talks to Noah."
+        },
+        {
+          "id": "S79-4",
+          "motif": "Frau am Nachbartisch",
+          "task": "Was passiert nach ihrer Frage?",
+          "model": "Hugo is quiet again. His eyes turn black again."
+        },
+        {
+          "id": "S79-5",
+          "motif": "Sieben Szenenkarten",
+          "task": "Ordne die Handlung vom Tanz bis zur Frage der Frau.",
+          "model": "Tanz → Film → Café → Hugo schweigt → Hilfe für Sunita → Gespräch mit Noah → Frage der Frau."
+        },
+        {
+          "id": "S79-6",
+          "motif": "Hugo bittet um Erlaubnis",
+          "task": "Vergleiche die Aufnahme von Alice mit Hugos Frage an Noah. Spiele eine Zustimmung oder Ablehnung.",
+          "model": "He asks Noah before taking a photo."
+        }
+      ],
+      "guidance": "Die Augenfarbe dient als Hinweis innerhalb der Geschichte. Für Sprechübungen genügen erfundene Situationen.",
+      "card": {
+        "wordId": "u2-182",
+        "cue": "schüchtern",
+        "answer": "shy",
+        "ex": "Hugo is shy around new people.",
+        "exDe": "Hugo ist bei neuen Leuten schüchtern.",
+        "tip": "Quiet beschreibt die Stille. Shy kann ein Grund dafür sein."
+      }
+    },
+    {
+      "page": 80,
+      "section": "Viewing",
+      "title": "Was darf man in der Schule?",
+      "scene": "varndean-klassenfluegel",
+      "method": "Was darf man in der Schule?",
+      "wordIds": [
+        "u2-37",
+        "u2-40",
+        "u2-45",
+        "u2-62",
+        "u2-97",
+        "u2-101",
+        "u2-119",
+        "u2-125"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S80-1",
+          "motif": "Zwei Listen",
+          "task": "Vergleiche Pause und Unterricht mit can und can’t.",
+          "model": "We can eat at break. We can’t play football in class."
+        },
+        {
+          "id": "S80-2",
+          "motif": "Rollenbilder der Erwachsenen",
+          "task": "Beschreibe sichtbare Hinweise bei Mr Campbell, Mrs Collins und Mr Novak.",
+          "model": "a microphone · a red scarf · a desk"
+        },
+        {
+          "id": "S80-3",
+          "motif": "Rollenbilder von Daisy und Emir",
+          "task": "Erfinde je eine Frage zum Gang und zum Buch.",
+          "model": "Where is Room 12? / What are you reading?"
+        },
+        {
+          "id": "S80-4",
+          "motif": "Gesprächsanlässe",
+          "task": "Finde ein Wort für die Mathearbeit. Ordne dann den verdrehten Satz zum Alter.",
+          "model": "ruler · I am eleven years old."
+        },
+        {
+          "id": "S80-5",
+          "motif": "Standbild mit Bart",
+          "task": "Sag, was sichtbar ist und was erst der Film klären kann.",
+          "model": "I can see a beard. I don’t know how Mr Campbell reacts."
+        },
+        {
+          "id": "S80-6",
+          "motif": "Eigene Szene mit Mia",
+          "task": "Mia ist in Raum 12 und braucht nur ein Lineal. Prüfe, ob sie einen Stift braucht.",
+          "model": "False. She only needs a ruler."
+        }
+      ],
+      "guidance": "Die Bildunterschriften geben die Rollennamen. Ohne Film bleiben Sprecherzuordnungen und Aussagen zur Filmhandlung offen. Eigene Szenen ausdrücklich kennzeichnen.",
+      "card": {
+        "wordId": "u2-125",
+        "cue": "die Szene",
+        "answer": "scene",
+        "ex": "The scene is set at school.",
+        "exDe": "Die Szene spielt in der Schule.",
+        "tip": "Eine Szene ist ein Teil eines Films oder einer Geschichte."
+      }
+    },
+    {
+      "page": 81,
+      "section": "Viewing",
+      "title": "Um Hilfe bitten und rückwärts sprechen",
+      "scene": "varndean-schultor",
+      "method": "Um Hilfe bitten und rückwärts sprechen",
+      "wordIds": [
+        "u2-03",
+        "u2-20",
+        "u2-25",
+        "u2-33",
+        "u2-39",
+        "u2-77",
+        "u2-94",
+        "u2-97",
+        "u2-118",
+        "u2-119",
+        "u2-124",
+        "u2-166"
+      ],
+      "reuseIds": [],
+      "activities": [
+        {
+          "id": "S81-1",
+          "motif": "Schnappschuss der schmutzigen Schuhe",
+          "task": "Beschreibe die Schuhe. Begründe eine mögliche Kleidungsregel.",
+          "model": "The shoes are muddy. Please clean them before you come in."
+        },
+        {
+          "id": "S81-2",
+          "motif": "Mrs Collins mit Mäppchen",
+          "task": "Spiele eine eigene Bitte, Dank und Antwort.",
+          "model": "Could you give her this pencil case? → Thank you. → You’re welcome."
+        },
+        {
+          "id": "S81-3",
+          "motif": "Schultasche weg oder Buch vergessen",
+          "task": "Bitte um Hilfe und biete im Rollenwechsel eine Lösung an.",
+          "model": "Can you help me find my bag? / Can I share your book?"
+        },
+        {
+          "id": "S81-4",
+          "motif": "Handy fehlt oder Raum unbekannt",
+          "task": "Frage nach Uhrzeit oder Weg.",
+          "model": "What time is it, please? / Where is the art room?"
+        },
+        {
+          "id": "S81-5",
+          "motif": "Aushang",
+          "task": "Bitte höflich darum, die Information zu erklären.",
+          "model": "Could you explain this poster, please?"
+        },
+        {
+          "id": "S81-6",
+          "motif": "Zwei Kinder im Flur",
+          "task": "Drehe die Wortfolge um und antworte dann aus deiner Sicht.",
+          "model": "maths like I → I like maths. → You like maths."
+        }
+      ],
+      "guidance": "Eine eigene Bitte mit hilfreicher Antwort und Dank bildet den Abschluss. Die Lücken des Buchdialogs hängen vom Film ab. Beim Rückwärtsspiel Wörter umstellen und die Buchstaben beibehalten.",
+      "card": {
+        "wordId": "u2-166",
+        "cue": "das Schulbuch",
+        "answer": "schoolbook",
+        "ex": "Can I borrow your schoolbook?",
+        "exDe": "Kann ich mir dein Schulbuch ausleihen?",
+        "tip": "Schoolbook ist das Schulbuch. Exercise book ist das Heft."
+      }
     }
   ],
   "fixtures": {
@@ -2142,6 +2878,390 @@
         "30": "thirtieth",
         "31": "thirty-first"
       }
+    },
+    "p72": {
+      "pluralGroups": {
+        "s": [
+          "schools",
+          "bags",
+          "apples",
+          "canteens",
+          "chairs",
+          "desks",
+          "teachers",
+          "boys",
+          "days",
+          "Mondays"
+        ],
+        "es": [
+          "classes",
+          "addresses",
+          "beaches",
+          "boxes",
+          "sandwiches"
+        ],
+        "ies": [
+          "libraries",
+          "babies",
+          "families",
+          "hobbies",
+          "stories"
+        ],
+        "irregular": [
+          "children",
+          "men",
+          "women"
+        ]
+      },
+      "demonstratives": [
+        [
+          "near",
+          1,
+          "this"
+        ],
+        [
+          "near",
+          "many",
+          "these"
+        ],
+        [
+          "far",
+          1,
+          "that"
+        ],
+        [
+          "far",
+          "many",
+          "those"
+        ]
+      ]
+    },
+    "p73": {
+      "subjectObject": [
+        [
+          "I",
+          "me"
+        ],
+        [
+          "you",
+          "you"
+        ],
+        [
+          "he",
+          "him"
+        ],
+        [
+          "she",
+          "her"
+        ],
+        [
+          "it",
+          "it"
+        ],
+        [
+          "we",
+          "us"
+        ],
+        [
+          "they",
+          "them"
+        ]
+      ],
+      "replace": [
+        "her",
+        "him",
+        "it",
+        "you",
+        "them",
+        "me",
+        "it",
+        "them",
+        "you",
+        "us"
+      ],
+      "dialogue": [
+        "us",
+        "it",
+        "It",
+        "her",
+        "she",
+        "She",
+        "it",
+        "it",
+        "It",
+        "We",
+        "He",
+        "it",
+        "I",
+        "we",
+        "him",
+        "him",
+        "I"
+      ]
+    },
+    "p74": {
+      "notePairs": [
+        [
+          "Begrüßung",
+          "B",
+          "I"
+        ],
+        [
+          "Thema",
+          "A",
+          "J"
+        ],
+        [
+          "Schule und Stadt",
+          "E",
+          "H"
+        ],
+        [
+          "Schülerzahl",
+          "C",
+          "G"
+        ],
+        [
+          "Uniform und Farben",
+          "D",
+          "F"
+        ]
+      ]
+    },
+    "p75": {
+      "steps": [
+        "Notiz still lesen",
+        "Aufblicken und frei sprechen",
+        "Mit der nächsten Notiz wiederholen"
+      ]
+    },
+    "p76": {
+      "buddy": [
+        "give",
+        "finishes",
+        "eat",
+        "ask",
+        "sits",
+        "listens",
+        "takes",
+        "go",
+        "walks",
+        "says",
+        "run",
+        "bring",
+        "play",
+        "takes",
+        "don’t find",
+        "buys"
+      ],
+      "clocks": [
+        [
+          "A",
+          "08:45",
+          "quarter to nine"
+        ],
+        [
+          "B",
+          "09:55",
+          "five to ten"
+        ],
+        [
+          "C",
+          "10:45",
+          "quarter to eleven"
+        ],
+        [
+          "D",
+          "7:00",
+          "seven o’clock"
+        ],
+        [
+          "E",
+          "7:30",
+          "half past seven"
+        ],
+        [
+          "F",
+          "1:10",
+          "ten past one"
+        ]
+      ],
+      "originalAudioKey": null,
+      "customListening": [
+        [
+          "Come to the library at ten past one.",
+          "F"
+        ],
+        [
+          "The club meets at half past seven.",
+          "E"
+        ]
+      ]
+    },
+    "p77": {
+      "dates": [
+        [
+          "Summer Party",
+          "01.08",
+          "on the first of August"
+        ],
+        [
+          "Drama Day",
+          "02.10",
+          "on the second of October"
+        ],
+        [
+          "Swimming Challenge",
+          "18.06",
+          "on the eighteenth of June"
+        ],
+        [
+          "Parents’ Evening",
+          "23.03",
+          "on the twenty-third of March"
+        ],
+        [
+          "Library Day",
+          "07.07",
+          "on the seventh of July"
+        ],
+        [
+          "Hockey match",
+          "12.11",
+          "on the twelfth of November"
+        ]
+      ],
+      "rules": [
+        "sit",
+        "write",
+        "play",
+        "eat",
+        "listen",
+        "ask"
+      ],
+      "scout": [
+        "Scout has breakfast with her family every morning.",
+        "Then she flies high in the sky before lunch.",
+        "Scout’s parents find fish in the sea before lunch.",
+        "Scout and her parents meet under Brighton Pier at lunchtime.",
+        "Scout plays with her sisters and brothers on the pier after lunch."
+      ]
+    },
+    "p78": {
+      "meeting": {
+        "day": "Saturday",
+        "time": "13:30",
+        "place": "Zane’s dad’s café"
+      }
+    },
+    "p79": {
+      "storyOrder": [
+        2,
+        4,
+        3,
+        7,
+        6,
+        5,
+        1
+      ],
+      "eyes": [
+        "black",
+        "blue",
+        "black"
+      ]
+    },
+    "p80": {
+      "roles": [
+        "Mr Campbell",
+        "Mrs Collins",
+        "Mr Novak",
+        "Daisy",
+        "Emir"
+      ],
+      "originalSpeakerKey": null,
+      "originalTrueFalseKey": null
+    },
+    "p81": {
+      "originalDialogueKey": null,
+      "helpTopics": [
+        "Schultasche",
+        "Schulbuch",
+        "Handy und Uhrzeit",
+        "Klassenzimmer",
+        "Aushang"
+      ]
     }
-  }
+  },
+  "checkpoint": [
+    {
+      "skill": "Routinen",
+      "page": 76,
+      "reviewPages": [
+        56,
+        57
+      ],
+      "activities": [
+        "S76-1",
+        "S76-2"
+      ]
+    },
+    {
+      "skill": "Uhrzeiten",
+      "page": 76,
+      "reviewPages": [
+        58
+      ],
+      "activities": [
+        "S76-3",
+        "S76-4"
+      ]
+    },
+    {
+      "skill": "Verneinungen",
+      "page": 76,
+      "reviewPages": [
+        64
+      ],
+      "activities": [
+        "S76-5",
+        "S76-6"
+      ]
+    },
+    {
+      "skill": "Regeln",
+      "page": 77,
+      "reviewPages": [
+        65
+      ],
+      "activities": [
+        "S77-1",
+        "S77-2",
+        "S77-3",
+        "S77-4",
+        "S77-5",
+        "S77-6"
+      ]
+    },
+    {
+      "skill": "Monate und Daten",
+      "page": 77,
+      "reviewPages": [
+        70
+      ],
+      "activities": [
+        "S77-7",
+        "S77-8"
+      ]
+    },
+    {
+      "skill": "Ort und Zeit",
+      "page": 77,
+      "reviewPages": [
+        71
+      ],
+      "activities": [
+        "S77-9"
+      ]
+    }
+  ]
 }

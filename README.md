@@ -7,4 +7,4 @@ Die App ist eine einzige Datei: `index.html`. Der Lernstand wird im Browser des 
 ## Nächster Planungsauftrag
 
 [Unit 2 · A new week at Varndean – Auftrag für Opus 5.5](docs/unit-2/OPUS-5-5.md)  
-[Bildplan für die Seiten 52–71](docs/unit-2/BILDPLAN.md) · [Lernfolge für alle 186 Einträge](docs/unit-2/LERNWEG.md) · [Bilder der Schulwelt](docs/unit-2/BILDER.md)
+[Bildplan für die Seiten 52–81](docs/unit-2/BILDPLAN.md) · [Lernfolge für alle 186 Einträge](docs/unit-2/LERNWEG.md) · [Bilder der Schulwelt](docs/unit-2/BILDER.md)

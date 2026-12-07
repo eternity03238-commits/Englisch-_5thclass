@@ -8,7 +8,7 @@
 
 | Für deine Arbeit | Was du darin findest |
 | --- | --- |
-| [Bildplan für S. 52–71](BILDPLAN.md) | Alle 20 fotografierten Seiten, 80 Aufgaben zu Bild- und Textsituationen, Hilfen und 20 Beispielkarten. |
+| [Bildplan für S. 52–81](BILDPLAN.md) | Alle 30 fotografierten Seiten, 143 Aufgaben zu Bild- und Textsituationen, Hilfen und 30 Beispielkarten. |
 | [Lernfolge](LERNWEG.md) | 186 bestehende Wörter und Wendungen in 33 kleinen Paketen. Jedes Wort wird genau einmal neu eingeführt. |
 | [Bilder der App](BILDER.md) | Die vorhandene Schulwelt mit Übersicht, Außenansichten, Räumen und Lichtvarianten. |
 | [Plandaten](lernplan.json) | Wort-IDs, Aufgaben, Modellantworten, Szenen und Prüfdaten für Stundenplan, Uhr, Personenvergleich und Kalender. |
@@ -42,7 +42,12 @@ Für die erste Szene dürfen *gym* und *PE* als beschriftete Hilfen vorkommen. D
 | [68–69](BILDPLAN.md#s68) · 2C | Mittagessen, Hugo und Freundschaft | Es bestellt, unterscheidet Nähe und Anzahl und kann ein anderes Kind einladen. |
 | [70–71](BILDPLAN.md#s70) · 2C | Schuljahr und eigene Woche | Es liest einen Termin vor und verbindet Tätigkeit, Ort und Zeit zu einem eigenen Satz. |
 
-Der bebilderte Teil endet mit S. 71 in 2C. Die Zuordnung P01–P29 umfasst 165 bestehende Einträge mit diesen Seiten als Lernanlass. P30–P33 enthalten 21 zusätzliche Einträge aus dem Vokabelteil. Sie bleiben separat gekennzeichnet. Stelle sie weder als fotografierte Folgeseiten noch als neue offizielle Vokabelliste dar. Der geplante Abschluss ist ein Transfer der vorliegenden Seiten. Er erfindet kein Ende der Buchgeschichte.
+| [72–75](BILDPLAN.md#s72) · 2C | Mehrzahl, Pronomen und Kurzvortrag | Es wählt *this/that/these/those*, wechselt die Perspektive und spricht mit einem Merkzettel frei. |
+| [76–77](BILDPLAN.md#s76) · Checkpoint | Sechs kurze Wiederholungen mit Rücksprung | Es wählt eine Fähigkeit und versucht nach einer Hilfe ein neues Beispiel. |
+| [78–79](BILDPLAN.md#s78) · Story | Hugos Treffen im Café | Es ordnet die Handlung, unterscheidet Beobachtung und Vermutung und fragt höflich vor einer Aufnahme. |
+| [80–81](BILDPLAN.md#s80) · Viewing | Schulregeln und Bitten um Hilfe | Es beschreibt sichtbare Hinweise, spielt einen eigenen Dialog und ordnet Wörter zu einem Satz. |
+
+Die vorher ergänzend geführten 21 Wörter aus P30–P33 haben jetzt Lernanlässe auf S. 73–75, 78–79 und 81. Gemeinsam mit P01–P29 sind alle 186 Einträge im Lernweg eingeplant. Die Seiten 76 und 77 wiederholen bekannte Formen.
 
 ## 3. Lernplanung mit dem bestehenden System
 
@@ -84,27 +89,36 @@ Ausgangspunkt ist [index.html](https://github.com/eternity03238-commits/Englisch
 - `packs[].wordIds` beschreibt die Reihenfolge des ersten Lernkontakts. `pages[].wordIds` beschreibt passende Wörter für eine Aufgabe. Wiederkehrende IDs im Bildplan sind gewollt.
 - `pages[].reuseIds` verweist auf bereits im Projekt angelegte Karten, deren Kenntnis individuell zu prüfen ist. `pages[].card` ist ein ausgearbeitetes Beispiel. `answer` ist eine kindgerechte Form, keine vollständige Liste gültiger Antworten.
 - `activities[].model` dient der inhaltlichen Kontrolle. Einzelne Einträge zeigen mehrere Varianten, ein Satzpaar oder die Begründung. Die gesamte Zeichenfolge niemals als eine einzugebende Lösung verwenden.
-- `fixtures` enthält den Stundenplan mit 30 Unterrichtsblöcken, 14 Zeitbeispiele, den Vergleich von Alice und Zane, 13 Kalendereinträge und die Ordnungszahlen 1–31. Alle Termine sind Übungsdaten ohne Kalenderjahr.
+- `fixtures` enthält den Stundenplan mit 30 Unterrichtsblöcken, 14 Zeitbeispiele, den Vergleich von Alice und Zane, 13 Kalendereinträge und die Ordnungszahlen 1–31. Zusätzlich enthält die Datei Pluralformen, Pronomen, Merkzettel, die sechs Checkpoint-Bereiche mit Rücksprüngen und die Reihenfolge der Hugo-Geschichte. Alle Termine sind Übungsdaten ohne Kalenderjahr.
 - Bei neuen Lesewörtern wie *crest*, *stripes* oder *journey* zunächst einen Hinweis aus dem Kontext anbieten. Sie bekommen durch diesen Plan keinen zusätzlichen Pflichtstatus. Wo ein Ausdruck schon im Bestand ist, die vorhandene Karte nutzen.
+
+### Erweiterung für die Seiten 72 bis 81
+
+- In der Kantine eine zweite Runde mit anderer Anzahl und Entfernung anbieten. Bei den Pronomen dieselbe Figur aus zwei Perspektiven zeigen.
+- In der Aula einen Satz erst aus Stichwörtern rekonstruieren, dann aufblicken und frei sprechen. Eine kurze Selbstprüfung mit klarer Stimme, ruhigem Tempo und einem Dank reicht aus.
+- Beim Checkpoint Routinen, Uhrzeiten, Verneinung, Regeln, Kalender sowie Ort und Zeit einzeln anwählbar machen. Eine passende Übungsseite verlinken und den Wiedereinstieg in die gewählte Aufgabe anbieten.
+- In der Geschichte zuerst die Ereignisse ordnen. Danach Erlaubnis vor Foto oder Film in einem eigenen Dialog üben.
+- Für die medienabhängigen Aufgaben auf S. 75, 76, 80 und 81 liegen die Originalaufnahmen nicht vor. Eigene Hörsätze, beschriftete Rollenkarten und freie Bitten lösen den Lernanlass ein. Die Original-Lösungsschlüssel dazu bleiben offen.
 
 ## 5. Erwartetes Ergebnis von Opus 5.5
 
 Lege als nächsten Schritt **einen Umsetzungsplan** unter `docs/unit-2/UMSETZUNGSPLAN.md` an. Beschreibe zuerst, was das Kind sieht, hört, tut und nach einem Fehler erlebt. Zeige dann die nötigen Änderungen an Daten, Auswahl, Darstellung und Tests. Verwende drei überschaubare Schritte.
 
 1. **Eine vollständige Proberunde.** Plane die beiden Zettel aus S. 54–55 und die Uhr aus S. 58 vom Einstieg bis zur fälligen Wiederholung. Zeige für jede Aufgabe einen leichten Einstieg, einen Abruf ohne Hilfe, den Lösungsraum und eine konkrete Rückmeldung.
-2. **Alle Buchmotive.** Ordne die übrigen Aufgaben vorhandenen Ansichten zu. Benenne pro Lernort die benötigten kleinen Motive oder Bedienformen. Weise für alle 186 IDs aus, wie ein passender Beispielsatz mit Übersetzung und Merkhilfe entsteht. Die 20 ausgearbeiteten Karten geben den Ton vor.
+2. **Alle Buchmotive.** Ordne die übrigen Aufgaben vorhandenen Ansichten zu. Benenne pro Lernort die benötigten kleinen Motive oder Bedienformen. Weise für alle 186 IDs aus, wie ein passender Beispielsatz mit Übersetzung und Merkhilfe entsteht. Die 30 ausgearbeiteten Karten geben den Ton vor.
 3. **Prüfung am Gerät.** Beschreibe die Abnahme in einem neuen und einem bestehenden Profil. Führe offene inhaltliche Fragen getrennt von der geplanten Umsetzung auf. Für die Ausarbeitung genügen die vorhandenen Unterlagen. Eine spätere Implementierung und Veröffentlichung sind eigene Schritte.
 
 ### Prüffälle für die Abnahme
 
 | Test | Erwartung |
 | --- | --- |
-| Bestand und Zuordnung | 20 Seiten von 52 bis 71 ohne Lücke, 80 eindeutig benannte Aufgaben, sechs Lernbereiche, 33 Pakete mit 186 unterschiedlichen IDs. Alle vorhandenen Lernstände bleiben lesbar. |
+| Bestand und Zuordnung | 30 Seiten von 52 bis 81 ohne Lücke, 143 eindeutig benannte Aufgaben, sechs Lernbereiche, 33 Pakete mit 186 unterschiedlichen IDs. Alle vorhandenen Lernstände bleiben lesbar. |
 | Uhr und Stundenplan | Montag 09:05 French, danach music. Mittwoch nach dem Mittagessen zweimal PE. 08:30 = half past eight. 10:45 = quarter to eleven. Ohne Kontext kein geratenes am oder pm erzwingen. |
 | Form und Bedeutung | She walks, she doesn’t walk, they don’t walk. „He doesn’t have a café“ darf bei Zanes Vater nicht als wahre Aussage erscheinen. Ein fehlendes s beim Satzbau löscht kein Wortwissen. |
 | Kalender und Satzstellung | in March, on 23rd March und on the twenty-third of March kontextgerecht unterscheiden. Beide Stellungen von after lunch zulassen. 11th, 12th, 13th, 21st, 22nd, 23rd und 31st prüfen. |
 | Faires Üben | Keine erstmalige freie Texteingabe ohne Einführung im normalen Neulernen. Keine unbekannten Pflichtwörter aus Lesetexten. Kein doppelter Fortschritt durch Wort-, Satz- und Bildaufgabe für denselben Versuch. |
 | Wiedereinstieg | Sperren, Freischalten, Wechsel der Unit, Abbruch und Neuladen testen. Karten und Testvorbereitung aus familyOS müssen weiter zum richtigen Lernbereich und wieder zurück führen. |
+| Neue Seiten | *children*, *those pizzas* und *Can we ask her?* im Kontext prüfen. Im Checkpoint sind sechs Rücksprünge vorhanden. Die Handlung folgt 2 → 4 → 3 → 7 → 6 → 5 → 1. Aufgaben mit eigenen Szenen sind ohne Buchfilm lösbar. |
 | Kleines Display | Bei 320 und 390 Pixel Breite bleiben lange Wörter, Satzteile und Schaltflächen lesbar. Auch ohne geladene Grafik, Ton oder Mikrofon ist die Aufgabe lösbar. |
 
 **Fertig ist die Planung**, wenn Opus für jede Seite zeigen kann, welches Wort das Kind versteht, wie es dieses später ohne Hilfe abruft und in welcher neuen Situation es das Wort verwendet.
