@@ -4635,8 +4635,8 @@ function hzSheet(kind, arg){
         ${hzFirstScene(arg) ? `<button class="hz-li hz-li-go" data-act="hzSheetGo" data-go="hzFlyTo" data-u="${arg}">${unitArt(x)}<span><b>Hinfliegen</b><small>${esc(x.region)} besuchen</small></span><em aria-hidden="true">›</em></button>` : ""}
         ${SCN_REGION_MAP[arg] && scnScene(SCN_REGION_MAP[arg]) ? `<button class="hz-li" data-act="hzSheetGo" data-go="scnMap" data-map="${SCN_REGION_MAP[arg]}">${hzIc("lernwelt_hafenkarte", "64px")}<span><b>Karte ansehen</b><small>Alle sechs Orte von ${esc(x.region)}</small></span><em aria-hidden="true">›</em></button>` : ""}
         ${cur ? `<button class="hz-li" data-act="hzSheetGo" data-go="startDaily">${hzIc("unterricht_schulbuch", "64px")}<span><b>Unterrichtsstunde</b><small>Neue Wörter aus ${esc(x.n)} zuerst</small></span><em aria-hidden="true">›</em></button>` : ""}
-        ${nw ? `<button class="hz-li" data-act="hzSheetGo" data-go="placeCards" data-pid="new:${arg}">${hzIc("karteikarten_stapel", "64px")}<span><b>Neue Wörter anschauen</b><small>${nw} Wörter als Karteikarten</small></span><em aria-hidden="true">›</em></button>` : ""}
-        <button class="hz-li" data-act="hzSheetGo" data-go="placeCards" data-pid="${arg}">${hzIc("lernwelt_hafenkarte", "64px")}<span><b>Alle Wörter üben</b><small>Karteikarten aus der ganzen Unit</small></span><em aria-hidden="true">›</em></button>
+        ${nw ? `<button class="hz-li" data-act="hzSheetGo" data-go="startNew" data-pid="${arg}">${hzIc("unterricht_schulbuch", "64px")}<span><b>Neue Wörter lernen</b><small>${Math.min(nw, NEW_N())} neue aus ${esc(x.n)} · anschauen, hören, abschreiben</small></span><em aria-hidden="true">›</em></button>` : ""}
+        ${ps.seen ? `<button class="hz-li" data-act="hzSheetGo" data-go="placeCards" data-pid="${arg}">${hzIc("karteikarten_stapel", "64px")}<span><b>Gelernte Wörter üben</b><small>${ps.seen} Wörter als Karteikarten</small></span><em aria-hidden="true">›</em></button>` : ""}
       </div>
       ${hzFirstScene(arg) ? "" : `<p class="hz-trip-txt">Die Bilder für diese Region kommen noch. Bis dahin lernst du ${esc(x.n)} hier.</p>`}`;
   } else if (kind === "worlds"){
@@ -5316,8 +5316,10 @@ SALL.forEach(s=>{
   if (s.auto){ const own = s.id.slice(3); if (!s.words.includes(own)) s.words.push(own); }
 });
 function sentPoolFor(pid){
-  if (pid==="gram") return SENT.filter(s=>s.pl==="gram");
-  return SALL.filter(s=>s.pl===pid);
+  /* Nur Sätze, deren Vokabeln alle schon gelernt sind ("mix" = quer durch alle Themen) */
+  if (pid==="gram") return SENT.filter(s=>s.pl==="gram" && sentUnlocked(s));
+  if (pid==="mix") return SALL.filter(sentUnlocked);
+  return SALL.filter(s=>s.pl===pid && sentUnlocked(s));
 }
 function wordNeed(id){
   const x = (S.ws||{})[id], s = st(id);
@@ -5328,7 +5330,7 @@ function wordNeed(id){
 }
 function buildSentSession(pid){
   const pool = sentPoolFor(pid).slice();
-  const targets = new Set(pid==="gram" ? [] : W.filter(w=>inPl(w,pid)).map(w=>w.id));
+  const targets = new Set(pid==="gram" ? [] : W.filter(w=>(pid==="mix" || inPl(w,pid)) && knownW(w)).map(w=>w.id));
   const chosen = [], covered = new Set(), t = today();
   const sentBonus = s => { const x = ss(s.id); if (!x) return .25; return (x.w>0 && x.b<=2 ? .5 : 0) + (x.due<=t ? .3 : 0) - (x.last===t ? .6 : 0); };
   while (chosen.length < SESSION_N && pool.length){
@@ -5341,7 +5343,8 @@ function buildSentSession(pid){
     chosen.push(best); best.words.forEach(id=>covered.add(id));
     pool.splice(pool.indexOf(best),1);
   }
-  if (chosen.length < SESSION_N) shuffle(SENT.filter(s=>s.pl==="gram" && !chosen.includes(s))).slice(0, SESSION_N-chosen.length).forEach(s=>chosen.push(s));
+  /* Zu wenige freie Sätze im Thema: mit anderen freien Sätzen auffüllen (Grammatik zuerst), nie mit gesperrten */
+  if (chosen.length < SESSION_N) shuffle(SALL.filter(s=>!chosen.includes(s) && sentUnlocked(s))).sort((a,b)=>(a.pl==="gram"?0:1)-(b.pl==="gram"?0:1)).slice(0, SESSION_N-chosen.length).forEach(s=>chosen.push(s));
   /* Leichte zuerst, zwei Fehler-Detektiv-Aufgaben in der Mitte */
   const items = chosen.map(s=>({kind:"sent", s}));
   const fixable = items.map((it,i)=>i).filter(i=>items[i].s.bad);
@@ -5351,23 +5354,25 @@ function buildSentSession(pid){
 }
 function startSentSession(pid){
   const q = buildSentSession(pid);
-  if (!q.length){ toast("Zu diesem Thema gibt es noch keine Sätze."); return; }
+  if (q.length < 3){ toast("Für diese Sätze brauchst du noch mehr Wörter. Lerne zuerst ein paar neue Wörter!"); return; }
   begin("sent", q);
   M.place = pid;
-  M.sentWords = new Set(q.flatMap(it=>it.s.words).filter(id=>pid==="gram" || inPl(WMAP[id],pid)));
+  M.sentWords = new Set(q.flatMap(it=>it.s.words).filter(id=>pid==="gram" || pid==="mix" || inPl(WMAP[id],pid)));
 }
 function renderSentPick(){
-  const cur = focusPlace(), cps = placeStats(cur.id);
-  const covered = id => ((S.ws||{})[id]||{n:0}).n>0;
-  const row = p => { const ws = W.filter(w=>inPl(w,p.id)), n = sentPoolFor(p.id).length, cov = ws.filter(w=>covered(w.id)).length;
-    return `<button class="deck" data-act="sentGo" data-pid="${p.id}">${placeDot(p)}<div style="min-width:0"><b>${esc(p.name)}</b><small>${n} Sätze · ${cov} von ${ws.length} Vokabeln schon in Sätzen geübt</small></div><span class="n">11</span></button>`; };
+  const all = sentPoolFor("mix"), gram = sentPoolFor("gram").length;
+  const row = p => { const n = sentPoolFor(p.id).length, tot = SALL.filter(s=>s.pl===p.id).length;
+    return `<button class="deck" data-act="sentGo" data-pid="${p.id}" ${n>=3?"":"disabled"}>${placeDot(p)}<div style="min-width:0"><b>${esc(p.name)}</b><small>${n>=3 ? `${n} von ${tot} Sätzen bereit` : "Noch gesperrt: erst die Wörter lernen"}</small></div><span class="n">${n}</span></button>`; };
+  const places = PLANETS.filter(p=>W.some(w=>inPl(w,p.id) && wOpen(w)));
   $("#s-sentpick").innerHTML = `<div class="row"><button class="btn btn-soft" data-act="home">Zurück</button></div>
     <h1 class="display" style="font-size:1.8rem;color:var(--navy)">Satzwerkstatt</h1>
-    <p class="muted" style="margin:0">Jede Runde hat 11 Sätze. Die App wählt sie so, dass alle Vokabeln des Themas drankommen, die am wenigsten geübten zuerst. Dazu kommen zwei Sätze, in denen ${esc(G())} einen Fehler gemacht hat.</p>
-    <button class="lesson-btn" data-act="sentGo" data-pid="${cur.id}"><div><b>Aktuelle Vokabeln</b><small>${esc(cur.name)} · ${cps.total} Wörter · 11 Sätze</small></div><span class="go"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-    <span class="label">Anderes Thema wählen</span>
-    <div class="stack" style="gap:8px">${PLANETS.map(row).join("")}
-      <button class="deck" data-act="sentGo" data-pid="gram"><span class="dot" style="background:var(--navy)"></span><div style="min-width:0"><b>Grammatik-Mix</b><small>am/is/are, don't, my/his/her/their, there is/are</small></div><span class="n">11</span></button>
+    <p class="muted" style="margin:0">Hier kommen nur Sätze, deren Wörter du schon gelernt hast. Lernst du neue Wörter, werden neue Sätze frei. Einen neuen Satz baust du beim ersten Mal aus Bausteinen (zwei davon sind Fallen), danach schreibst du ihn selbst.</p>
+    ${all.length >= 3
+      ? `<button class="lesson-btn" data-act="sentGo" data-pid="mix"><div><b>Sätze, die du schon kannst</b><small>${all.length} Sätze bereit · ${Math.min(SESSION_N, all.length)} pro Runde</small></div><span class="go"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`
+      : `<div class="panel"><b>Noch zu wenig Wörter für Sätze</b><p class="muted" style="margin:0">Sobald du ein paar Wörter mehr gelernt hast, kannst du hier Sätze bauen.</p><button class="btn btn-main btn-block" data-act="startNew">Neue Wörter lernen</button></div>`}
+    <span class="label">Nur ein Thema</span>
+    <div class="stack" style="gap:8px">${places.map(row).join("")}
+      <button class="deck" data-act="sentGo" data-pid="gram" ${gram>=3?"":"disabled"}><span class="dot" style="background:var(--navy)"></span><div style="min-width:0"><b>Grammatik-Mix</b><small>${gram>=3 ? "am/is/are, don't, my/his/her/their, there is/are" : "Noch gesperrt: erst mehr Wörter lernen"}</small></div><span class="n">${gram}</span></button>
     </div>`;
   show("sentpick");
 }
@@ -5635,8 +5640,12 @@ function buildWordQueue(news, reviews){
    Wiederholen: nur Wörter, die schon gelernt sind, höchstens 10. Nichts wird abgefragt, was noch nicht dran war. */
 const NEW_N = () => testActive() ? Math.min(8, planNew(0)) : 6;
 const relearnWords = () => W.filter(w => st(w.id) && st(w.id).relearn);
-function startNew(){
-  const rel = relearnWords().slice(0, 2), nws = rel.concat(newWords().slice(0, Math.max(0, NEW_N() - rel.length)));
+function startNew(arg){
+  /* Optional ein Ort/eine Unit (z. B. aus einem Raum der Hafenstadt oder dem Lernstand): dann zuerst Wörter von dort */
+  const pid = typeof arg === "string" ? arg : (arg && arg.dataset && arg.dataset.pid) || "";
+  const here = w => !pid || inPl(w, pid);
+  const rel = relearnWords().filter(here).slice(0, 2), nws = rel.concat(newWords().filter(here).slice(0, Math.max(0, NEW_N() - rel.length)));
+  if (!nws.length && pid) return startNew();
   if (!nws.length){ toast("Alle Wörter sind schon gelernt! Wiederhole sie oder frag Mama oder Papa nach der nächsten Unit."); return; }
   const q = [];
   for (let i = 0; i < nws.length; i += 3){
@@ -6020,7 +6029,7 @@ function doTypeCheck(){
 /* ---------- Satzwerkstatt ---------- */
 function renderSentence(it){
   const s = it.s, x = ss(s.id);
-  const type = it.type || (it.type = (x && x.b>=2) ? "translate" : "puzzle");
+  const type = it.type || (it.type = (x && x.b>=1) ? "translate" : "puzzle");   /* nur beim ersten Mal Bausteine, danach selbst schreiben */
   M.answered = false;
   const badge = it.retry ? `<span class="stagebadge" style="color:#C4551A">Nochmal üben</span>` : `<span class="stagebadge">Satzwerkstatt · ${type==="puzzle"?"Satz-Puzzle":"Übersetzen"}</span>`;
   if (type==="puzzle"){
@@ -6290,6 +6299,9 @@ let C = null, pinUntil = 0, pinNext = null;
 const kW = id => "w:"+id, kS = id => "s:"+id;
 const kParse = k => ({t:k[0], id:k.slice(2)});
 function isFehler(w){ const s = st(w.id); return !!(s && s.w>0 && s.lw && (s.okd||[]).length<2); }
+/* Karteikarten, Moewen-Pruefung und Satzwerkstatt ueben nur, was schon gelernt ist.
+   Neue Woerter kommen ausschliesslich ueber "Neue Woerter" (anschauen, hoeren, abschreiben). */
+const knownW = w => { const s = w && st(w.id); return !!(s && !s.relearn); };
 function fehlerSort(a,b){ const x=st(a.id), y=st(b.id); return (x.okd||[]).length-(y.okd||[]).length || (y.lw||"").localeCompare(x.lw||"") || y.w-x.w; }
 function askedToday(k){ const {t,id} = kParse(k), d = today(); if (t==="w"){ const s=st(id); return !!(s && s.last===d); } const x=ss(id); return !!(x && x.last===d); }
 function wordState(w){
@@ -6304,52 +6316,50 @@ const STATE = {neu:["Neu","#C9D8E3"], fehler:["Fehler","#EF4D67"], lernen:["Am L
 function topicOrder(pl){ const tp = testActive() ? S.test.pl : null, f = focusPlace().id; return pl===tp ? -2 : pl===f ? -1 : PLANETS.findIndex(p=>p.id===pl); }
 function recommendedItems(){
   const out = [], seen = new Set(), add = k => { if (!seen.has(k)){ seen.add(k); out.push(k); } };
-  const notT = k => !askedToday(k);
-  W.filter(isFehler).sort(fehlerSort).map(w=>kW(w.id)).filter(notT).slice(0,8).forEach(add);
+  const notT = k => !askedToday(k), t = today();
+  W.filter(w=>isFehler(w) && knownW(w)).sort(fehlerSort).map(w=>kW(w.id)).filter(notT).slice(0,8).forEach(add);
   dueWords().map(w=>kW(w.id)).filter(notT).slice(0,6).forEach(add);
-  SALL.filter(s=>s.pl!=="gram").sort((a,b)=>topicOrder(a.pl)-topicOrder(b.pl)).filter(s=>{ const x=ss(s.id); return !x || (x.w>0 && x.b<=1); }).map(s=>kS(s.id)).filter(notT).slice(0,3).forEach(add);
-  W.filter(w=>!st(w.id)).sort((a,b)=>topicOrder(a.pl)-topicOrder(b.pl)).map(w=>kW(w.id)).forEach(k=>{ if (out.length<20) add(k); });
-  W.filter(w=>st(w.id)).map(w=>kW(w.id)).filter(notT).forEach(k=>{ if (out.length<20) add(k); });
+  /* Saetze nur, wenn alle Woerter darin gelernt sind und der Satz schon einmal geuebt wurde */
+  SALL.filter(s=>s.pl!=="gram" && sentUnlocked(s)).filter(s=>{ const x=ss(s.id); return x && ((x.w>0 && x.b<=1) || x.due<=t); }).map(s=>kS(s.id)).filter(notT).slice(0,3).forEach(add);
+  W.filter(knownW).map(w=>kW(w.id)).filter(notT).forEach(k=>{ if (out.length<20) add(k); });
   return out;
 }
 function deckOptions(){
-  const t = today(), out = [], intro = introduced();
-  out.push({key:"rec", order:"fixed", name:"Empfohlen für heute", sub:"Zuerst Fehlerwörter, dann fällige, ein paar Sätze und neue Wörter", items:recommendedItems(), star:true});
+  const t = today(), out = [], kn = W.filter(knownW), sOk = SALL.filter(sentUnlocked);
+  out.push({key:"rec", order:"fixed", name:"Empfohlen für heute", sub:"Zuerst Fehlerwörter, dann fällige, dann weitere Wörter, die du schon kannst", items:recommendedItems(), star:true});
   if (testActive()){
-    const p=PMAP[S.test.pl];
-    out.push({key:"test", name:`Test: ${p.name}`, sub:"Alle Wörter für den Test", items:W.filter(w=>inPl(w,p.id)).map(w=>kW(w.id)), hot:true});
-    out.push({key:"testsent", name:`Test: Sätze`, sub:`Alle Sätze zu ${p.name}`, items:SALL.filter(s=>s.pl===p.id).map(s=>kS(s.id)), hot:true});
+    const p=PMAP[S.test.pl], tw = W.filter(w=>inPl(w,p.id)), tk = tw.filter(knownW);
+    out.push({key:"test", name:`Test: ${p.name}`, sub:`Testwörter, die du schon gelernt hast (${tk.length} von ${tw.length})`, items:tk.map(w=>kW(w.id)), hot:true});
+    out.push({key:"testsent", name:`Test: Sätze`, sub:`Sätze zu ${p.name}, deren Wörter du schon kannst`, items:sOk.filter(s=>s.pl===p.id).map(s=>kS(s.id)), hot:true});
   }
-  out.push({key:"wrong", order:"fixed", name:"Fehlerwörter", sub:"Die zuletzt nicht gewussten zuerst. Raus nach 2 richtigen Tagen.", items:W.filter(isFehler).sort(fehlerSort).map(w=>kW(w.id)), red:true});
-  out.push({key:"newW", order:"fixed", name:"Neue Wörter: noch nie geübt", sub:"Aktuelles Thema zuerst", items:W.filter(w=>!st(w.id)).sort((a,b)=>topicOrder(a.pl)-topicOrder(b.pl)).map(w=>kW(w.id)), fresh:true});
-  out.push({key:"newS", order:"fixed", name:"Neue Sätze: noch nie geübt", sub:"Aktuelles Thema zuerst", items:SALL.filter(s=>!ss(s.id)).sort((a,b)=>topicOrder(a.pl)-topicOrder(b.pl)).map(s=>kS(s.id)), fresh:true});
+  out.push({key:"wrong", order:"fixed", name:"Fehlerwörter", sub:"Die zuletzt nicht gewussten zuerst. Raus nach 2 richtigen Tagen.", items:W.filter(w=>isFehler(w) && knownW(w)).sort(fehlerSort).map(w=>kW(w.id)), red:true});
   out.push({key:"due", name:"Heute fällig", sub:"Was laut Vokabelkiste heute wiederholt werden soll", items:dueWords().map(w=>kW(w.id))});
-  out.push({key:"rand", order:"random", name:"Zufall: alles gemischt", sub: intro.length>=10 ? "Quer durch alle gelernten Wörter" : "Quer durch alle Wörter", items:(intro.length>=10?intro:W).map(w=>kW(w.id))});
-  out.push({key:"sentall", order:"random", name:"Sätze: alles gemischt", sub:"Quer durch alle Sätze", items:SALL.map(s=>kS(s.id))});
-  out.push({key:"recent", name:"Zuletzt gelernt", sub:"Die letzten 3 Tage", items:W.filter(w=>st(w.id) && st(w.id).last && dayDiff(st(w.id).last,t)<=3).map(w=>kW(w.id))});
-  PLANETS.forEach(p=>{ const ps=placeStats(p.id); out.push({key:p.id, name:p.name, sub:`${ps.seen}/${ps.total} gesehen · ${ps.safe} sicher`, items:W.filter(w=>inPl(w,p.id)).map(w=>kW(w.id)), place:p}); });
+  out.push({key:"rand", order:"random", name:"Zufall: alles gemischt", sub:"Quer durch alle Wörter, die du schon gelernt hast", items:kn.map(w=>kW(w.id))});
+  out.push({key:"sentall", order:"random", name:"Sätze: alles gemischt", sub:"Nur Sätze mit Wörtern, die du schon kannst", items:sOk.map(s=>kS(s.id))});
+  out.push({key:"recent", name:"Zuletzt gelernt", sub:"Die letzten 3 Tage", items:kn.filter(w=>st(w.id).last && dayDiff(st(w.id).last,t)<=3).map(w=>kW(w.id))});
+  PLANETS.forEach(p=>{ const ws=W.filter(w=>inPl(w,p.id)); if (!ws.some(wOpen)) return; const k=ws.filter(knownW); out.push({key:p.id, name:p.name, sub:`${k.length} von ${ws.length} Wörtern gelernt`, items:k.map(w=>kW(w.id)), place:p}); });
   return out;
 }
 function deckByKey(key){
   const m = key.match(/^(new|wrong|sent):(.+)$/);
   if (m){
     const p = PMAP[m[2]]; if (!p) return null;
-    if (m[1]==="new") return {key, order:"fixed", name:`Neu: ${p.name}`, sub:"", items:W.filter(w=>inPl(w,p.id) && !st(w.id)).map(w=>kW(w.id))};
-    if (m[1]==="wrong") return {key, order:"fixed", name:`Fehler: ${p.name}`, sub:"", items:W.filter(w=>inPl(w,p.id) && isFehler(w)).sort(fehlerSort).map(w=>kW(w.id))};
-    return {key, name:`Sätze: ${p.name}`, sub:"", items:SALL.filter(s=>s.pl===p.id).map(s=>kS(s.id))};
+    if (m[1]==="new") return {key, order:"fixed", name:`Neu: ${p.name}`, sub:"", items:[]};   /* Neues lernt man nicht mit Karteikarten: siehe startCardsKey */
+    if (m[1]==="wrong") return {key, order:"fixed", name:`Fehler: ${p.name}`, sub:"", items:W.filter(w=>inPl(w,p.id) && isFehler(w) && knownW(w)).sort(fehlerSort).map(w=>kW(w.id))};
+    return {key, name:`Sätze: ${p.name}`, sub:"", items:SALL.filter(s=>s.pl===p.id && sentUnlocked(s)).map(s=>kS(s.id))};
   }
   return deckOptions().find(o=>o.key===key) || null;
 }
 function openDeck(mode){ DK.mode = mode; if (mode==="mama" && !pinOk()) return askPin(()=>openDeck("mama")); renderDeck(); }
 function renderDeck(){
   const mama = DK.mode==="mama", opts = deckOptions();
-  const wC = W.filter(w=>!st(w.id)).length, sC = SALL.filter(s=>!ss(s.id)).length, fC = W.filter(isFehler).length;
+  const kC = W.filter(knownW).length, sC = SALL.filter(sentUnlocked).length, fC = W.filter(w=>isFehler(w) && knownW(w)).length;
   $("#s-deck").innerHTML = `<div class="row"><button class="btn btn-soft" data-act="home">Zurück</button><span class="spacer"></span><button class="btn btn-soft" data-act="openOverview" data-back="deckBack">Lernstand</button></div>
     <h1 class="display" style="font-size:1.8rem;color:var(--navy)">${mama?"Möwen-Prüfung":"Karteikarten"}</h1>
     <p class="muted" style="margin:0">${mama
-      ? `Für Mama, Papa, Oma, Opa oder große Geschwister: Lies das Wort oder den Satz vor. ${esc(S.name)} antwortet laut auf Englisch. Dann umdrehen und ehrlich bewerten. Falsche Karten kommen wieder, bis sie sitzen.`
-      : "Schau die Karte an, sag die Antwort laut, dann umdrehen. Falsche Karten kommen wieder, bis du sie kannst."}</p>
-    <div class="minisum"><span><i style="background:${STATE.fehler[1]}"></i>${fC} Fehlerwörter</span><span><i style="background:${STATE.neu[1]}"></i>${wC} Wörter neu</span><span><i style="background:#8E6AD8"></i>${sC} Sätze neu</span></div>
+      ? `Für Mama, Papa, Oma, Opa oder große Geschwister: Lies das Wort oder den Satz vor. ${esc(S.name)} antwortet laut auf Englisch. Dann umdrehen und ehrlich bewerten. Falsche Karten kommen wieder, bis sie sitzen. Es kommen nur Wörter, die ${esc(S.name)} schon gelernt hat.`
+      : "Hier wiederholst du nur Wörter, die du schon gelernt hast. Schau die Karte an, sag die Antwort laut, dann umdrehen. Falsche Karten kommen wieder, bis du sie kannst."}</p>
+    <div class="minisum"><span><i style="background:${STATE.fehler[1]}"></i>${fC} Fehlerwörter</span><span><i style="background:${STATE.sicher[1]}"></i>${kC} Wörter gelernt</span><span><i style="background:#8E6AD8"></i>${sC} Sätze bereit</span></div>
     <div class="seg" role="group" aria-label="Richtung">
       <button data-act="dkDir" data-v="de" aria-pressed="${DK.dir==="de"}">Deutsch → Englisch</button>
       <button data-act="dkDir" data-v="en" aria-pressed="${DK.dir==="en"}">Englisch → Deutsch</button>
@@ -6363,7 +6373,8 @@ function renderDeck(){
       const n = o.items.length, fresh = o.items.filter(k=>!askedToday(k)).length;
       const dot = o.place ? placeDot(o.place) : `<span class="dot" style="background:${o.star?"var(--flame)":o.hot?"var(--flame-2)":o.red?"var(--bad)":o.fresh?"#8E6AD8":"var(--ice)"}"></span>`;
       return `<button class="deck ${o.star?"star":""} ${o.hot?"hot":""}" data-act="startCards" data-key="${o.key}" ${n?"":"disabled"}>${dot}
-        <div style="min-width:0"><b>${esc(o.name)}</b><small>${esc(o.sub)}${n && fresh<n ? ` · ${fresh} heute noch nicht dran` : ""}</small></div><span class="n">${n}</span></button>`; }).join("")}</div>`;
+        <div style="min-width:0"><b>${esc(o.name)}</b><small>${esc(o.sub)}${n && fresh<n ? ` · ${fresh} heute noch nicht dran` : ""}</small></div><span class="n">${n}</span></button>`; }).join("")}</div>
+    ${mama ? "" : `<div class="panel" style="flex-direction:row;align-items:center;gap:12px"><div style="min-width:0;flex:1"><b>Neue Wörter?</b><div class="muted" style="font-size:.85rem">Die lernst du zuerst in Ruhe. Danach tauchen sie hier auf.</div></div><button class="btn btn-main" data-act="startNew">Neue Wörter lernen</button></div>`}`;
   show("deck");
 }
 function pickItems(o, size){
@@ -6378,12 +6389,33 @@ function pickItems(o, size){
   return pick;
 }
 function startCardsKey(key){
-  const o = deckByKey(key); if (!o || !o.items.length){ toast("In diesem Stapel ist gerade nichts."); return; }
+  const nm = String(key).match(/^new:(.+)$/); if (nm) return startNew(nm[1]);   /* "Neue Wörter" startet die Lern-Einheit, keine Karteikarten */
+  const o = deckByKey(key);
+  if (!o || !o.items.length){
+    const p = PMAP[key] || (o && o.place) || null;
+    if (p || (BETA && SCN.inRoom)) return cardsEmpty(p);
+    toast("Hier ist gerade nichts zum Wiederholen. Neue Wörter lernst du bei „Neue Wörter“."); return;
+  }
   const items = pickItems(o, DK.size);
   const fehler0 = new Set(W.filter(isFehler).map(w=>w.id));
   C = {fish0:S.fish||0, stage0:gullStage(), mode:DK.mode, dir:DK.dir, key, deck:o.name, queue:items.slice(), i:0, first:{}, total:items.length, flipped:false, fehler0, new0:new Set(items.filter(k=>{ const {t,id}=kParse(k); return t==="w" ? !st(id) : !ss(id); }))};
   if (C.mode==="mama") S.stats.mama++; else S.stats.cards++;
   save(); renderCard(); show("cards");
+}
+/* Ort/Stapel ohne gelernte Wörter: freundlich erklären und direkt zur Lern-Einheit führen, statt Unbekanntes abzufragen */
+function cardsEmpty(p){
+  const nw = p ? W.filter(w=>inPl(w,p.id) && !st(w.id) && wOpen(w)).length : 0, where = p ? (p.place || p.name) : "";
+  const back = BETA && SCN.inRoom
+    ? `<button class="btn btn-soft btn-block" data-act="scnBack">Zurück: ${esc(scnName(SCN.origin || SCN.cur))}</button>`
+    : `<button class="btn btn-soft btn-block" data-act="openDeck" data-mode="kid">Zu den Karteikarten</button>`;
+  $("#s-cards").innerHTML = `<div class="trophy">
+      <div style="width:120px;margin:0 auto">${myGull()}</div>
+      <h1 class="display" style="font-size:clamp(1.5rem,6.5vw,1.9rem);color:var(--navy)">${where ? `${esc(where)}: noch keine Wörter gelernt` : "Noch nichts zum Wiederholen"}</h1>
+      <p class="muted" style="margin:6px 0 0">Karteikarten sind zum Wiederholen. Neue Wörter lernst du zuerst in Ruhe: anschauen, anhören, abschreiben. Danach kannst du sie hier üben.</p>
+    </div>
+    ${nw ? `<button class="btn btn-main btn-block" data-act="startNew" data-pid="${p.id}" style="min-height:60px">${Math.min(nw, NEW_N())} neue Wörter ${where ? `aus ${esc(where)} ` : ""}lernen</button>` : ""}
+    ${back}`;
+  show("cards");
 }
 function startCards(i){ const o = deckOptions()[i]; if (o) startCardsKey(o.key); }
 const rateBtns = () => `<div class="rate"><button class="btn btn-bad" data-act="rate" data-ok="0">✗ ${C.mode==="mama"?"Falsch":"Nochmal"}</button><button class="btn btn-good" data-act="rate" data-ok="1">✓ ${C.mode==="mama"?"Richtig":"Gewusst"}</button></div>`;
