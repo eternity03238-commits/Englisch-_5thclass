@@ -1465,6 +1465,38 @@ body.scn-on:has(.hz-tabs) .beta-badge{top:auto;bottom:calc(76px + env(safe-area-
 .hz-pickb.new{background:var(--hz-coral)}
 .hz-pickb:active{transform:translateY(1px)}
 .hz-pickb[disabled]{background:#EDE6D6;color:var(--hz-muted);box-shadow:none;cursor:default}
+/* Unit 2: Englischbuch-Kompass und Wochen-Stundenplan */
+.hz-bookln{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:8px 12px;border:2px dashed #D9CDB6;border-radius:16px;background:transparent;color:var(--hz-navy);font:inherit;text-align:left;cursor:pointer}
+.hz-bookln>svg{width:26px;height:26px;flex:none;color:var(--hz-teal)}
+.hz-bookln span{display:flex;flex-direction:column;min-width:0;flex:1}
+.hz-bookln b{font:800 .9rem/1.2 var(--fr-font)}.hz-bookln small{font:700 .76rem/1.25 var(--fr-font);color:var(--hz-muted)}
+.hz-bookln em{font-style:normal;font-weight:800;color:var(--hz-muted)}
+.bk-head{display:flex;flex-direction:column;gap:2px;padding-right:44px}
+.bk-head span{font:700 .86rem/1.35 var(--fr-font);color:var(--hz-muted)}
+.bk-pg{display:flex;align-items:center;gap:10px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 2px 10px rgba(30,25,15,.08)}
+.bk-pgb{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--hz-teal,#0B95C2);color:#fff;font:800 1.5rem/1 var(--fr-font,sans-serif);cursor:pointer}
+.bk-pgb[disabled]{background:#EDE6D6;color:#B5AA95;cursor:default}
+.bk-pgt{display:flex;flex-direction:column;align-items:center;text-align:center;flex:1;min-width:0}
+.bk-pgt small{font:700 .74rem/1.2 var(--fr-font,sans-serif);color:var(--hz-muted,#7A6F5C)}
+.bk-pgt b{font:800 1.4rem/1.15 "Baloo 2",var(--fr-font,sans-serif);color:var(--hz-navy,#16406B)}
+.bk-pgt span{font:700 .8rem/1.25 var(--fr-font,sans-serif);color:var(--hz-navy,#16406B);overflow-wrap:anywhere}
+.bk-tip{margin:0;font:700 .82rem/1.4 var(--fr-font);color:var(--hz-muted)}
+.bk-sum{font:700 .86rem/1.3 var(--fr-font)}.bk-sum b{color:var(--hz-teal)}
+.bk-day{display:flex;flex-direction:column;gap:6px}
+.bk-day h3{margin:6px 0 0;font:800 1.05rem/1.2 "Baloo 2",var(--fr-font);color:var(--hz-navy)}
+.bk-slot{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:16px;background:#fff;color:var(--hz-navy);font:inherit;text-align:left;box-shadow:0 2px 8px rgba(30,25,15,.06)}
+button.bk-slot{cursor:pointer}
+.bk-slot>i{flex:none;width:44px;font:800 .78rem/1 var(--fr-font);font-style:normal;color:var(--hz-muted)}
+.bk-slot>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.bk-slot b{font:800 .92rem/1.2 var(--fr-font)}.bk-slot small{font:700 .74rem/1.25 var(--fr-font);color:var(--hz-muted)}
+.bk-slot em{flex:none;font-style:normal;font:800 .76rem/1 var(--fr-font)}
+.bk-slot.done{background:#E3F4EF}.bk-slot.lock{background:#F2EADB;box-shadow:none;opacity:.7}
+.bk-slot.now{outline:3px solid var(--hz-coral);outline-offset:-3px}
+.bk-go{color:var(--hz-coral)}.bk-lk{color:var(--hz-muted)}
+.bk-stamp{display:inline-flex;width:30px;height:30px;color:#0F8A6A;transform:rotate(-12deg)}
+.bk-stamp svg{width:100%;height:100%}.bk-stamp.big{width:44px;height:44px;flex:none}
+.bk-won{background:#E3F4EF}
+
 </style>
 
 </head>
@@ -4477,6 +4509,14 @@ const HZ_ACT = {
   hzTrip: () => hzSheet("trip"),
   hzIntro: () => hzSheet("intro"),
   hzSheetClose: () => hzSheetClose(),
+  hzBook: () => hzSheet("book"),
+  bkStep: b => {
+    const i = BK_PAGES.findIndex(x => x[0] === bkPage()), j = Math.max(0, Math.min(BK_PAGES.length - 1, i + (+b.dataset.d || 0)));
+    S.book = S.book || {}; S.book.u2 = BK_PAGES[j][0]; save();
+    if (b.dataset.w === "parents") return renderParents();
+    const el = $("#bkBody"); if (el) el.innerHTML = bkBody();
+    const bt = $("#s-scene .hz-bottom"); if (bt) bt.outerHTML = hzBottom();
+  },
   hzSheetGo: b => { const a = b.dataset.go; hzSheetClose(true); setTimeout(() => ACT[a] && ACT[a](b), 10); },
   hzToggle: b => { const k = b.dataset.k; S.settings[k] = !S.settings[k]; save(); if (k === "slow") speak("Hello! This is my speed."); hzSheet("profile"); },
   hzVoice: () => { S.settings.voice = S.settings.voice === "normal" ? "gull" : "normal"; save(); lastCall = 0; speak("Hello! I'm " + G() + "."); hzSheet("profile"); },
@@ -4532,9 +4572,12 @@ function hzLesson(){
 function hzPick(){
   const due = dueWords().length, nw = newWords().length + relearnWords().length, rN = Math.min(due, 10), nN = Math.min(nw, NEW_N());
   if (gullStage() === 0 && nN) return {kind:"lesson", label:"Heute dran", title:"Erste Unterrichtsstunde", meta:`${nN} neue Wörter · ca. 4 Min.`, act:"startNew", btn:"Los geht's"};
+  if (!rN && !nN && bkActive() && bkLeft()) return {kind:"two", label:"Heute", title:`Alles bis Seite ${bkPage()} gelernt!`, rN, nN, from:"", book:true, left:bkLeft()};
   if (!rN && !nN) return {kind:"done", label:"Heute", title:"Alles gelernt!", meta:"Lust auf eine Extra-Runde mit den Karten?", act:"openDeck", btn:"Extra-Runde"};
-  const w0 = newWords()[0], from = w0 && PMAP[w0.pl] ? PMAP[w0.pl].name : "";
-  return {kind:"two", label:"Heute", title:`Du kannst schon ${introduced().length} Wörter`, rN, nN, from};
+  const w0 = newWords()[0], k0 = w0 && BK_PACK[w0.id] !== undefined ? BK_PACKS[BK_PACK[w0.id]] : null, from = k0 ? `S. ${k0.p} · ${k0.t}` : w0 && PMAP[w0.pl] ? PMAP[w0.pl].name : "";
+  const same = k0 ? newWords().filter(w => BK_PACK[w.id] === BK_PACK[w0.id]).length : 0;
+  const nShow = same >= 4 ? Math.min(NEW_N(), same + Math.min(2, relearnWords().length)) : nN;   /* so viele, wie die Runde wirklich bringt */
+  return {kind:"two", label:"Heute", title:`Du kannst schon ${introduced().length} Wörter`, rN, nN: nShow, from, book: bkActive(), left: nN ? 0 : bkLeft()};
 }
 const hzStreak = () => S.streak && (S.lastDay === today() || S.lastDay === addDays(today(), -1)) ? S.streak : 0;
 const hzNewPost = () => { const seen = S.pcSeen || ["Leipzig"]; return CITIES.filter(c => S.km >= c.km && !seen.includes(c.n)).length; };
@@ -4592,8 +4635,9 @@ function hzBottom(){
       ${P.kind === "two" ? `<div class="hz-today-txt"><b>${esc(P.title)}</b><span>Was möchtest du jetzt machen?</span></div>
       <div class="hz-two">
         <button class="hz-pickb rev" data-act="startReview" ${P.rN ? "" : "disabled"}><b>Wiederholen</b><small>${P.rN ? `${P.rN} Wörter, die du schon kennst` : "Gerade nichts fällig ✓"}</small></button>
-        <button class="hz-pickb new" data-act="startNew" ${P.nN ? "" : "disabled"}><b>Neue Wörter</b><small>${P.nN ? `${P.nN} neue${P.from ? ` · ${esc(P.from)}` : ""}` : "Alle gelernt ✓"}</small></button>
-      </div>` : `<div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
+        <button class="hz-pickb new" data-act="startNew" ${P.nN ? "" : "disabled"}><b>Neue Wörter</b><small>${P.nN ? `${P.nN} neue${P.from ? ` · ${esc(P.from)}` : ""}` : P.left ? `Alles bis S. ${bkPage()} ✓` : "Alle gelernt ✓"}</small></button>
+      </div>
+      ${P.book ? `<button class="hz-bookln" data-act="hzBook">${BK_STAMP}<span><b>Englischbuch: Seite ${bkPage()}</b><small>${P.left && !P.nN ? "Seid ihr schon weiter? Hier ändern" : "Unsere Woche in Varndean ansehen"}</small></span><em aria-hidden="true">›</em></button>` : ""}` : `<div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
         <button class="hz-cta ${P.kind === "done" ? "soft" : ""}" data-act="${P.act}"${P.act === "openDeck" ? ` data-mode="kid"` : ""}>${esc(P.btn)} ${HZ_SVG.arrow}</button></div>`}
       ${alt}
     </section>
@@ -4633,6 +4677,7 @@ function hzSheet(kind, arg){
       <div class="hz-list">
         ${hzFirstScene(arg) ? `<button class="hz-li hz-li-go" data-act="hzSheetGo" data-go="hzFlyTo" data-u="${arg}">${unitArt(x)}<span><b>Hinfliegen</b><small>${esc(x.region)} besuchen</small></span><em aria-hidden="true">›</em></button>` : ""}
         ${SCN_REGION_MAP[arg] && scnScene(SCN_REGION_MAP[arg]) ? `<button class="hz-li" data-act="hzSheetGo" data-go="scnMap" data-map="${SCN_REGION_MAP[arg]}">${hzIc("lernwelt_hafenkarte", "64px")}<span><b>Karte ansehen</b><small>Alle sechs Orte von ${esc(x.region)}</small></span><em aria-hidden="true">›</em></button>` : ""}
+        ${arg === "u2" && bkActive() ? `<button class="hz-li" data-act="hzSheetGo" data-go="hzBook">${hzIc("unterricht_schulbuch", "64px")}<span><b>Unsere Woche in Varndean</b><small>Stundenplan · Englischbuch S. ${bkPage()}</small></span><em aria-hidden="true">›</em></button>` : ""}
         ${cur ? `<button class="hz-li" data-act="hzSheetGo" data-go="startDaily">${hzIc("unterricht_schulbuch", "64px")}<span><b>Unterrichtsstunde</b><small>Neue Wörter aus ${esc(x.n)} zuerst</small></span><em aria-hidden="true">›</em></button>` : ""}
         ${nw ? `<button class="hz-li" data-act="hzSheetGo" data-go="startNew" data-pid="${arg}">${hzIc("unterricht_schulbuch", "64px")}<span><b>Neue Wörter lernen</b><small>${Math.min(nw, NEW_N())} neue aus ${esc(x.n)} · anschauen, hören, abschreiben</small></span><em aria-hidden="true">›</em></button>` : ""}
         ${ps.seen ? `<button class="hz-li" data-act="hzSheetGo" data-go="placeCards" data-pid="${arg}">${hzIc("karteikarten_stapel", "64px")}<span><b>Gelernte Wörter üben</b><small>${ps.seen} Wörter als Karteikarten</small></span><em aria-hidden="true">›</em></button>` : ""}
@@ -4640,6 +4685,8 @@ function hzSheet(kind, arg){
       ${hzFirstScene(arg) ? "" : `<p class="hz-trip-txt">Die Bilder für diese Region kommen noch. Bis dahin lernst du ${esc(x.n)} hier.</p>`}`;
   } else if (kind === "worlds"){
     body = hzWorldsBody();
+  } else if (kind === "book"){
+    body = `<div class="bk-head"><h2 class="hz-h2">Eine Woche in Varndean</h2><span>Jede Stunde ist ein kleines Wortpaket aus deinem Englischbuch.</span></div><div id="bkBody">${bkBody()}</div>`;
   } else if (kind === "intro"){
     body = `<h2 class="hz-h2">So funktioniert Möwenflug</h2>
       <ol class="hz-steps">
@@ -4663,7 +4710,7 @@ function hzSheet(kind, arg){
       </div>`;
   }
   st.insertAdjacentHTML("beforeend", `<div class="hz-sheet-bg" data-act="hzSheetClose"></div>
-    <div class="hz-sheet" role="dialog" aria-label="${kind === "profile" ? "Profil" : kind === "intro" ? "So funktioniert Möwenflug" : kind === "region" ? esc(UMAP[arg].region) : kind === "worlds" ? "Welt wechseln" : "Reise"}"><span class="hz-grab" aria-hidden="true"></span>
+    <div class="hz-sheet" role="dialog" aria-label="${kind === "profile" ? "Profil" : kind === "intro" ? "So funktioniert Möwenflug" : kind === "region" ? esc(UMAP[arg].region) : kind === "worlds" ? "Welt wechseln" : kind === "book" ? "Eine Woche in Varndean" : "Reise"}"><span class="hz-grab" aria-hidden="true"></span>
       <button class="hz-x" data-act="hzSheetClose" aria-label="Schließen">✕</button>${body}</div>`);
   const nm = $("#hzSheetName"); if (nm) nm.textContent = G();
   requestAnimationFrame(() => st.classList.add("hz-sheet-on"));
@@ -5183,11 +5230,57 @@ function dueWords(){
   return W.filter(w=>{ const s=st(w.id); if(!s || s.relearn) return false; if (s.due<=t) return true; return isTestWord(w) && s.last!==t && s.seen!==t; })
     .sort((a,b)=> (isTestWord(b)-isTestWord(a)) || (st(a.id).b-st(b.id).b) || (st(a.id).due<st(b.id).due?-1:1));
 }
+/* ===== Unit 2 im Takt des Unterrichts: Buch-Kompass und Wochen-Stundenplan =====
+   Neue Wörter aus Unit 2 kommen in Buchreihenfolge (33 Pakete à 4–6 Wörter), nur bis zur Seite,
+   auf der die Klasse gerade ist, plus EIN Paket Vorsprung (Vorlernen für die nächste Stunde). */
+const BK_PAGES = [[52, "Start", "A new week at Varndean"], [53, "Start", "I want to meet …"], [54, "2A", "Monday morning"], [55, "2A", "Lily’s timetable · Sunita’s map"], [56, "2A", "The eight o’clock chant"], [57, "2A", "Our teacher · Late for class"], [58, "2A", "The time in numbers and words"], [59, "2A", "A typical British school day"], [60, "2A", "Understanding new words"], [61, "2A", "British school uniforms"], [62, "2B", "“Learning for life” with Mrs Bond"], [63, "2B", "Understanding the text · Have a go"], [64, "2B", "Alice doesn’t live in Hove"], [65, "2B", "Mrs Bond’s classroom rules"], [66, "2B", "A tour of a British school"], [67, "2B", "Being polite in the classroom"], [68, "2C", "Alice’s secret"], [69, "2C", "Being a good classmate"], [70, "2C", "A school calendar"], [71, "2C", "Zane’s week"], [72, "2C", "In the canteen"], [73, "2C", "After school"], [74, "2C", "Making a crib sheet"], [75, "2C", "Giving a short talk"], [76, "Checkpoint", "Checkpoint"], [77, "Checkpoint", "Checkpoint"], [78, "Story", "Hugo goes to town"], [79, "Story", "Hugo goes to town (2)"], [80, "Viewing", "The Brighton dares: school"], [81, "Viewing", "Asking for help"]];
+const BK_PACKS = [["P01", 52, "Treffen vor dem Schultor", ["u2-05", "u2-01", "u2-02", "u2-03", "u2-17"]], ["P02", 54, "Nah oder weit?", ["u2-06", "u2-07", "u2-08", "u2-13", "u2-14", "u2-11"]], ["P03", 54, "Morgens unterwegs", ["u2-09", "u2-10", "u2-12", "u2-18", "u2-26", "u2-28"]], ["P04", 54, "Eine Karte hilft", ["u2-20", "u2-22", "u2-21", "u2-23", "u2-24", "u2-25"]], ["P05", 54, "Wie ist er so?", ["u2-15", "u2-16", "u2-27", "u2-29", "u2-31", "u2-32"]], ["P06", 55, "Fächer am Vormittag", ["u2-33", "u2-37", "u2-38", "u2-39", "u2-62", "u2-65"]], ["P07", 55, "Fächer mit Dingen verbinden", ["u2-34", "u2-35", "u2-36", "u2-61", "u2-63", "u2-64"]], ["P08", 55, "Wo müssen wir hin?", ["u2-42", "u2-45", "u2-46", "u2-47", "u2-67", "u2-68"]], ["P09", 56, "Unsere Gewohnheiten", ["u2-43", "u2-44", "u2-59", "u2-60", "u2-80", "u2-30"]], ["P10", 57, "Wie klingt das?", ["u2-19", "u2-48", "u2-49", "u2-50", "u2-51"]], ["P11", 57, "Die Tür geht auf", ["u2-52", "u2-53", "u2-54", "u2-55", "u2-56", "u2-57"]], ["P12", 58, "Vom Zifferblatt zur Pause", ["u2-04", "u2-69", "u2-72", "u2-73", "u2-40"]], ["P13", 58, "Mittag oder Mitternacht?", ["u2-70", "u2-71", "u2-86", "u2-84", "u2-85"]], ["P14", 59, "Vom Aufruf zum Raumwechsel", ["u2-74", "u2-75", "u2-76", "u2-78", "u2-79", "u2-88"]], ["P15", 59, "Was geht in der Pause?", ["u2-41", "u2-66", "u2-81", "u2-82", "u2-83", "u2-87"]], ["P16", 60, "Ein Wort erraten", ["u2-89", "u2-90", "u2-91", "u2-92", "u2-93", "u2-110"]], ["P17", 61, "Unsere Uniform", ["u2-77", "u2-102", "u2-117", "u2-58"]], ["P18", 62, "Zwei Fakten und ein Trick", ["u2-97", "u2-98", "u2-99", "u2-100", "u2-101", "u2-108"]], ["P19", 62, "Wer ist dran?", ["u2-95", "u2-103", "u2-104", "u2-105", "u2-106", "u2-107"]], ["P20", 63, "Eine Behauptung richtigstellen", ["u2-109", "u2-111", "u2-112", "u2-113", "u2-131"]], ["P21", 66, "Eine Tour für Gäste", ["u2-114", "u2-115", "u2-116", "u2-118", "u2-119", "u2-120"]], ["P22", 67, "Höflich nachfragen", ["u2-94", "u2-121", "u2-122", "u2-123", "u2-124", "u2-125"]], ["P23", 68, "Hier oder dort?", ["u2-96", "u2-126", "u2-127", "u2-128", "u2-129", "u2-130"]], ["P24", 68, "Was kann Hugo?", ["u2-132", "u2-133", "u2-134", "u2-135", "u2-137", "u2-140"]], ["P25", 68, "Ein Treffen im Café", ["u2-136", "u2-138", "u2-139", "u2-141", "u2-145", "u2-146"]], ["P26", 70, "Herbst im Schulkalender", ["u2-143", "u2-144", "u2-162", "u2-163", "u2-164", "u2-165"]], ["P27", 70, "Vom Winter zum Frühling", ["u2-151", "u2-153", "u2-154", "u2-155", "u2-156", "u2-157"]], ["P28", 70, "Der Sommer und die Ferien", ["u2-152", "u2-147", "u2-158", "u2-159", "u2-160", "u2-161"]], ["P29", 70, "Welcher Tag genau?", ["u2-142", "u2-148", "u2-149", "u2-150"]], ["P30", 74, "Ein Merkzettel für den Vortrag", ["u2-166", "u2-167", "u2-168", "u2-169", "u2-175", "u2-177"]], ["P31", 75, "Ruhig vor der Gruppe sprechen", ["u2-170", "u2-171", "u2-172", "u2-173", "u2-174", "u2-186"]], ["P32", 78, "Hugo tanzt und das Handy piept", ["u2-176", "u2-178", "u2-179", "u2-180", "u2-181"]], ["P33", 79, "Hugo spricht mit Noah", ["u2-182", "u2-183", "u2-184", "u2-185"]]].map(([id, p, t, w]) => ({id, p, t, w}));
+const BK_POS = {}, BK_PACK = {};
+BK_PACKS.forEach((k, i) => k.w.forEach((id, j) => { BK_POS[id] = i * 10 + j; BK_PACK[id] = i; }));
+const BK_DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"], BK_TIMES = ["8:45", "9:05", "9:55", "11:05", "11:55", "1:25", "2:15"];
+const bkActive = () => (U().open || []).includes("u2");
+function bkPage(){ return (S.book && S.book.u2) || 52; }
+function bkLimit(){ const p = bkPage(); let last = -1; BK_PACKS.forEach((k, i) => { if (k.p <= p) last = i; }); return last + 1; }
+function bkOk(w){ const i = BK_PACK[w.id]; return i === undefined || i <= bkLimit() || (testActive() && inPl(w, S.test.pl)); }
+const bkSlot = i => `${BK_DAYS[Math.floor(i / 7)]}, ${BK_TIMES[i % 7]}`;
+function bkState(i){
+  const k = BK_PACKS[i], n = k.w.filter(id => st(id)).length;
+  if (n === k.w.length) return "done";
+  if (i > bkLimit()) return "lock";
+  return n ? "part" : "open";
+}
+function bkNow(){ for (let i = 0; i < BK_PACKS.length; i++){ const s = bkState(i); if (s === "part" || s === "open") return i; } return -1; }
+function bkLeft(){ return W.filter(w => BK_PACK[w.id] !== undefined && !st(w.id) && wOpen(w) && !bkOk(w)).length; }
+function bkPageInfo(){ return BK_PAGES.find(x => x[0] === bkPage()) || BK_PAGES[0]; }
+function bkPager(where){
+  const [p, sec, t] = bkPageInfo(), i = BK_PAGES.findIndex(x => x[0] === p);
+  return `<div class="bk-pg"><button class="bk-pgb" data-act="bkStep" data-d="-1" data-w="${where}" ${i ? "" : "disabled"} aria-label="Eine Seite zurück">‹</button>
+    <div class="bk-pgt"><small>Im Unterricht sind wir auf</small><b>Seite ${p}</b><span>${esc(sec)} · ${esc(t)}</span></div>
+    <button class="bk-pgb" data-act="bkStep" data-d="1" data-w="${where}" ${i < BK_PAGES.length - 1 ? "" : "disabled"} aria-label="Eine Seite weiter">›</button></div>`;
+}
+const BK_STAMP = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function bkBody(){
+  const now = bkNow(), done = BK_PACKS.filter((k, i) => bkState(i) === "done").length;
+  const slot = (i) => {
+    if (i >= BK_PACKS.length){ const t = i === BK_PACKS.length ? ["Checkpoint", "Sechs Fähigkeiten aus Unit 2"] : ["Finale", "Eine Geschichte nur für dich"];
+      return `<div class="bk-slot lock"><i>${BK_TIMES[i % 7]}</i><span><b>${t[0]}</b><small>${t[1]} · kommt bald</small></span></div>`; }
+    const k = BK_PACKS[i], s = bkState(i), n = k.w.filter(id => st(id)).length;
+    const badge = s === "done" ? `<em class="bk-stamp">${BK_STAMP}</em>` : s === "lock" ? `<em class="bk-lk">ab S. ${k.p}</em>` : `<em class="bk-go">${i === now ? "Jetzt" : "Vorlernen"} ›</em>`;
+    const inner = `<i>${BK_TIMES[i % 7]}</i><span><b>${esc(k.t)}</b><small>S. ${k.p} · ${s === "part" ? `${n} von ${k.w.length} Wörtern` : `${k.w.length} Wörter`}</small></span>${badge}`;
+    return s === "open" || s === "part" ? `<button class="bk-slot ${s} ${i === now ? "now" : ""}" data-act="hzSheetGo" data-go="startNew" data-pid="${k.id}">${inner}</button>` : `<div class="bk-slot ${s}">${inner}</div>`;
+  };
+  return `${bkPager("sheet")}
+    <p class="bk-tip">Du lernst die Wörter bis zu dieser Seite und eine Stunde im Voraus. Dann kennst du sie schon, wenn sie im Unterricht drankommen.</p>
+    <div class="bk-sum"><b>${done} von ${BK_PACKS.length}</b> Stunden gestempelt</div>
+    ${BK_DAYS.map((d, di) => `<section class="bk-day"><h3>${d}</h3>${[0,1,2,3,4,5,6].map(j => slot(di * 7 + j)).join("")}</section>`).join("")}`;
+}
 function newWords(){
   const order = PLANETS.map(p=>p.id), tp = testActive() ? S.test.pl : null, cu = U().cur;
   /* Reihenfolge: Übungsliste aus dem Wortcheck, Testwörter, Unit aus dem Unterricht, dann die übrigen freigeschalteten */
-  return W.filter(w=>!st(w.id) && wOpen(w)).sort((a,b)=>{
-    const pa = inPl(a,tp) ? -1 : order.indexOf(a.pl) + (unitOf(a.pl)===cu ? 0 : 1000), pb = inPl(b,tp) ? -1 : order.indexOf(b.pl) + (unitOf(b.pl)===cu ? 0 : 1000);
+  /* Unit 2: Buchreihenfolge statt Ortsreihenfolge, und nur bis zur Seite der Klasse (+1 Paket) */
+  const b2 = order.findIndex(id => PMAP[id] && PMAP[id].unit === "u2"), pos = w => BK_POS[w.id] !== undefined ? b2 + BK_POS[w.id] / 1000 : order.indexOf(w.pl);
+  return W.filter(w=>!st(w.id) && wOpen(w) && bkOk(w)).sort((a,b)=>{
+    const pa = inPl(a,tp) ? -1 : pos(a) + (unitOf(a.pl)===cu ? 0 : 1000), pb = inPl(b,tp) ? -1 : pos(b) + (unitOf(b.pl)===cu ? 0 : 1000);
     return (wcNeedRank(a)-wcNeedRank(b)) || (pa-pb);
   });
 }
@@ -5642,8 +5735,14 @@ const relearnWords = () => W.filter(w => st(w.id) && st(w.id).relearn);
 function startNew(arg){
   /* Optional ein Ort/eine Unit (z. B. aus einem Raum der Hafenstadt oder dem Lernstand): dann zuerst Wörter von dort */
   const pid = typeof arg === "string" ? arg : (arg && arg.dataset && arg.dataset.pid) || "";
-  const here = w => !pid || inPl(w, pid);
-  const rel = relearnWords().filter(here).slice(0, 2), nws = rel.concat(newWords().filter(here).slice(0, Math.max(0, NEW_N() - rel.length)));
+  const pk = /^P\d\d$/.test(pid) ? pid : "";   /* ein Paket aus dem Unit-2-Stundenplan */
+  const here = w => !pid || (pk ? BK_PACKS[BK_PACK[w.id]] && BK_PACKS[BK_PACK[w.id]].id === pk : inPl(w, pid));
+  const rel = relearnWords().filter(here).slice(0, 2);
+  let fresh = newWords().filter(here);
+  /* Unit 2: ein Paket bleibt zusammen. Nur wenn vom Paket weniger als 4 übrig sind, kommt das nächste dazu. */
+  const i0 = fresh.length ? BK_PACK[fresh[0].id] : undefined;
+  if (i0 !== undefined && !pk){ const same = fresh.filter(w => BK_PACK[w.id] === i0); if (same.length >= 4) fresh = same; }
+  const nws = rel.concat(fresh.slice(0, Math.max(0, NEW_N() - rel.length)));
   if (!nws.length && pid) return startNew();
   if (!nws.length){ toast("Alle Wörter sind schon gelernt! Wiederhole sie oder frag Mama oder Papa nach der nächsten Unit."); return; }
   const q = [];
@@ -6276,6 +6375,8 @@ function finish(){
     ${growthPanel(M.fish0, M.stage0)}
     ${M.missedS && M.missedS.length?`<div class="panel"><span class="label">Diese Sätze kommen bald nochmal</span>${M.missedS.map(x=>`<div class="row" style="align-items:flex-start">${speakerBtn(x)}<span style="padding-top:12px">${esc(x)}</span></div>`).join("")}</div>`:""}
     ${M.mode==="sent"?`<button class="btn btn-soft btn-block" data-act="sentGo" data-pid="${M.place}">Noch eine Runde mit 11 Sätzen</button>`:""}
+    ${(() => { const ids = new Set(learned.map(w => w.id)), got = BK_PACKS.map((k, i) => [k, i]).filter(([k]) => k.w.some(id => ids.has(id)) && k.w.every(id => st(id)));
+      return got.length ? `<div class="panel bk-won">${got.map(([k, i]) => `<div class="row" style="align-items:center"><em class="bk-stamp big">${BK_STAMP}</em><span><b>Stunde geschafft: ${esc(k.t)}</b><br><span class="muted">${bkSlot(i)} · Englischbuch S. ${k.p}</span></span></div>`).join("")}</div>` : ""; })()}
     ${learned.length?`<div class="panel"><span class="label">Heute gelernt</span>${learned.map(w=>`<div class="row" style="align-items:center">${speakerBtn(sayText(w))}<span><b>${esc(w.en)}</b> <span class="muted">${esc(w.de)}</span></span></div>`).join("")}<div class="muted" style="font-size:.88rem">Morgen kommen sie in der Wiederholung dran.</div></div>`:""}
     ${M.missed.length?`<div class="panel"><span class="label">${M.sub==="new" ? "Die schauen wir morgen nochmal an" : "Diese Wörter üben wir morgen nochmal"}</span><div class="chips">${M.missed.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:""}
     ${slept?`<div class="panel" style="flex-direction:row;align-items:center"><div style="width:56px;flex:none">${myGull({sleep:true})}</div><div><b>Tagesziel erreicht!</b><div class="muted" style="font-size:.88rem">${esc(G())} ist müde und schläft jetzt. Morgen geht's weiter.</div></div></div>`:""}
@@ -6861,6 +6962,9 @@ function renderParents(){
       <button class="pbtn" data-act="openCheck"><span>⚡</span><b>Wortcheck</b><small>${wcPool().length} Wörter noch nie geübt</small></button>
       <button class="pbtn" data-act="openUnits"><span>📚</span><b>Units & Lernplan</b><small>${UMAP[U().cur].n} läuft · Units freischalten</small></button>
     </div>
+    ${bkActive() ? (() => { const upTo = W.filter(w => BK_PACK[w.id] !== undefined && BK_PACKS[BK_PACK[w.id]].p <= bkPage()), kn = upTo.filter(w => st(w.id)).length;
+      return `<div class="panel"><span class="label">Unit 2 im Takt des Unterrichts</span>${bkPager("parents")}
+      <div class="muted" style="font-size:.88rem">${esc(S.name)} kennt <b>${kn} von ${upTo.length}</b> Wörtern bis Seite ${bkPage()}. Neue Wörter kommen in der Reihenfolge des Buchs, bis zu dieser Seite und eine Stunde im Voraus. Kinder können die Seite auch selbst ansagen.</div></div>`; })() : ""}
     <div class="panel"><span class="label">Wochenbericht</span>
       <pre style="margin:0;white-space:pre-wrap;font:inherit;font-size:.9rem">${esc(reportText(false))}</pre>
       <button class="btn btn-soft" data-act="shareReport">Bericht teilen</button>
