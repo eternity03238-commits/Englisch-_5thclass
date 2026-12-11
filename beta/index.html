@@ -1467,6 +1467,12 @@ body.scn-on:has(.hz-tabs) .beta-badge{top:auto;bottom:calc(76px + env(safe-area-
 .hz-pickb[disabled]{background:#EDE6D6;color:var(--hz-muted);box-shadow:none;cursor:default}
 /* Unit 2: Englischbuch-Kompass und Wochen-Stundenplan */
 .hz-bookln{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:8px 12px;border:2px dashed #D9CDB6;border-radius:16px;background:transparent;color:var(--hz-navy);font:inherit;text-align:left;cursor:pointer}
+.hz-catch{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:8px 12px;border:0;border-radius:16px;background:#F2EADB;color:var(--hz-navy);font:inherit;text-align:left;cursor:pointer}
+.hz-catch span{display:flex;flex-direction:column;min-width:0;flex:1}.hz-catch b{font:800 .9rem/1.2 var(--fr-font)}.hz-catch small{font:700 .76rem/1.25 var(--fr-font);color:var(--hz-muted)}
+.hz-catch em{font-style:normal;font-weight:800;color:var(--hz-muted)}
+.hz-today.lesson.fresh{background:linear-gradient(180deg,#FFF6E8,#FFFDF6);box-shadow:0 0 0 3px #F2B632,0 10px 30px rgba(242,182,50,.35);animation:hzFresh 2.4s ease-in-out 3}
+@keyframes hzFresh{50%{box-shadow:0 0 0 6px #F2B632,0 12px 36px rgba(242,182,50,.55)}}
+@media (prefers-reduced-motion:reduce){.hz-today.lesson.fresh{animation:none}}
 .hz-bookln>svg{width:26px;height:26px;flex:none;color:var(--hz-teal)}
 .hz-bookln span{display:flex;flex-direction:column;min-width:0;flex:1}
 .hz-bookln b{font:800 .9rem/1.2 var(--fr-font)}.hz-bookln small{font:700 .76rem/1.25 var(--fr-font);color:var(--hz-muted)}
@@ -4629,12 +4635,23 @@ function hzLesson(){
 function hzPick(){
   const due = dueWords().length, nw = newWords().length + relearnWords().length, rN = Math.min(due, 10), nN = Math.min(nw, NEW_N());
   if (gullStage() === 0 && nN) return {kind:"lesson", label:"Heute dran", title:"Erste Unterrichtsstunde", meta:`${nN} neue Wörter · ca. 4 Min.`, act:"startNew", btn:"Los geht's"};
-  if (!rN && !nN && bkActive() && bkLeft()) return {kind:"two", label:"Heute", title:`Alles bis Seite ${bkPage()} gelernt!`, rN, nN, from:"", book:true, left:bkLeft()};
+  const cu = U().cur, ux = UMAP[cu] || UMAP.u1, lab = `Heute · ${ux.n}`;
+  /* offene Wörter aus älteren Units: nur auf Wunsch, nie still in „Neue Wörter“ */
+  const olderU = (U().open || []).filter(u => u !== cu).map(u => [u, W.filter(w => unitOf(w.pl) === u && !st(w.id) && wOpen(w)).length]).filter(([, n]) => n);
+  const older = nN ? null : olderU[0] || null;
+  /* Erster Schultag in der neuen Unit: eigene Karte, bis das erste Wort der Unit gelernt ist */
+  if (nN && cu !== "u1" && !W.some(w => unitOf(w.pl) === cu && st(w.id))){
+    const f0 = newWords()[0], k = f0 && BK_PACK[f0.id] !== undefined ? BK_PACKS[BK_PACK[f0.id]] : null;
+    const cnt = k ? newWords().filter(w => BK_PACK[w.id] === BK_PACK[f0.id]).length : nN;
+    return {kind:"lesson", label:`Neu: ${ux.n}`, title: cu === "u2" ? "Erster Schultag in Varndean" : `Los geht’s mit ${ux.n}`,
+      meta: k ? `${Math.min(cnt, NEW_N())} neue Wörter · Englischbuch S. ${k.p} · ${k.t}` : `${nN} neue Wörter · ${ux.t}`, act:"startNew", btn:"Los geht’s", fresh:true};
+  }
+  if (!rN && !nN && ((bkActive() && cu === "u2" && bkLeft()) || older)) return {kind:"two", label:lab, title: bkActive() && cu === "u2" && bkLeft() ? `Alles bis Seite ${bkPage()} gelernt!` : `${ux.n}: alles gelernt!`, rN, nN, from:"", book:bkActive(), left:bkLeft(), older};
   if (!rN && !nN) return {kind:"done", label:"Heute", title:"Alles gelernt!", meta:"Lust auf eine Extra-Runde mit den Karten?", act:"openDeck", btn:"Extra-Runde"};
   const w0 = newWords()[0], k0 = w0 && BK_PACK[w0.id] !== undefined ? BK_PACKS[BK_PACK[w0.id]] : null, from = k0 ? `S. ${k0.p} · ${k0.t}` : w0 && PMAP[w0.pl] ? PMAP[w0.pl].name : "";
   const same = k0 ? newWords().filter(w => BK_PACK[w.id] === BK_PACK[w0.id]).length : 0;
   const nShow = same >= 4 ? Math.min(NEW_N(), same + Math.min(2, relearnWords().length)) : nN;   /* so viele, wie die Runde wirklich bringt */
-  return {kind:"two", label:"Heute", title:`Du kannst schon ${introduced().length} Wörter`, rN, nN: nShow, from, book: bkActive(), left: nN ? 0 : bkLeft()};
+  return {kind:"two", label:lab, title:`Du kannst schon ${introduced().length} Wörter`, rN, nN: nShow, from, book: bkActive(), left: nN ? 0 : bkLeft(), older};
 }
 const hzStreak = () => S.streak && (S.lastDay === today() || S.lastDay === addDays(today(), -1)) ? S.streak : 0;
 const hzNewPost = () => { const seen = S.pcSeen || ["Leipzig"]; return CITIES.filter(c => S.km >= c.km && !seen.includes(c.n)).length; };
@@ -4687,13 +4704,14 @@ function hzBottom(){
   const nav = tabs.length < 2 ? "" : `<nav class="hz-tabs" aria-label="Hauptmenü" style="grid-template-columns:repeat(${tabs.length},1fr)">${tabs.map(([act, ic, label]) =>
     `<button class="hz-tab ${act === "hzHere" ? "on" : ""}" ${act === "hzHere" ? `aria-current="page"` : ""} data-act="${act}"${act === "openDeck" ? ` data-mode="kid"` : ""}>${ic}<b>${label}</b>${act === "hzTrip" && post ? `<i class="hz-dot" aria-label="neue Post"></i>` : ""}</button>`).join("")}</nav>`;
   return `<div class="hz-bottom ${nav ? "" : "notabs"}">${where}
-    <section class="hz-today ${P.kind}" aria-label="${esc(P.label)}">
+    <section class="hz-today ${P.kind} ${P.fresh ? "fresh" : ""}" aria-label="${esc(P.label)}">
       <div class="hz-today-head"><small>${esc(P.label)}</small>${test}</div>
       ${P.kind === "two" ? `<div class="hz-today-txt"><b>${esc(P.title)}</b><span>Was möchtest du jetzt machen?</span></div>
       <div class="hz-two">
         <button class="hz-pickb rev" data-act="startReview" ${P.rN ? "" : "disabled"}><b>Wiederholen</b><small>${P.rN ? `${P.rN} Wörter, die du schon kennst` : "Gerade nichts fällig ✓"}</small></button>
-        <button class="hz-pickb new" data-act="startNew" ${P.nN ? "" : "disabled"}><b>Neue Wörter</b><small>${P.nN ? `${P.nN} neue${P.from ? ` · ${esc(P.from)}` : ""}` : P.left ? `Alles bis S. ${bkPage()} ✓` : "Alle gelernt ✓"}</small></button>
+        <button class="hz-pickb new" data-act="startNew" ${P.nN ? "" : "disabled"}><b>Neue Wörter</b><small>${P.nN ? `${P.nN} neue${P.from ? ` · ${esc(P.from)}` : ""}` : P.left && U().cur === "u2" ? `Alles bis S. ${bkPage()} ✓` : "Alle gelernt ✓"}</small></button>
       </div>
+      ${P.older ? `<button class="hz-catch" data-act="startNew" data-pid="unit:${P.older[0]}"><span><b>${esc(UMAP[P.older[0]].n)} nachholen</b><small>${P.older[1]} Wörter sind dort noch offen. Freiwillig, wenn du magst.</small></span><em aria-hidden="true">›</em></button>` : ""}
       ${P.book ? `<button class="hz-bookln" data-act="hzBook">${BK_STAMP}<span><b>Englischbuch: Seite ${bkPage()}</b><small>${P.left && !P.nN ? "Seid ihr schon weiter? Hier ändern" : ckWaiting() ? "Neue Mission wartet: Am Uhrturm" : "Unsere Woche in Varndean ansehen"}</small></span><em aria-hidden="true">›</em></button>` : ""}` : `<div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
         <button class="hz-cta ${P.kind === "done" ? "soft" : ""}" data-act="${P.act}"${P.act === "openDeck" ? ` data-mode="kid"` : ""}>${esc(P.btn)} ${HZ_SVG.arrow}</button></div>`}
       ${alt}
@@ -5540,12 +5558,13 @@ const LW_ACT = {
   },
   lwReview: b => { DK.mode = "kid"; startCardsKey(b.dataset.k === "pack" ? "pack:" + b.dataset.id : b.dataset.id); }
 };
-function newWords(){
+function newWords(all){
+  /* all = true: auch offene Wörter älterer Units (für „Unit 1 nachholen“ und gezielte Orte). Sonst nur die Unit aus dem Unterricht und Testwörter. */
   const order = PLANETS.map(p=>p.id), tp = testActive() ? S.test.pl : null, cu = U().cur;
   /* Reihenfolge: Übungsliste aus dem Wortcheck, Testwörter, Unit aus dem Unterricht, dann die übrigen freigeschalteten */
   /* Unit 2: Buchreihenfolge statt Ortsreihenfolge, und nur bis zur Seite der Klasse (+1 Paket) */
   const b2 = order.findIndex(id => PMAP[id] && PMAP[id].unit === "u2"), pos = w => BK_POS[w.id] !== undefined ? b2 + BK_POS[w.id] / 1000 : order.indexOf(w.pl);
-  return W.filter(w=>!st(w.id) && wOpen(w) && bkOk(w)).sort((a,b)=>{
+  return W.filter(w=>!st(w.id) && wOpen(w) && bkOk(w) && (all || unitOf(w.pl) === cu || inPl(w, tp))).sort((a,b)=>{
     const pa = inPl(a,tp) ? -1 : pos(a) + (unitOf(a.pl)===cu ? 0 : 1000), pb = inPl(b,tp) ? -1 : pos(b) + (unitOf(b.pl)===cu ? 0 : 1000);
     return (wcNeedRank(a)-wcNeedRank(b)) || (pa-pb);
   });
@@ -6002,9 +6021,10 @@ function startNew(arg){
   /* Optional ein Ort/eine Unit (z. B. aus einem Raum der Hafenstadt oder dem Lernstand): dann zuerst Wörter von dort */
   const pid = typeof arg === "string" ? arg : (arg && arg.dataset && arg.dataset.pid) || "";
   const pk = /^P\d\d$/.test(pid) ? pid : "";   /* ein Paket aus dem Unit-2-Stundenplan */
-  const here = w => !pid || (pk ? BK_PACKS[BK_PACK[w.id]] && BK_PACKS[BK_PACK[w.id]].id === pk : inPl(w, pid));
+  const un = /^unit:(u\d)$/.test(pid) ? pid.slice(5) : "";   /* „Unit 1 nachholen“ */
+  const here = w => !pid || (un ? unitOf(w.pl) === un : pk ? BK_PACKS[BK_PACK[w.id]] && BK_PACKS[BK_PACK[w.id]].id === pk : inPl(w, pid));
   const rel = relearnWords().filter(here).slice(0, 2);
-  let fresh = newWords().filter(here);
+  let fresh = newWords(!!pid).filter(here);
   /* Unit 2: ein Paket bleibt zusammen. Nur wenn vom Paket weniger als 4 übrig sind, kommt das nächste dazu. */
   const i0 = fresh.length ? BK_PACK[fresh[0].id] : undefined;
   if (i0 !== undefined && !pk){ const same = fresh.filter(w => BK_PACK[w.id] === i0); if (same.length >= 4) fresh = same; }
