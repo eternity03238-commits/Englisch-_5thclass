@@ -1497,6 +1497,61 @@ button.bk-slot{cursor:pointer}
 .bk-stamp{display:inline-flex;width:30px;height:30px;color:#0F8A6A;transform:rotate(-12deg)}
 .bk-stamp svg{width:100%;height:100%}.bk-stamp.big{width:44px;height:44px;flex:none}
 .bk-won{background:#E3F4EF}
+/* Elternbereich: Lernweg & Suche */
+.lw-search input{width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:2px solid #D9CDB6;background:#fff;font:700 1rem/1.2 inherit;color:var(--navy,#16406B)}
+.lw-search .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lw-chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #D9CDB6;background:#fff;color:var(--navy,#16406B);font:800 .9rem/1 inherit;cursor:pointer}
+.lw-chip.on{background:var(--navy,#16406B);border-color:var(--navy,#16406B);color:#fff}
+.lw-note{margin:0;font-size:.88rem;color:var(--muted,#6B7280)}
+.lw-steps{display:flex;flex-direction:column;gap:8px}
+.lw-step{border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(30,25,15,.07);overflow:hidden}
+.lw-step summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.lw-step summary::-webkit-details-marker{display:none}
+.lw-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EDE6D6;font:800 .85rem/1 inherit;color:var(--navy,#16406B)}
+.lw-step.done .lw-n{background:#1FB97E;color:#fff}.lw-step.part .lw-n{background:#F2B632}.lw-step.lock{opacity:.75}
+.lw-t{display:flex;flex-direction:column;min-width:0;flex:1}.lw-t b{font-size:.95rem;color:var(--navy,#16406B)}.lw-t small{font-size:.78rem;color:var(--muted,#6B7280);overflow-wrap:anywhere}
+.lw-s{flex:none;font-style:normal;font-weight:800;font-size:.75rem;color:var(--muted,#6B7280);text-align:right;max-width:34%}
+.lw-words{list-style:none;margin:0;padding:0 12px 6px;display:flex;flex-direction:column}
+.lw-words li{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;padding:6px 0;border-top:1px solid #F0E9DA;font-size:.88rem}
+.lw-words li i{width:10px;height:10px;border-radius:50%;align-self:center}
+.lw-words li b{color:var(--navy,#16406B);overflow-wrap:anywhere}.lw-words li span{color:#4B5563;overflow-wrap:anywhere}
+.lw-words li em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--muted,#6B7280)}
+.lw-words li .lw-where{grid-column:2/-1;font-size:.74rem;color:var(--muted,#6B7280)}
+.lw-acts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 12px 12px}.lw-acts .btn{flex:1 1 auto}
+.lw-hit{display:flex;flex-direction:column;gap:6px}.lw-hit .lw-acts{padding:0}
+.lw-hitwrap{display:flex;flex-direction:column;gap:4px}.lw-u{font-weight:800;font-size:.75rem;color:var(--muted,#6B7280);text-transform:uppercase;letter-spacing:.05em}
+
+/* Mission „Am Uhrturm“ */
+.ck-face{display:block;width:min(70vw,260px);height:auto;margin:6px auto}
+.ck-rim{fill:var(--navy,#16406B)}.ck-dial{fill:#FFFDF6}
+.ck-ticks line{stroke:var(--navy,#16406B)}
+.ck-num text{font:800 17px/1 "Baloo 2",system-ui,sans-serif;fill:var(--navy,#16406B)}
+.ck-h,.ck-m{transform-origin:100px 100px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.ck-h line{stroke:#EF6A3D;stroke-width:9;stroke-linecap:round}.ck-m line{stroke:var(--navy,#16406B);stroke-width:5;stroke-linecap:round}
+.ck-pin{fill:#EF6A3D}
+.ck-intro{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.ck-prog{display:flex;gap:6px;justify-content:center}.ck-prog i{width:26px;height:8px;border-radius:6px;background:#E5DCC8}.ck-prog i.on{background:#1FB97E}.ck-prog i.cur{background:#EF6A3D}
+.ck-task{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.ck-task small{font-weight:800;color:var(--muted,#6B7280);text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.ck-task b{font-size:1.15rem;color:var(--navy,#16406B);text-wrap:balance}.ck-task u{text-decoration-color:#EF6A3D;text-decoration-thickness:3px;text-underline-offset:3px}
+.ck-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck-ctl>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;background:var(--card,#fff);box-shadow:0 2px 10px rgba(30,25,15,.08)}
+.ck-ctl small{font-weight:800;font-size:.8rem;color:var(--muted,#6B7280)}.ck-ctl span{display:flex;gap:10px}
+.ck-b{width:52px;height:52px;border-radius:50%;border:0;background:var(--navy,#16406B);color:#fff;font:800 1.6rem/1 system-ui,sans-serif;cursor:pointer}
+.ck-forms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck-f{min-height:52px;padding:8px;border-radius:16px;border:2px solid #E5DCC8;background:var(--card,#fff);color:var(--navy,#16406B);font:800 1rem/1.2 inherit;cursor:pointer}
+.ck-f.on{border-color:#EF6A3D;background:#FFF1EA}
+.ck-num-in{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:.85rem;color:var(--muted,#6B7280)}
+.ck-num-in input{min-height:52px;padding:0 14px;border-radius:16px;border:2px solid #E5DCC8;font:700 1.2rem/1 inherit;color:var(--navy,#16406B);background:#fff}
+.ck-fb{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px}
+.ck-fb.ok{background:#E3F4EF}.ck-fb.no{background:#FFF1E6}
+.bk-mis{display:flex;align-items:center;gap:10px;width:100%;margin-left:0;padding:9px 12px;border:2px dashed #EF6A3D;border-radius:16px;background:#FFF6EF;color:var(--hz-navy);font:inherit;text-align:left}
+button.bk-mis{cursor:pointer}.bk-mis.lock{border-color:#D9CDB6;background:transparent;opacity:.7}.bk-mis.done{border-style:solid;border-color:#9AD9C4;background:#E3F4EF}
+.bk-mis>span{display:flex;flex-direction:column;min-width:0;flex:1}.bk-mis b{font:800 .9rem/1.2 var(--fr-font)}.bk-mis small{font:700 .74rem/1.25 var(--fr-font);color:var(--hz-muted)}
+.bk-mis svg.ck-mini{width:30px;height:30px;flex:none}
+.bk-mis em{flex:none;font-style:normal;font:800 .8rem/1 var(--fr-font)}
+
 
 </style>
 
@@ -4404,6 +4459,7 @@ function renderPMenu(){
       <button class="mw-row" data-act="openDeck" data-mode="mama">${mwIc("moewenpruefung_sprechblasen")}<span class="mw-sep"></span><b>Möwen-Prüfung</b><span class="mw-go">${mwArrow}</span></button>
       <button class="mw-row" data-act="openCheck"><span class="mw-ic mw-bolt" aria-hidden="true">⚡</span><span class="mw-sep"></span><b>Wortcheck <small>${wcPool().length} Wörter noch nie geübt</small></b><span class="mw-go">${mwArrow}</span></button>
       <button class="mw-row" data-act="openUnits">${mwIc("unterricht_schulbuch")}<span class="mw-sep"></span><b>Units & Lernplan <small>${esc(UMAP[U().cur].n)} läuft gerade</small></b><span class="mw-go">${mwArrow}</span></button>
+      <button class="mw-row" data-act="openLernweg">${mwIc("lernwelt_hafenkarte")}<span class="mw-sep"></span><b>Lernweg & Suche <small>Welche Wörter wann drankommen · Thema suchen</small></b><span class="mw-go">${mwArrow}</span></button>
       <button class="mw-row" data-act="mwPTab" data-t="test">${mwIc("testtraining_leuchtturm")}<span class="mw-sep"></span><b>Testtraining</b><span class="mw-go">${mwArrow}</span></button>
       <div class="mw-toggles"><button class="mw-chip" data-act="mwToggle" data-k="sound">${S.settings.sound ? "🔊 Ton an" : "🔈 Ton aus"}</button><button class="mw-chip" data-act="mwToggle" data-k="slow">${S.settings.slow ? "🐢 Sprechtempo langsam" : "🗣️ Sprechtempo normal"}</button><button class="mw-chip" data-act="mwVoice">${S.settings.voice !== "normal" ? "🐦 Stimme: Möwe" : "🗣️ Stimme: normal"}</button></div>
       <button class="mw-link" data-act="mwPTab" data-t="more">Familie, PIN und weitere Einstellungen</button>
@@ -4471,10 +4527,10 @@ function mwBar(){
   document.body.classList.add("mw-barred");
 }
 function screensBoot(){
-  SCREENS.push("start", "login", "pmenu", "setup");
-  $("#s-home").insertAdjacentHTML("beforebegin", `<section id="s-start" hidden></section><section id="s-login" hidden></section><section id="s-pmenu" hidden></section><section id="s-setup" hidden></section>`);
+  SCREENS.push("start", "login", "pmenu", "setup", "lernweg", "clock");
+  $("#s-home").insertAdjacentHTML("beforebegin", `<section id="s-start" hidden></section><section id="s-login" hidden></section><section id="s-pmenu" hidden></section><section id="s-setup" hidden></section><section id="s-lernweg" class="stack" hidden></section><section id="s-clock" class="stack" hidden></section>`);
   document.body.classList.add("mw-beta");
-  Object.assign(ACT, MW_ACT, HZ_ACT, SU_ACT);
+  Object.assign(ACT, MW_ACT, HZ_ACT, SU_ACT, LW_ACT, CK_ACT);
   /* Bildschirme, die sich ohne show() neu zeichnen, bekommen die Leiste ebenfalls */
   new MutationObserver(() => { if (document.body.classList.contains("mw-barred") || document.body.classList.contains("mw-themed")) requestAnimationFrame(mwBar); })
     .observe($("#app"), {childList:true, subtree:false, attributes:false});
@@ -4515,6 +4571,7 @@ const HZ_ACT = {
     const i = BK_PAGES.findIndex(x => x[0] === bkPage()), j = Math.max(0, Math.min(BK_PAGES.length - 1, i + (+b.dataset.d || 0)));
     S.book = S.book || {}; S.book.u2 = BK_PAGES[j][0]; save();
     if (b.dataset.w === "parents") return renderParents();
+    if (b.dataset.w === "lernweg") return renderLernweg();
     const el = $("#bkBody"); if (el) el.innerHTML = bkBody();
     const bt = $("#s-scene .hz-bottom"); if (bt) bt.outerHTML = hzBottom();
   },
@@ -4638,7 +4695,7 @@ function hzBottom(){
         <button class="hz-pickb rev" data-act="startReview" ${P.rN ? "" : "disabled"}><b>Wiederholen</b><small>${P.rN ? `${P.rN} Wörter, die du schon kennst` : "Gerade nichts fällig ✓"}</small></button>
         <button class="hz-pickb new" data-act="startNew" ${P.nN ? "" : "disabled"}><b>Neue Wörter</b><small>${P.nN ? `${P.nN} neue${P.from ? ` · ${esc(P.from)}` : ""}` : P.left ? `Alles bis S. ${bkPage()} ✓` : "Alle gelernt ✓"}</small></button>
       </div>
-      ${P.book ? `<button class="hz-bookln" data-act="hzBook">${BK_STAMP}<span><b>Englischbuch: Seite ${bkPage()}</b><small>${P.left && !P.nN ? "Seid ihr schon weiter? Hier ändern" : "Unsere Woche in Varndean ansehen"}</small></span><em aria-hidden="true">›</em></button>` : ""}` : `<div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
+      ${P.book ? `<button class="hz-bookln" data-act="hzBook">${BK_STAMP}<span><b>Englischbuch: Seite ${bkPage()}</b><small>${P.left && !P.nN ? "Seid ihr schon weiter? Hier ändern" : ckWaiting() ? "Neue Mission wartet: Am Uhrturm" : "Unsere Woche in Varndean ansehen"}</small></span><em aria-hidden="true">›</em></button>` : ""}` : `<div class="hz-today-row"><div class="hz-today-txt"><b>${esc(P.title)}</b><span>${esc(P.meta)}</span></div>
         <button class="hz-cta ${P.kind === "done" ? "soft" : ""}" data-act="${P.act}"${P.act === "openDeck" ? ` data-mode="kid"` : ""}>${esc(P.btn)} ${HZ_SVG.arrow}</button></div>`}
       ${alt}
     </section>
@@ -5268,13 +5325,222 @@ function bkBody(){
     const k = BK_PACKS[i], s = bkState(i), n = k.w.filter(id => st(id)).length;
     const badge = s === "done" ? `<em class="bk-stamp">${BK_STAMP}</em>` : s === "lock" ? `<em class="bk-lk">ab S. ${k.p}</em>` : `<em class="bk-go">${i === now ? "Jetzt" : "Vorlernen"} ›</em>`;
     const inner = `<i>${BK_TIMES[i % 7]}</i><span><b>${esc(k.t)}</b><small>S. ${k.p} · ${s === "part" ? `${n} von ${k.w.length} Wörtern` : `${k.w.length} Wörter`}</small></span>${badge}`;
-    return s === "open" || s === "part" ? `<button class="bk-slot ${s} ${i === now ? "now" : ""}" data-act="hzSheetGo" data-go="startNew" data-pid="${k.id}">${inner}</button>` : `<div class="bk-slot ${s}">${inner}</div>`;
+    const mis = i !== 11 ? "" : S.missions && S.missions.uhr ? `<button class="bk-mis done" data-act="hzSheetGo" data-go="ckStart">${`<svg class="ck-mini" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFDF6" stroke="#16406B" stroke-width="2.4"/><path d="M12 6.5V12l3.5 2.5" fill="none" stroke="#EF6A3D" stroke-width="2.4" stroke-linecap="round"/></svg>`}<span><b>Mission geschafft: Am Uhrturm</b><small>Bestes Ergebnis ${S.missions.uhr.best} von 6 · nochmal spielen</small></span><em class="bk-stamp">${BK_STAMP}</em></button>`
+      : ckOpen() ? `<button class="bk-mis" data-act="hzSheetGo" data-go="ckStart">${`<svg class="ck-mini" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFDF6" stroke="#16406B" stroke-width="2.4"/><path d="M12 6.5V12l3.5 2.5" fill="none" stroke="#EF6A3D" stroke-width="2.4" stroke-linecap="round"/></svg>`}<span><b>Mission: Am Uhrturm</b><small>Uhr stellen und die Zeit auf Englisch sagen</small></span><em class="bk-go">Los ›</em></button>`
+      : `<div class="bk-mis lock">${`<svg class="ck-mini" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFDF6" stroke="#16406B" stroke-width="2.4"/><path d="M12 6.5V12l3.5 2.5" fill="none" stroke="#EF6A3D" stroke-width="2.4" stroke-linecap="round"/></svg>`}<span><b>Mission: Am Uhrturm</b><small>Wird frei, wenn diese Stunde gestempelt ist</small></span></div>`;
+    return (s === "open" || s === "part" ? `<button class="bk-slot ${s} ${i === now ? "now" : ""}" data-act="hzSheetGo" data-go="startNew" data-pid="${k.id}">${inner}</button>` : `<div class="bk-slot ${s}">${inner}</div>`) + mis;
   };
   return `${bkPager("sheet")}
     <p class="bk-tip">Du lernst die Wörter bis zu dieser Seite und eine Stunde im Voraus. Dann kennst du sie schon, wenn sie im Unterricht drankommen.</p>
     <div class="bk-sum"><b>${done} von ${BK_PACKS.length}</b> Stunden gestempelt</div>
     ${BK_DAYS.map((d, di) => `<section class="bk-day"><h3>${d}</h3>${[0,1,2,3,4,5,6].map(j => slot(di * 7 + j)).join("")}</section>`).join("")}`;
 }
+/* ===== Mission „Am Uhrturm“ (Unit 2, Buch S. 58) =====
+   Freigeschaltet, wenn die Stunde „Vom Zifferblatt zur Pause“ (P12) gestempelt ist. 6 Aufgaben im Wechsel:
+   Uhr stellen (Satz hören/lesen, Zeiger drehen) und Uhrzeit sagen (Form wählen, Zahl selbst schreiben). */
+const CK_N = ["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const CK_DE = ["zwölf","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf"];
+const CK_CTX = [["Registration starts at",8,45],["Break is at",10,45],["Lunch is at",12,45],["Hugo plays a film at",1,30],["Zane’s bus comes at",8,15],
+  ["Noah walks Buddy at",6,0],["Alice has hockey at",4,0],["Dinner at Sunita’s house is at",7,30],["The party starts at",5,15],["Lily meets her friends at",3,45],
+  ["The film starts at",2,30],["Fridolin eats his fish at",11,0],["The school concert starts at",6,30],["Mrs Bond’s lesson starts at",11,15]];
+const CK_FORMS = [[0,"… o’clock"],[15,"quarter past …"],[30,"half past …"],[45,"quarter to …"]];
+let CK = null;
+const ckOpen = () => bkActive() && BK_PACKS[11].w.every(id => st(id));
+const ckWaiting = () => ckOpen() && !(S.missions && S.missions.uhr);
+function ckHour(h, m){ return m === 45 ? (h % 12) + 1 : (h % 12 || 12); }
+function ckPhrase(h, m){ const n = CK_N[ckHour(h, m)]; return m === 0 ? `${n} o’clock` : m === 15 ? `quarter past ${n}` : m === 30 ? `half past ${n}` : `quarter to ${n}`; }
+function ckDigits(h, m){ return `${h % 12 || 12}:${String(m).padStart(2, "0")}`; }
+function ckTip(h, m){
+  const hh = h % 12 || 12, nx = (h % 12) + 1;
+  if (m === 30) return `Englisch zählt von der vollen Stunde: half past ${CK_N[hh]} ist ${hh}:30. Auf Deutsch sagt man „halb ${CK_DE[nx]}“.`;
+  if (m === 45) return `quarter to ${CK_N[nx]} heißt „Viertel vor ${CK_DE[nx]}“, also ${hh}:45. Hier zählt schon die nächste Stunde.`;
+  if (m === 15) return `quarter past ${CK_N[hh]} heißt „Viertel nach ${CK_DE[hh]}“, also ${hh}:15.`;
+  return `Volle Stunde: ${CK_N[hh]} o’clock ist ${hh}:00.`;
+}
+function ckFace(t, id){
+  const num = [...Array(12)].map((_, i) => { const a = (i + 1) * Math.PI / 6, x = 100 + 72 * Math.sin(a), y = 100 - 72 * Math.cos(a);
+    return `<text x="${x.toFixed(1)}" y="${(y + 7).toFixed(1)}" text-anchor="middle">${i + 1}</text>`; }).join("");
+  const ticks = [...Array(60)].map((_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? 88 : 84;
+    return `<line x1="${(100 + r1 * Math.sin(a)).toFixed(1)}" y1="${(100 - r1 * Math.cos(a)).toFixed(1)}" x2="${(100 + 92 * Math.sin(a)).toFixed(1)}" y2="${(100 - 92 * Math.cos(a)).toFixed(1)}" stroke-width="${i % 5 ? 1.5 : 3}"/>`; }).join("");
+  return `<svg class="ck-face" viewBox="0 0 200 200" role="img" aria-label="Uhr" id="${id}">
+    <circle cx="100" cy="100" r="96" class="ck-rim"/><circle cx="100" cy="100" r="90" class="ck-dial"/>
+    <g class="ck-ticks">${ticks}</g><g class="ck-num">${num}</g>
+    <g class="ck-h" style="transform:rotate(${t * 0.5}deg)"><line x1="100" y1="108" x2="100" y2="54"/></g>
+    <g class="ck-m" style="transform:rotate(${t * 6}deg)"><line x1="100" y1="112" x2="100" y2="26"/></g>
+    <circle cx="100" cy="100" r="7" class="ck-pin"/></svg>`;
+}
+function ckHands(t){ const f = $("#ckFace"); if (!f) return; f.querySelector(".ck-h").style.transform = `rotate(${t * 0.5}deg)`; f.querySelector(".ck-m").style.transform = `rotate(${t * 6}deg)`; }
+function ckStart(){
+  const pool = shuffle(CK_CTX.slice()).slice(0, 6);
+  CK = {q: pool.map(([c, h, m], i) => ({c, h, m, type: i % 2 ? "say" : "set"})), i: 0, ok: 0, t: 720, form: null, res: null, intro: true};
+  ckRender(); show("clock");
+}
+function ckRender(){
+  const el = $("#s-clock"); if (!el || !CK) return;
+  const top = `<div class="row"><button class="btn btn-soft" data-act="ckBack">Zurück</button></div><h1 class="display">Am Uhrturm</h1>`;
+  if (CK.intro){
+    el.innerHTML = `${top}<div class="ck-intro panel"><div style="width:120px;margin:0 auto">${myGull()}</div>
+      <b class="display" style="font-size:1.35rem;color:var(--navy);text-align:center">Mission: Mr Lee braucht Hilfe!</b>
+      <p class="muted" style="margin:0;text-align:center">Die Uhr am Uhrturm von Varndean geht falsch. Stell sie richtig und sag die Uhrzeit auf Englisch. 6 Aufgaben, wie im Englischbuch auf Seite 58.</p>
+      ${ckFace(10 * 60 + 45, "ckDemo")}
+      <button class="btn btn-main btn-block" data-act="ckGo" style="min-height:58px">Los geht’s</button></div>`;
+    return;
+  }
+  if (CK.i >= CK.q.length) return ckEnd();
+  const k = CK.q[CK.i], phrase = ckPhrase(k.h, k.m), prog = `<div class="ck-prog">${CK.q.map((_, j) => `<i class="${j < CK.i ? "on" : j === CK.i ? "cur" : ""}"></i>`).join("")}</div>`;
+  const tFix = (k.h % 12) * 60 + k.m;
+  let body = "";
+  if (k.type === "set"){
+    body = `<div class="ck-task"><small>Stell die Uhr!</small><div class="row" style="align-items:center;justify-content:center;gap:8px">${speakerBtn(`${k.c} ${phrase}.`)}<b>${esc(k.c)} <u>${esc(phrase)}</u>.</b></div></div>
+      ${ckFace(CK.t, "ckFace")}
+      ${CK.res ? "" : `<div class="ck-ctl"><div><small>Stundenzeiger</small><span><button class="ck-b" data-act="ckTurn" data-d="-60" aria-label="Stundenzeiger zurück">−</button><button class="ck-b" data-act="ckTurn" data-d="60" aria-label="Stundenzeiger vor">+</button></span></div>
+        <div><small>Minutenzeiger</small><span><button class="ck-b" data-act="ckTurn" data-d="-15" aria-label="Minutenzeiger zurück">−</button><button class="ck-b" data-act="ckTurn" data-d="15" aria-label="Minutenzeiger vor">+</button></span></div></div>
+        <button class="btn btn-main btn-block" data-act="ckCheck">Fertig</button>`}`;
+  } else {
+    body = `<div class="ck-task"><small>Wie spät ist es? Sag es auf Englisch.</small><b>${esc(k.c)} …</b></div>
+      ${ckFace(tFix, "ckFace")}
+      ${CK.res ? "" : `<div class="ck-forms">${CK_FORMS.map(([m, l]) => `<button class="ck-f ${CK.form === m ? "on" : ""}" data-act="ckForm" data-m="${m}">${l}</button>`).join("")}</div>
+        <label class="ck-num-in"><span>Welche Zahl? Als Wort schreiben</span><input id="ckIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="…" value="${esc(CK.typed || "")}"></label>
+        <button class="btn btn-main btn-block" data-act="ckCheck">Prüfen</button>`}`;
+  }
+  const fb = CK.res ? `<div class="ck-fb ${CK.res.ok ? "ok" : "no"}"><b>${CK.res.ok ? "Richtig!" : "Fast! So geht’s:"}</b>
+      <div class="row" style="align-items:center;gap:8px">${speakerBtn(phrase)}<span><b>${esc(phrase)}</b> <span class="muted">(${ckDigits(k.h, k.m)})</span></span></div>
+      ${CK.res.ok ? "" : `<p style="margin:0">${esc(ckTip(k.h, k.m))}</p>`}
+      <button class="btn btn-main btn-block" data-act="ckNext">${CK.i < CK.q.length - 1 ? "Weiter" : "Fertig"}</button></div>` : "";
+  el.innerHTML = `${top}${prog}${body}${fb}`;
+  if (k.type === "set" && CK.res && !CK.res.ok){ const d = ((((tFix - CK.t) % 720) + 1080) % 720) - 360; CK.t += d; requestAnimationFrame(() => requestAnimationFrame(() => ckHands(CK.t))); }
+  if (k.type === "say" && !CK.res){ const inp = $("#ckIn"); if (inp){ inp.addEventListener("input", () => { CK.typed = inp.value; }); inp.addEventListener("keydown", e => { if (e.key === "Enter") ACT.ckCheck(); }); } }
+}
+function ckEnd(){
+  S.missions = S.missions || {}; const first = !S.missions.uhr, n = CK.ok;
+  const fish = first ? n * 2 : n; feed(fish);
+  S.missions.uhr = {done: (S.missions.uhr && S.missions.uhr.done) || today(), best: Math.max(n, (S.missions.uhr && S.missions.uhr.best) || 0), last: today()}; save();
+  if (n >= 5) setTimeout(confetti, 200);
+  $("#s-clock").innerHTML = `<div class="trophy"><div style="width:130px;margin:0 auto">${myGull()}</div>
+      <h1 class="display" style="font-size:clamp(1.6rem,7vw,2rem);color:var(--navy)">${n >= 5 ? "Die Uhr geht wieder richtig!" : n >= 3 ? "Gut gemacht!" : "Geschafft!"}</h1>
+      <p class="muted" style="margin:6px 0 0">${n} von ${CK.q.length} Uhrzeiten richtig. ${n < CK.q.length ? "Spiel ruhig noch eine Runde, die Zeiten sind jedes Mal anders." : "Mr Lee ist begeistert."}</p></div>
+    <div class="panel bk-won"><div class="row" style="align-items:center"><em class="bk-stamp big">${BK_STAMP}</em><span><b>Mission geschafft: Am Uhrturm</b><br><span class="muted">+${fish} Fische · Englischbuch S. 58</span></span></div></div>
+    <button class="btn btn-main btn-block" data-act="ckStart">Nochmal spielen</button>
+    <button class="btn btn-soft btn-block" data-act="ckBack">Zurück zum Hafen</button>`;
+}
+const CK_ACT = {
+  ckStart: () => ckStart(),
+  ckGo: () => { CK.intro = false; ckRender(); },
+  ckBack: () => { CK = null; show("home"); },
+  ckTurn: b => { CK.t += +b.dataset.d; ckHands(CK.t); },
+  ckForm: b => { CK.form = +b.dataset.m; const inp = $("#ckIn"); if (inp) CK.typed = inp.value; ckRender(); const i2 = $("#ckIn"); if (i2) i2.focus(); },
+  ckCheck: () => {
+    const k = CK.q[CK.i];
+    if (k.type === "set"){ CK.res = {ok: ((CK.t % 720) + 720) % 720 === (k.h % 12) * 60 + k.m}; }
+    else {
+      const typed = (($("#ckIn") || {}).value || CK.typed || "").trim().toLowerCase().replace(/\s+/g, " ");
+      if (CK.form === null){ toast("Tipp zuerst an, wie die Uhrzeit anfängt."); return; }
+      if (!typed){ toast("Schreib die Zahl als Wort, zum Beispiel eleven."); return; }
+      if (/^\d+$/.test(typed)){ toast("Schreib die Zahl als Wort, nicht als Ziffer."); return; }
+      CK.res = {ok: CK.form === k.m && typed === CK_N[ckHour(k.h, k.m)]};
+    }
+    if (CK.res.ok){ CK.ok++; speak(ckPhrase(k.h, k.m)); }
+    ckRender();
+  },
+  ckNext: () => { CK.i++; CK.t = 720; CK.form = null; CK.typed = ""; CK.res = null; ckRender(); }
+};
+/* ===== Elternbereich: Lernweg & Suche ===== */
+let LW = {u: null, q: ""};
+const LW_SYN = {uniform:"uniform uniforms schuluniform wear blazer tie", uhr:"time clock uhr uhrzeit o’clock o'clock quarter half past", zeit:"time uhrzeit",
+  fach:"subject subjects fächer fach timetable stundenplan", stundenplan:"timetable subjects", monat:"month months calendar kalender", kalender:"calendar month date",
+  kantine:"canteen lunch food essen", essen:"food lunch eat canteen", höflich:"polite please sorry excuse", regel:"rules don’t don't", schule:"school varndean",
+  routine:"routine every day evening", vortrag:"talk crib sheet", geschichte:"story hugo", freund:"friend classmate"};
+const lwNorm = t => String(t || "").toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9äöüß' ]+/g, " ").replace(/\s+/g, " ").trim();
+const LW_STOP = new Set(["unit","the","a","an","and","und","der","die","das","in","im","zu","zum","of","on","s","seite","page","p","words","wörter","vokabeln","vocab","wiederholung","introduction","einführung","intro","lernen","üben"]);
+function lwSteps(uid){
+  if (uid === "u2") return BK_PACKS.map((k, i) => ({kind:"pack", id:k.id, i, title:k.t, sub:`${bkSlot(i)} · S. ${k.p} · ${(BK_PAGES.find(x => x[0] === k.p) || [0,"",""])[2]}`, p:k.p, ws:k.w.map(id => WMAP[id]).filter(Boolean)}));
+  return PLANETS.filter(p => unitOf(p.id) === uid).map((p, i) => ({kind:"place", id:p.id, i, title:p.name, sub:p.place || "", ws:W.filter(w => inPl(w, p.id))})).filter(x => x.ws.length);
+}
+function lwStatus(x){
+  const n = x.ws.filter(w => st(w.id)).length;
+  if (x.kind === "pack"){ const s = bkState(x.i); return s === "done" ? ["done","gestempelt"] : s === "lock" ? ["lock",`ab S. ${x.p}`] : n ? ["part",`${n} von ${x.ws.length}`] : ["open","als Nächstes frei"]; }
+  return n === x.ws.length ? ["done","alle geübt"] : n ? ["part",`${n} von ${x.ws.length}`] : ["open","noch neu"];
+}
+function lwWordRow(w){
+  const s = wordState(w), r = st(w.id), lbl = r && r.relearn ? "nochmal lernen" : STATE[s][0];
+  return `<li><i style="background:${STATE[s][1]}"></i><b>${esc(w.en)}</b><span>${esc(w.de)}</span><em>${esc(lbl)}</em></li>`;
+}
+function lwActions(x){
+  const uid = x.kind === "pack" ? "u2" : unitOf(x.id), open = (U().open || []).includes(uid);
+  if (!open) return `<p class="lw-note">Diese Unit ist noch gesperrt. Freischalten unter „Units & Lernplan“.</p>`;
+  const learned = x.ws.filter(w => st(w.id) && !st(w.id).relearn).length, fresh = x.ws.filter(w => !st(w.id)).length;
+  const lock = x.kind === "pack" && bkState(x.i) === "lock";
+  return `<div class="lw-acts">${fresh ? (lock
+      ? `<button class="btn btn-main" data-act="lwLearn" data-k="${x.kind}" data-id="${x.id}">Klasse ist schon hier: bis S. ${x.p} freischalten und lernen</button>`
+      : `<button class="btn btn-main" data-act="lwLearn" data-k="${x.kind}" data-id="${x.id}">${fresh} neue Wörter lernen</button>`) : ""}
+    ${learned ? `<button class="btn btn-soft" data-act="lwReview" data-k="${x.kind}" data-id="${x.id}">${learned} Wörter wiederholen</button>` : ""}</div>`;
+}
+function lwStep(x, openIt){
+  const [cls, lbl] = lwStatus(x);
+  return `<details class="lw-step ${cls}" ${openIt ? "open" : ""}><summary><span class="lw-n">${x.i + 1}</span><span class="lw-t"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><em class="lw-s">${esc(lbl)}</em></summary>
+    <ul class="lw-words">${x.ws.map(lwWordRow).join("")}</ul>${lwActions(x)}</details>`;
+}
+function lwSearch(q){
+  const nq = lwNorm(q); if (!nq) return null;
+  const um = nq.match(/unit ?(\d)/), uid = um ? "u" + um[1] : null;
+  const pm = nq.match(/(?:^| )(?:s|seite|page|p)\.? ?(\d{2})(?: |$)/) || nq.match(/^(\d{2})$/), page = pm ? +pm[1] : null;
+  const wantStart = /introduction|einführung|intro|anfang|start/.test(nq), wantReview = /wiederhol|review|repeat/.test(nq);
+  let toks = nq.split(" ").filter(t => t && !LW_STOP.has(t) && !/^\d+$/.test(t));
+  toks = toks.flatMap(t => [t, ...Object.entries(LW_SYN).filter(([k]) => t.startsWith(k) || k.startsWith(t) && t.length > 3).flatMap(([, v]) => v.split(" "))]);
+  const units = uid ? [uid] : UNITS.map(u => u.id).filter(u => unitWords(u).length);
+  const steps = units.flatMap(u => lwSteps(u).map(x => Object.assign(x, {uid: u})));
+  const scored = steps.map(x => {
+    let sc = 0; const hay = lwNorm(`${x.title} ${x.sub}`), wh = lwNorm(x.ws.map(w => `${w.en} ${w.de}`).join(" | "));
+    toks.forEach(t => { if (t.length < 2) return; if (hay.includes(t)) sc += 5; if (new RegExp(`(^|[ |(])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(wh)) sc += 2; });
+    if (page && x.p === page) sc += 10;
+    if (wantStart && x.i < 2) sc += 6 - x.i * 2;
+    if (uid && !toks.length && !page && !wantStart) sc += 1;
+    return [sc, x];
+  }).filter(([sc]) => sc > 0).sort((a, b) => b[0] - a[0] || a[1].i - b[1].i).slice(0, 8).map(([, x]) => x);
+  const wordHits = toks.filter(t => t.length > 2).length ? W.filter(w => (!uid || unitOf(w.pl) === uid) && toks.some(t => t.length > 2 && (lwNorm(w.en).includes(t) || lwNorm(w.de).includes(t)))).slice(0, 12) : [];
+  return {steps: scored, words: wordHits, review: wantReview};
+}
+function lwResults(){
+  const r = lwSearch(LW.q);
+  if (!r) return lwPath();
+  const due = dueWords().length;
+  const rev = r.review ? `<div class="panel lw-hit"><b>Wiederholung</b><span class="muted">${due ? `${due} Wörter sind heute zum Wiederholen dran.` : "Heute ist nichts fällig. Die Karteikarten üben trotzdem alles Gelernte."}</span>
+    <div class="lw-acts">${due ? `<button class="btn btn-main" data-act="startReview">Jetzt wiederholen</button>` : ""}<button class="btn btn-soft" data-act="openDeck" data-mode="kid">Karteikarten</button></div></div>` : "";
+  const steps = r.steps.map((x, j) => `<div class="lw-hitwrap"><small class="lw-u">${esc(UMAP[x.uid].n)}</small>${lwStep(x, j === 0)}</div>`).join("");
+  const words = r.words.length ? `<div class="panel"><span class="label">Einzelne Wörter</span><ul class="lw-words">${r.words.map(w => { const k = BK_PACK[w.id] !== undefined ? BK_PACKS[BK_PACK[w.id]] : null;
+      return lwWordRow(w).replace("</li>", `<small class="lw-where">${k ? `S. ${k.p} · ${esc(k.t)}` : esc((PMAP[w.pl] || {}).name || "")}</small></li>`); }).join("")}</ul></div>` : "";
+  return rev + steps + words || `<p class="muted">Nichts gefunden. Versuchen Sie ein Thema aus dem Buch (z. B. „uniforms“, „Uhrzeit“), eine Seite („S. 61“) oder ein Wort.</p>`;
+}
+function lwPath(){
+  const uid = LW.u, x = UMAP[uid], steps = lwSteps(uid), open = (U().open || []).includes(uid);
+  const head = uid === "u2" ? `${bkPager("lernweg")}<p class="lw-note">Reihenfolge wie im Englischbuch: ${steps.length} kleine Pakete. Neue Wörter kommen bis zur eingestellten Seite und eine Stunde im Voraus.</p>`
+    : `<p class="lw-note">${open ? "" : "Noch gesperrt. "}Reihenfolge: Lernort für Lernort, so wie „Neue Wörter“ sie bringt.</p>`;
+  const now = uid === "u2" ? bkNow() : steps.findIndex(s => lwStatus(s)[0] !== "done");
+  return `${head}<div class="lw-steps">${steps.map(s => lwStep(s, s.i === now)).join("")}</div>`;
+}
+function renderLernweg(){
+  if (!LW.u) LW.u = U().cur || "u1";
+  const units = UNITS.filter(u => unitWords(u.id).length);
+  $("#s-lernweg").innerHTML = `<div class="row"><button class="btn btn-soft" data-act="openParents">Zurück</button></div>
+    <h1 class="display" style="font-size:1.8rem;color:var(--navy);margin:0">Lernweg & Suche</h1>
+    <p class="muted" style="margin:0">Welche Wörter wann drankommen, und Lernstoff gezielt finden, zum Beispiel wenn Ihr Kind krank war.</p>
+    <label class="lw-search"><span class="sr">Suchen</span><input id="lwQ" type="search" placeholder="Thema, Buchseite oder Wort, z. B. School uniforms" value="${esc(LW.q)}" autocomplete="off"></label>
+    <div class="lw-chips" ${LW.q ? "hidden" : ""}>${units.map(u => `<button class="lw-chip ${u.id === LW.u ? "on" : ""}" data-act="lwUnit" data-u="${u.id}">${esc(u.n)}</button>`).join("")}</div>
+    <div id="lwOut">${lwResults()}</div>`;
+  const q = $("#lwQ");
+  q.addEventListener("input", () => { LW.q = q.value; $("#lwOut").innerHTML = lwResults(); const c = $(".lw-chips"); if (c) c.hidden = !!LW.q; });
+  show("lernweg");
+}
+const LW_ACT = {
+  openLernweg: () => { if (S.pin && !pinOk()) return askPin(renderLernweg); renderLernweg(); },
+  lwUnit: b => { LW.u = b.dataset.u; renderLernweg(); },
+  lwUnitOpen: b => { LW.u = b.dataset.u; LW.q = ""; renderLernweg(); },
+  lwLearn: b => {
+    if (b.dataset.k === "pack"){ const k = BK_PACKS.find(x => x.id === b.dataset.id); if (k && k.p > bkPage()){ S.book = S.book || {}; S.book.u2 = k.p; save(); } }
+    startNew(b.dataset.id);
+  },
+  lwReview: b => { DK.mode = "kid"; startCardsKey(b.dataset.k === "pack" ? "pack:" + b.dataset.id : b.dataset.id); }
+};
 function newWords(){
   const order = PLANETS.map(p=>p.id), tp = testActive() ? S.test.pl : null, cu = U().cur;
   /* Reihenfolge: Übungsliste aus dem Wortcheck, Testwörter, Unit aus dem Unterricht, dann die übrigen freigeschalteten */
@@ -6377,7 +6643,7 @@ function finish(){
     ${M.missedS && M.missedS.length?`<div class="panel"><span class="label">Diese Sätze kommen bald nochmal</span>${M.missedS.map(x=>`<div class="row" style="align-items:flex-start">${speakerBtn(x)}<span style="padding-top:12px">${esc(x)}</span></div>`).join("")}</div>`:""}
     ${M.mode==="sent"?`<button class="btn btn-soft btn-block" data-act="sentGo" data-pid="${M.place}">Noch eine Runde mit 11 Sätzen</button>`:""}
     ${(() => { const ids = new Set(learned.map(w => w.id)), got = BK_PACKS.map((k, i) => [k, i]).filter(([k]) => k.w.some(id => ids.has(id)) && k.w.every(id => st(id)));
-      return got.length ? `<div class="panel bk-won">${got.map(([k, i]) => `<div class="row" style="align-items:center"><em class="bk-stamp big">${BK_STAMP}</em><span><b>Stunde geschafft: ${esc(k.t)}</b><br><span class="muted">${bkSlot(i)} · Englischbuch S. ${k.p}</span></span></div>`).join("")}</div>` : ""; })()}
+      return got.length ? `<div class="panel bk-won">${got.map(([k, i]) => `<div class="row" style="align-items:center"><em class="bk-stamp big">${BK_STAMP}</em><span><b>Stunde geschafft: ${esc(k.t)}</b><br><span class="muted">${bkSlot(i)} · Englischbuch S. ${k.p}</span></span></div>`).join("")}${got.some(([k]) => k.id === "P12") && ckWaiting() ? `<button class="btn btn-main btn-block" data-act="ckStart">Neue Mission: Am Uhrturm</button>` : ""}</div>` : ""; })()}
     ${learned.length?`<div class="panel"><span class="label">Heute gelernt</span>${learned.map(w=>`<div class="row" style="align-items:center">${speakerBtn(sayText(w))}<span><b>${esc(w.en)}</b> <span class="muted">${esc(w.de)}</span></span></div>`).join("")}<div class="muted" style="font-size:.88rem">Morgen kommen sie in der Wiederholung dran.</div></div>`:""}
     ${M.missed.length?`<div class="panel"><span class="label">${M.sub==="new" ? "Die schauen wir morgen nochmal an" : "Diese Wörter üben wir morgen nochmal"}</span><div class="chips">${M.missed.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:""}
     ${slept?`<div class="panel" style="flex-direction:row;align-items:center"><div style="width:56px;flex:none">${myGull({sleep:true})}</div><div><b>Tagesziel erreicht!</b><div class="muted" style="font-size:.88rem">${esc(G())} ist müde und schläft jetzt. Morgen geht's weiter.</div></div></div>`:""}
@@ -6442,6 +6708,8 @@ function deckOptions(){
   return out;
 }
 function deckByKey(key){
+  const pk = key.match(/^pack:(P\d\d)$/);
+  if (pk){ const k = BK_PACKS.find(x => x.id === pk[1]); return k ? {key, order:"fixed", name:`S. ${k.p}: ${k.t}`, sub:"", items:k.w.filter(id => WMAP[id] && knownW(WMAP[id])).map(id => kW(id))} : null; }
   const m = key.match(/^(new|wrong|sent):(.+)$/);
   if (m){
     const p = PMAP[m[2]]; if (!p) return null;
@@ -7253,7 +7521,8 @@ function renderUnits(){
         <div class="unit-txt"><b>${esc(x.n)}${x.t ? `: ${esc(x.t)}` : ""}</b><small>Region: ${esc(x.region)}</small>
           <small>${n ? `${n} Wörter · ${learned} geübt` : "Vokabeln werden noch eingespielt"}</small></div>
         <div class="unit-btns">${x.id === "u1" ? "" : n ? `<button class="btn ${open ? "btn-soft" : "btn-main"}" data-act="unitToggle" data-u="${x.id}">${open ? "Sperren" : "Freischalten"}</button>` : ""}
-          ${open && n ? `<button class="btn ${cur ? "btn-good" : "btn-soft"}" data-act="unitCur" data-u="${x.id}" aria-pressed="${cur}">${cur ? "✓ Läuft gerade" : "Jetzt lernen"}</button>` : ""}</div>
+          ${open && n ? `<button class="btn ${cur ? "btn-good" : "btn-soft"}" data-act="unitCur" data-u="${x.id}" aria-pressed="${cur}">${cur ? "✓ Läuft gerade" : "Jetzt lernen"}</button>` : ""}
+          ${n ? `<button class="btn btn-soft" data-act="lwUnitOpen" data-u="${x.id}">Lernweg ansehen</button>` : ""}</div>
       </div>`; }).join("")}</div>
     <div class="panel"><span class="label">Wortcheck</span><p style="margin:0">Viele Wörter noch nie in der App geübt? Der Wortcheck findet in wenigen Minuten heraus, welche schon sitzen. Allein oder mit Ihnen.</p>
       <button class="btn btn-main" data-act="openCheck">Wortcheck öffnen (${wcPool().length} Wörter)</button></div>`;
